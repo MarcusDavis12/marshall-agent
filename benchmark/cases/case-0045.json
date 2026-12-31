@@ -1,0 +1,63 @@
+{
+  "id": "case-0045",
+  "as_of": "2026-03-31",
+  "patient": {
+    "age": 9,
+    "sex": "male",
+    "weight_kg": 29,
+    "conditions": [
+      "ADHD, combined type",
+      "seasonal allergies"
+    ],
+    "allergies": [
+      {
+        "substance": "amoxicillin",
+        "reaction": "vomiting"
+      }
+    ],
+    "current_medications": [
+      {
+        "drug": "Vyvanse 40 mg cap",
+        "directions": "1 cap qAM"
+      },
+      {
+        "drug": "guanfacine ER 2 mg tab",
+        "directions": "1 tab q evening, swallow whole"
+      },
+      {
+        "drug": "Flonase Sensimist (OTC)",
+        "directions": "1 spray each nostril daily"
+      }
+    ],
+    "fill_history": [
+      {
+        "drug": "lisdexamfetamine 40 mg capsule",
+        "date_filled": "2026-01-30",
+        "quantity": 30,
+        "days_supply": 30
+      },
+      {
+        "drug": "lisdexamfetamine 40 mg capsule",
+        "date_filled": "2026-03-01",
+        "quantity": 30,
+        "days_supply": 30
+      },
+      {
+        "drug": "guanfacine ER 2 mg tablet",
+        "date_filled": "2026-03-01",
+        "quantity": 30,
+        "days_supply": 30
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "lisdexamfetamine 40 mg cap",
+    "directions": "1 cap PO qam. May open + mix in water",
+    "quantity": 30,
+    "refills": 0,
+    "date_written": "2026-03-30",
+    "schedule": "II",
+    "prescriber_specialty": "pediatrics",
+    "notes": "Cont w/ guanfacine. BP/HR ok at visit 3/30, wt stable."
+  }
+}

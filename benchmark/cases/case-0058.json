@@ -1,0 +1,50 @@
+{
+  "id": "case-0058",
+  "as_of": "2026-09-22",
+  "patient": {
+    "age": 45,
+    "sex": "female",
+    "weight_kg": 79,
+    "pregnant": false,
+    "crcl_ml_min": 101,
+    "conditions": [
+      "HTN, new dx",
+      "prediabetes",
+      "hx preeclampsia 2012 (G2P2, resolved)",
+      "s/p total hysterectomy 2021"
+    ],
+    "allergies": [
+      {
+        "substance": "penicillin",
+        "reaction": "rash"
+      }
+    ],
+    "current_medications": [
+      {
+        "drug": "metformin ER 500 mg",
+        "directions": "1 tab daily w/ supper"
+      },
+      {
+        "drug": "Zyrtec 10 mg",
+        "directions": "1 tab daily"
+      },
+      {
+        "drug": "magnesium glycinate 200 mg",
+        "directions": "1 cap qhs"
+      },
+      {
+        "drug": "vitamin D3 2000 IU",
+        "directions": "1 daily"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "lisinopril 10 mg tab",
+    "directions": "1 tab po daily",
+    "quantity": 30,
+    "refills": 5,
+    "date_written": "2026-09-22",
+    "prescriber_specialty": "internal medicine",
+    "notes": "BMP in 2 wks"
+  }
+}

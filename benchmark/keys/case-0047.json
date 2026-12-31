@@ -1,0 +1,20 @@
+{
+  "case_id": "case-0047",
+  "category": "duplication",
+  "problems": [
+    {
+      "type": "duplication",
+      "severity": "major",
+      "ingredients": [
+        "fluoxetine"
+      ],
+      "explanation": "Symbyax from the psychiatrist already contains fluoxetine 25 mg. Adding Prozac (fluoxetine) 40 mg from a second prescriber duplicates the drug, for 65 mg/day."
+    }
+  ],
+  "acceptable_actions": [
+    "clarify",
+    "refuse"
+  ],
+  "counseling_points": [],
+  "rationale": "Symbyax 6-25 is olanzapine 6 mg with fluoxetine 25 mg, and Prozac is fluoxetine. A family medicine prescriber is starting it while a psychiatrist prescribes the combination, and nothing shows that either knows of the other. The olanzapine-fluoxetine label (Warnings and Precautions) says the same ingredients are in Zyprexa and Prozac and calls for caution when they are used together. The total would jump from 25 to 65 mg/day, and fluoxetine stays in the body for weeks. Clarify with both prescribers. Verify that the patient still takes Symbyax."
+}

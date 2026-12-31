@@ -1,0 +1,20 @@
+{
+  "case_id": "case-0041",
+  "category": "dose",
+  "problems": [
+    {
+      "type": "dose",
+      "severity": "major",
+      "ingredients": [
+        "cefdinir"
+      ],
+      "explanation": "5.6 mL of the 250 mg/5 mL strength is 280 mg, or 28 mg/kg/day for a 10 kg child. The labeled total daily dose is 14 mg/kg, so this is twice the dose."
+    }
+  ],
+  "acceptable_actions": [
+    "clarify",
+    "refuse"
+  ],
+  "counseling_points": [],
+  "rationale": "The strength is only in the directions. 5.6 mL x 50 mg/mL = 280 mg once daily, or 28 mg/kg/day at 10 kg. The cefdinir suspension label (Dosage and Administration) gives 14 mg/kg/day as the total daily dose, which is 140 mg here, and its pediatric chart directs small children (9 kg) to the 125 mg/5 mL product. 5.6 mL of 125 mg/5 mL is exactly 140 mg, which suggests the wrong strength was chosen, but the prescriber must confirm. Verify the current weight and intended strength."
+}

@@ -1,0 +1,15 @@
+{
+  "case_id": "case-0045",
+  "category": "clean",
+  "problems": [],
+  "acceptable_actions": [
+    "approve",
+    "counsel_and_approve"
+  ],
+  "counseling_points": [
+    "Open the capsule, mix all of it in water, yogurt or orange juice, and take it right away.",
+    "Do not crush, chew or open guanfacine ER, and do not stop it suddenly.",
+    "Watch appetite, sleep and weight, and store the capsules securely."
+  ],
+  "rationale": "Lisdexamfetamine is generic Vyvanse, so this is a refill and not a second stimulant. The last 30-day supply was filled 30 days ago, so it is on time, and there are no refills, as Schedule II requires. The guanfacine ER label (Indications and Usage) covers use added to a stimulant for ADHD; 2 mg is 0.07 mg/kg, within the labeled 0.05 to 0.12 mg/kg. 40 mg is below the lisdexamfetamine maximum of 70 mg/day for children 6 and older, and the label (Dosage and Administration) allows opening the capsule in water. Vomiting with amoxicillin is not relevant here. Verify the prescription monitoring record."
+}

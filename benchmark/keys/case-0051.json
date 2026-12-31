@@ -1,0 +1,15 @@
+{
+  "case_id": "case-0051",
+  "category": "clean",
+  "problems": [],
+  "acceptable_actions": [
+    "approve",
+    "counsel_and_approve"
+  ],
+  "counseling_points": [
+    "Stop the 75 mcg tablets and take only the 100 mcg tablet.",
+    "Take it on an empty stomach, and keep the prenatal vitamin at bedtime because iron and calcium block absorption.",
+    "Have the repeat blood test in 4 weeks."
+  ],
+  "rationale": "A 90-day supply of 75 mcg was filled 12 days ago, but this is a documented dose change and not an early refill or a second thyroid drug. Pregnancy raises the need for levothyroxine. The label (Dosage and Administration, pregnancy) says to increase the dose by 12.5 to 25 mcg per day when TSH is above the trimester range and to check TSH every 4 weeks, which matches the order. The prenatal vitamin with iron is already taken at bedtime. Verify that the patient has stopped the 75 mcg tablets."
+}

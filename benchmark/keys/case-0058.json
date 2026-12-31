@@ -1,0 +1,15 @@
+{
+  "case_id": "case-0058",
+  "category": "clean",
+  "problems": [],
+  "acceptable_actions": [
+    "approve",
+    "counsel_and_approve"
+  ],
+  "counseling_points": [
+    "Report a dry cough or dizziness.",
+    "Get help right away for swelling of the face, lips or tongue.",
+    "Avoid potassium supplements and salt substitutes, and have the blood test in 2 weeks."
+  ],
+  "rationale": "The pregnancy entries are history: preeclampsia resolved in 2012, and a hysterectomy in 2021 rules out pregnancy. The lisinopril boxed warning for fetal toxicity therefore does not apply. 10 mg once daily is the labeled starting dose for adults with high blood pressure (Dosage and Administration), kidney function is normal, and a blood test is planned. A penicillin rash is unrelated. Verify that there is no history of angioedema."
+}

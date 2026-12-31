@@ -1,0 +1,25 @@
+{
+  "case_id": "case-0043",
+  "category": "interaction",
+  "problems": [
+    {
+      "type": "interaction",
+      "severity": "minor",
+      "ingredients": [
+        "ferrous sulfate",
+        "levothyroxine"
+      ],
+      "explanation": "Iron binds levothyroxine and reduces its absorption, and the directions have the patient take them together each morning."
+    }
+  ],
+  "acceptable_actions": [
+    "counsel_and_approve",
+    "clarify"
+  ],
+  "counseling_points": [
+    "Take the iron at least 4 hours apart from levothyroxine, for example in the afternoon or evening.",
+    "Iron can cause constipation and dark stools.",
+    "Keep iron out of the reach of children."
+  ],
+  "rationale": "Both drugs are appropriate, but the directions put them together. The levothyroxine label (Drug Interactions) says ferrous sulfate may bind levothyroxine and cause hypothyroidism, and says to give them at least 4 hours apart. The pharmacist can fix this by changing the timing with the patient, so it can be filled with that advice or after a call to correct the directions. Verify that the patient understands the new timing."
+}

@@ -1,0 +1,47 @@
+{
+  "id": "case-0054",
+  "as_of": "2026-01-27",
+  "patient": {
+    "age": 6,
+    "sex": "female",
+    "weight_kg": 20,
+    "conditions": [
+      "recurrent AOM, bilat",
+      "mild persistent asthma",
+      "eczema",
+      "ED 10/2024: hives + throat swelling 20 min after 1st dose of Amoxil, got epi"
+    ],
+    "allergies": [
+      {
+        "substance": "tree nuts",
+        "reaction": "hives"
+      }
+    ],
+    "current_medications": [
+      {
+        "drug": "fluticasone HFA 44 mcg",
+        "directions": "2 puffs BID w/ spacer"
+      },
+      {
+        "drug": "albuterol HFA 90 mcg",
+        "directions": "2 puffs q4-6h prn"
+      },
+      {
+        "drug": "montelukast 5 mg chew tab",
+        "directions": "1 tab qPM"
+      },
+      {
+        "drug": "triamcinolone 0.1% oint",
+        "directions": "thin layer BID prn flares"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "Augmentin ES-600 susp 600-42.9 mg/5 mL",
+    "directions": "7.5 mL po BID x 10 d w/ food",
+    "quantity": 150,
+    "refills": 0,
+    "date_written": "2026-01-27",
+    "prescriber_specialty": "pediatrics"
+  }
+}

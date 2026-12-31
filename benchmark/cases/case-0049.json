@@ -1,0 +1,42 @@
+{
+  "id": "case-0049",
+  "as_of": "2026-05-12",
+  "patient": {
+    "age": 33,
+    "sex": "female",
+    "weight_kg": 69,
+    "crcl_ml_min": 118,
+    "conditions": [
+      "migraine w/o aura",
+      "G2P1, EDD 11/19/26",
+      "seasonal allergies"
+    ],
+    "allergies": [],
+    "current_medications": [
+      {
+        "drug": "One A Day Prenatal softgel",
+        "directions": "1 daily"
+      },
+      {
+        "drug": "acetaminophen 500 mg tab",
+        "directions": "1-2 tabs q6h prn HA, max 6/day"
+      },
+      {
+        "drug": "Claritin 10 mg",
+        "directions": "1 tab daily"
+      },
+      {
+        "drug": "famotidine 20 mg tablet",
+        "directions": "1 tab BID prn"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "divalproex sod ER 500 mg tab",
+    "directions": "1 tab PO daily for migraine ppx",
+    "quantity": 30,
+    "refills": 3,
+    "date_written": "2026-05-12",
+    "prescriber_specialty": "neurology"
+  }
+}

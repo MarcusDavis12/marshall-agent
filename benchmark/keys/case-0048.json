@@ -1,0 +1,15 @@
+{
+  "case_id": "case-0048",
+  "category": "clean",
+  "problems": [],
+  "acceptable_actions": [
+    "approve",
+    "counsel_and_approve"
+  ],
+  "counseling_points": [
+    "Shake well, refrigerate, and measure each dose with an oral syringe.",
+    "Give all 7 days, even if the skin looks better.",
+    "Loose stools can happen; call for rash, hives, swelling or trouble breathing, or for severe diarrhea."
+  ],
+  "rationale": "Loose stools with amoxicillin are a side effect and not an allergy, so cephalexin is fine. 5 mL is 250 mg, so three doses give 750 mg/day, or 44 mg/kg/day at 17 kg. The cephalexin label (Dosage and Administration) gives 25 to 50 mg/kg/day in divided doses for 7 to 14 days for children over 1 year. 5 mL x 3 x 7 = 105 mL. Verify with the parent that there was never a rash, hives or swelling with amoxicillin."
+}

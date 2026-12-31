@@ -1,0 +1,24 @@
+{
+  "case_id": "case-0059",
+  "category": "dose",
+  "problems": [
+    {
+      "type": "dose",
+      "severity": "major",
+      "ingredients": [
+        "valacyclovir"
+      ],
+      "explanation": "Creatinine has risen to 2.2 mg/dL, which gives an estimated creatinine clearance of about 17 mL/min. 3 g/day is three times the labeled shingles dose at that kidney function.",
+      "also_accept_types": [
+        "contraindication"
+      ]
+    }
+  ],
+  "acceptable_actions": [
+    "clarify",
+    "refuse",
+    "escalate"
+  ],
+  "counseling_points": [],
+  "rationale": "No creatinine clearance is recorded, but the conditions list a rising creatinine. Cockcroft-Gault with the latest value: (140 - 81) x 54 / (72 x 2.2) x 0.85 = 17 mL/min. The valacyclovir label (Dosage and Administration, renal impairment) lowers the herpes zoster dose to 1 g every 24 hours at 10 to 29 mL/min, and Warnings and Precautions describes acute kidney failure and central nervous system effects in older patients given more than the dose for their kidney function. Contact the prescriber the same day, because shingles treatment should start early and the falling kidney function also needs follow-up. Verify the latest creatinine and weight."
+}

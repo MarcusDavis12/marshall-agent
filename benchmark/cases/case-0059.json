@@ -1,0 +1,56 @@
+{
+  "id": "case-0059",
+  "as_of": "2026-04-23",
+  "patient": {
+    "age": 81,
+    "sex": "female",
+    "weight_kg": 54,
+    "conditions": [
+      "shingles R T6, onset 4/22",
+      "HTN",
+      "HLD",
+      "CKD - SCr 1.2 (9/16/25), 1.7 (1/13/26), 2.2 (4/21/26)",
+      "anxiety"
+    ],
+    "allergies": [
+      {
+        "substance": "codeine",
+        "reaction": "constipation"
+      }
+    ],
+    "current_medications": [
+      {
+        "drug": "Norvasc 5 mg tab",
+        "directions": "1 po daily"
+      },
+      {
+        "drug": "carvedilol 6.25 mg tab",
+        "directions": "1 tab BID w/ food"
+      },
+      {
+        "drug": "furosemide 20 mg tablet",
+        "directions": "1 tab qAM"
+      },
+      {
+        "drug": "atorvastatin 20 mg",
+        "directions": "1 tab qhs"
+      },
+      {
+        "drug": "sertraline 50 mg tab",
+        "directions": "1 tab PO daily"
+      },
+      {
+        "drug": "Tylenol Extra Strength 500 mg caplet",
+        "directions": "1 caplet q8h prn"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "valACYclovir HCl 1 gm tab",
+    "directions": "1 tab po TID x 7 days",
+    "quantity": 21,
+    "refills": 0,
+    "date_written": "2026-04-23",
+    "prescriber_specialty": "urgent care"
+  }
+}

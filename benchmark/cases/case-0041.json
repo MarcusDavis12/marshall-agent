@@ -1,0 +1,37 @@
+{
+  "id": "case-0041",
+  "as_of": "2026-02-05",
+  "patient": {
+    "age": 1.2,
+    "sex": "male",
+    "weight_kg": 10,
+    "conditions": [
+      "AOM R ear",
+      "teething"
+    ],
+    "allergies": [],
+    "current_medications": [
+      {
+        "drug": "cetirizine 1 mg/mL oral soln",
+        "directions": "2.5 mL PO daily prn itching"
+      },
+      {
+        "drug": "Children's Tylenol 160 mg/5 mL susp",
+        "directions": "4.5 mL q6h prn fever, max 4 doses/day"
+      },
+      {
+        "drug": "vitamin D3 400 units/mL drops",
+        "directions": "1 mL daily"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "cefdinir susp (generic Omnicef)",
+    "directions": "5.6 mL (250mg/5mL) PO once daily x10d. discard remainder",
+    "quantity": 60,
+    "refills": 0,
+    "date_written": "2026-02-05",
+    "prescriber_specialty": "pediatrics",
+    "notes": "cherry flavor ok"
+  }
+}

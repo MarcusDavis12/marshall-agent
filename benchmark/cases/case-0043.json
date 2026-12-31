@@ -1,0 +1,48 @@
+{
+  "id": "case-0043",
+  "as_of": "2026-12-03",
+  "patient": {
+    "age": 33,
+    "sex": "female",
+    "weight_kg": 72,
+    "pregnant": false,
+    "crcl_ml_min": 112,
+    "conditions": [
+      "6 wk postpartum, breastfeeding",
+      "PP anemia, Hgb 9.6",
+      "hypothyroidism"
+    ],
+    "allergies": [
+      {
+        "substance": "adhesive tape",
+        "reaction": "skin irritation"
+      }
+    ],
+    "current_medications": [
+      {
+        "drug": "levothyroxine 112 mcg tab",
+        "directions": "1 tab PO qAM 30 min before breakfast"
+      },
+      {
+        "drug": "norethindrone 0.35 mg tab",
+        "directions": "1 tab daily same time"
+      },
+      {
+        "drug": "Colace 100 mg cap",
+        "directions": "1 cap BID prn"
+      },
+      {
+        "drug": "acetaminophen 500 mg",
+        "directions": "2 tabs q8h prn"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "ferrous sulfate 325 mg (65 mg elemental) tab",
+    "directions": "1 tab po qam before breakfast, may take with other AM med",
+    "quantity": 90,
+    "refills": 1,
+    "date_written": "2026-12-03",
+    "prescriber_specialty": "obstetrics and gynecology"
+  }
+}

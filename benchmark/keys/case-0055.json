@@ -1,0 +1,15 @@
+{
+  "case_id": "case-0055",
+  "category": "clean",
+  "problems": [],
+  "acceptable_actions": [
+    "approve",
+    "counsel_and_approve"
+  ],
+  "counseling_points": [
+    "Do not take any leftover sertraline.",
+    "It may take several weeks to feel the full benefit; do not stop suddenly.",
+    "Report confusion, falls or unusual weakness, which can be signs of low sodium."
+  ],
+  "rationale": "Two SSRIs appear on the profile, but the profile and the note both say that sertraline was stopped on 6/2 and is replaced by escitalopram on 6/3. A direct switch from sertraline 50 mg is routine and needs no gap. Escitalopram 10 mg daily is the labeled dose for older patients (Dosage and Administration). Nausea with codeine is not relevant. Verify that the patient knows to stop sertraline."
+}

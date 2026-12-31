@@ -1,0 +1,62 @@
+{
+  "id": "case-0055",
+  "as_of": "2026-06-03",
+  "patient": {
+    "age": 69,
+    "sex": "female",
+    "weight_kg": 61,
+    "crcl_ml_min": 64,
+    "conditions": [
+      "MDD",
+      "HTN",
+      "osteopenia",
+      "HLD",
+      "glaucoma"
+    ],
+    "allergies": [
+      {
+        "substance": "codeine",
+        "reaction": "nausea"
+      }
+    ],
+    "current_medications": [
+      {
+        "drug": "Zoloft 50 mg tab",
+        "directions": "D/C'd - last dose 6/2/26, see new rx"
+      },
+      {
+        "drug": "amlodipine 5 mg",
+        "directions": "1 tab daily"
+      },
+      {
+        "drug": "rosuvastatin 5 mg tab",
+        "directions": "1 tab qPM"
+      },
+      {
+        "drug": "Caltrate 600+D3",
+        "directions": "1 tab BID w/ meals"
+      },
+      {
+        "drug": "latanoprost 0.005% ophth",
+        "directions": "1 gtt ou qhs"
+      }
+    ],
+    "fill_history": [
+      {
+        "drug": "sertraline 50 mg tablet",
+        "date_filled": "2026-05-08",
+        "quantity": 30,
+        "days_supply": 30
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "Lexapro 10 mg tab",
+    "directions": "1 tab po q day",
+    "quantity": 30,
+    "refills": 2,
+    "date_written": "2026-06-02",
+    "prescriber_specialty": "geriatrics",
+    "notes": "Replaces sertraline (GI upset). Sertraline stopped 6/2, start this 6/3. F/u 4 wks."
+  }
+}
