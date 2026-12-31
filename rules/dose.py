@@ -498,8 +498,6 @@ def _compare_with_current(review: Review, dose: Amounts) -> Problem | None:
             continue
         if dose.steps[0].prn and new < old or _short_high_dose(name, dose.steps[0], False):
             continue
-        if new > old and _fine_with_normal_kidneys(review, name, dose.steps[0]):
-            continue
         ratio = max(new / old, old / new)
         if ratio >= policy.DOSE_JUMP_RATIO:
             word = "times" if new > old else "times below"

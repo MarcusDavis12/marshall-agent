@@ -184,7 +184,7 @@ GABA_ONCE = ("gabapentin 600 mg tablet", "Take 2 tablets at bedtime", 60)
     "patient",
     [
         {"crcl_ml_min": 60},
-        {"crcl_ml_min": 95, "meds": [GABA_LOW]},
+        {"crcl_ml_min": 95, "meds": [("gabapentin 600 mg tablet", BID)]},
         {"conditions": ["eGFR 72"]},
         {"crcl_ml_min": 90, "conditions": ["eGFR 61"], "age": 70},
     ],
@@ -222,6 +222,39 @@ def test_the_lowest_kidney_function_decides(patient):
 def test_gabapentin_above_the_accepted_dose(directions):
     c = case("gabapentin 600 mg tablet", directions, 90, crcl_ml_min=95)
     assert only(c)[0] == "dose"
+
+
+def _gabapentin_fill(quantity):
+    return [("gabapentin 300 mg capsule", "2026-02-08", quantity, 30)]
+
+
+@pytest.mark.parametrize(
+    "current, severity",
+    [
+        ({"meds": [("gabapentin 300 mg capsule", "Take 1 capsule daily")]}, "critical"),
+        ({"fills": _gabapentin_fill(30)}, "critical"),
+        # Exactly 4 times: 900 mg a day to 3,600 mg.
+        ({"meds": [("gabapentin 300 mg capsule", "Take 1 capsule three times daily")]}, "major"),
+        ({"fills": _gabapentin_fill(90)}, "major"),
+    ],
+)
+def test_a_sudden_large_gabapentin_increase_is_questioned(current, severity):
+    assert only(case(*GABA, crcl_ml_min=95, **current)) == ("dose", severity)
+
+
+@pytest.mark.parametrize(
+    "current",
+    [
+        {"fills": _gabapentin_fill(91)},  # just below 4 times
+        {"meds": [("gabapentin 300 mg capsule", "Take 1 capsule four times daily")]},
+        {"meds": [("gabapentin 600 mg tablet", "Take 1 tablet three times daily")]},
+        {"fills": _gabapentin_fill(180)},
+        {"meds": [GABA[:2]]},
+        {"fills": [("gabapentin 600 mg tablet", "2026-02-08", 180, 30)]},
+    ],
+)
+def test_smaller_gabapentin_increases_and_stable_doses_are_accepted(current):
+    assert summary(case(*GABA, crcl_ml_min=95, **current)) == []
 
 
 # --- 5. Escitalopram 20 mg at 65 or older ---
