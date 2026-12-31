@@ -99,6 +99,11 @@ def check(review: Review) -> list[Finding]:
         records.append("policy:unreadable-prescription")
     if unchecked:
         records.append("policy:unchecked-dose")
+    if all(p.severity == policy.MINOR for p in problems) and (
+        unknown := _unknown_current_dose(review)
+    ):
+        unclear.append(unknown)
+        records.append("policy:missing-patient-facts")
     if implausible := _implausible_weight(review):
         unclear.append(implausible)
         records.append("policy:missing-patient-facts")
@@ -508,6 +513,20 @@ def _compare_with_current(review: Review, dose: Amounts) -> Problem | None:
                 f"{name} {amount_text(new)} a day is {ratio:.3g} {word} the patient's current "
                 f"{amount_text(old)} a day. Possible decimal or strength error.",
                 ("policy:dose-change",),
+            )
+    return None
+
+
+def _unknown_current_dose(review: Review) -> str | None:
+    """The patient already takes the drug, but how much is not known."""
+    for name in review.rx.ingredients:
+        if name not in policy.CURRENT_DOSE_REQUIRED or _current_daily_mg(review, name):
+            continue
+        if entries := [med.text for med in review.current if name in med.ingredients]:
+            review.stopped_for.update(entries)  # one finding about these entries is enough
+            return (
+                f"the patient already takes {name} ({', '.join(dict.fromkeys(entries))}), but the "
+                "current daily dose cannot be worked out and needs confirming"
             )
     return None
 

@@ -257,6 +257,79 @@ def test_smaller_gabapentin_increases_and_stable_doses_are_accepted(current):
     assert summary(case(*GABA, crcl_ml_min=95, **current)) == []
 
 
+GABA_START = ("gabapentin 100 mg capsule", "Take 1 capsule three times daily", 90)
+
+
+@pytest.mark.parametrize(
+    "drug, kidneys",
+    [(GABA, {"crcl_ml_min": 95}), (GABA_START, {"crcl_ml_min": 95}), (GABA_START, {})],
+)
+@pytest.mark.parametrize(
+    "current",
+    [
+        {"meds": ["gabapentin 300 mg capsule"]},
+        {"meds": ["Neurontin 300 mg capsule"]},
+        {"meds": ["gabapentin"]},
+        {"meds": [("gabapentin 300 mg capsule", "Take as directed")]},
+        {"meds": [("Neurontin", "Take 1 capsule three times daily")]},
+        {"meds": ["gabapentin 300 mg per pain clinic"]},
+        {"meds": ["gabapentin 300 mg capsule", "gabapentin 600 mg tablet"]},
+        {"fills": [("gabapentin", "2026-02-10", 90, 30)]},
+    ],
+)
+def test_an_unknown_current_gabapentin_dose_is_questioned(drug, kidneys, current):
+    c = case(*drug, **kidneys, **current)
+    assert only(c) == ("unverifiable", "major")
+    finding = review(c).findings[0]
+    assert "needs confirming" in finding.description
+    assert [e.record_id for e in finding.evidence] == ["policy:missing-patient-facts"]
+
+
+@pytest.mark.parametrize("drug", [GABA_START, GABA])
+@pytest.mark.parametrize(
+    "current",
+    [
+        {},
+        {"fills": [("gabapentin", "2025-06-01", 90, 30)]},  # finished long ago
+        {"meds": ["amlodipine 5 mg tablet"]},
+    ],
+)
+def test_no_current_gabapentin_is_a_new_start(drug, current):
+    assert summary(case(*drug, crcl_ml_min=95, **current)) == []
+
+
+@pytest.mark.parametrize(
+    "current",
+    [
+        {"meds": [("Neurontin 100 mg capsule", "Take 1 capsule three times daily")]},
+        {"meds": ["gabapentin 100 mg capsule three times daily"]},
+        {
+            "meds": ["gabapentin 100 mg capsule"],
+            "fills": [("Neurontin 100 mg capsule", "2026-02-08", 90, 30)],
+        },
+        {"fills": [("gabapentin 100 mg capsule", "2026-02-08", 90, 30)]},
+    ],
+)
+def test_a_known_current_gabapentin_dose_is_unchanged(current):
+    assert summary(case(*GABA_START, crcl_ml_min=95, **current)) == []
+
+
+def test_an_unknown_current_dose_adds_nothing_to_a_dose_problem():
+    c = case(
+        "gabapentin 600 mg tablet",
+        "Take 3 tablets three times daily",
+        270,
+        crcl_ml_min=95,
+        meds=["gabapentin 300 mg capsule"],
+    )
+    assert only(c)[0] == "dose"
+
+
+def test_other_drugs_do_not_need_a_known_current_dose():
+    current = ["lisinopril 10 mg tablet", "gabapentin 300 mg capsule"]
+    assert summary(case("lisinopril 20 mg tablet", DAILY, 30, meds=current)) == []
+
+
 # --- 5. Escitalopram 20 mg at 65 or older ---
 
 ESCIT = ("escitalopram 20 mg tablet", DAILY, 30)
