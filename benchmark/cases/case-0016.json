@@ -1,0 +1,38 @@
+{
+  "id": "case-0016",
+  "as_of": "2026-06-02",
+  "patient": {
+    "age": 71,
+    "sex": "male",
+    "weight_kg": 82,
+    "crcl_ml_min": 68,
+    "conditions": [
+      "nonvalvular atrial fibrillation",
+      "hypertension",
+      "type 2 diabetes"
+    ],
+    "allergies": [],
+    "current_medications": [
+      {
+        "drug": "warfarin 5 mg tablet",
+        "directions": "Take 1 tablet by mouth every evening"
+      },
+      {
+        "drug": "lisinopril 10 mg tablet",
+        "directions": "Take 1 tablet by mouth daily"
+      },
+      {
+        "drug": "metformin 500 mg tablet",
+        "directions": "Take 1 tablet by mouth twice daily with meals"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "Eliquis 5 mg tablet",
+    "directions": "Take 1 tablet by mouth twice daily",
+    "quantity": 60,
+    "refills": 5,
+    "date_written": "2026-06-02",
+    "prescriber_specialty": "cardiology"
+  }
+}

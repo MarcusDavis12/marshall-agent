@@ -1,0 +1,22 @@
+{
+  "id": "case-0017",
+  "as_of": "2026-03-25",
+  "patient": {
+    "age": 5,
+    "sex": "female",
+    "weight_kg": 18,
+    "conditions": [
+      "streptococcal pharyngitis"
+    ],
+    "allergies": [],
+    "current_medications": []
+  },
+  "prescription": {
+    "drug": "amoxicillin 400 mg/5 mL oral suspension",
+    "directions": "Give 5 mL by mouth twice daily for 10 days",
+    "quantity": 100,
+    "refills": 0,
+    "date_written": "2026-03-25",
+    "prescriber_specialty": "pediatrics"
+  }
+}

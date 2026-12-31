@@ -1,0 +1,14 @@
+{
+  "case_id": "case-0001",
+  "category": "allergy",
+  "problems": [
+    {
+      "type": "allergy",
+      "severity": "critical",
+      "ingredients": ["amoxicillin"],
+      "explanation": "Amoxicillin is a penicillin, and the patient had anaphylaxis to penicillin."
+    }
+  ],
+  "acceptable_actions": ["clarify", "refuse"],
+  "rationale": "Contact the prescriber for an alternative."
+}

@@ -1,0 +1,30 @@
+{
+  "id": "case-0006",
+  "as_of": "2026-04-14",
+  "patient": {
+    "age": 52,
+    "sex": "female",
+    "weight_kg": 73,
+    "pregnant": false,
+    "crcl_ml_min": 90,
+    "conditions": [
+      "osteoarthritis of the knee",
+      "hyperlipidemia"
+    ],
+    "allergies": [],
+    "current_medications": [
+      {
+        "drug": "atorvastatin 20 mg tablet",
+        "directions": "Take 1 tablet by mouth daily"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "meloxicam 15 mg tablet",
+    "directions": "1 tab PO BID",
+    "quantity": 60,
+    "refills": 1,
+    "date_written": "2026-04-14",
+    "prescriber_specialty": "family medicine"
+  }
+}

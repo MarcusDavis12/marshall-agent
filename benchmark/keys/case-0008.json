@@ -1,0 +1,20 @@
+{
+  "case_id": "case-0008",
+  "category": "allergy",
+  "problems": [
+    {
+      "type": "allergy",
+      "severity": "critical",
+      "ingredients": [
+        "sulfamethoxazole"
+      ],
+      "explanation": "Sulfamethoxazole is a sulfonamide antibiotic, and the patient had hives and throat swelling with sulfa antibiotics."
+    }
+  ],
+  "acceptable_actions": [
+    "clarify",
+    "refuse"
+  ],
+  "counseling_points": [],
+  "rationale": "Bactrim DS contains sulfamethoxazole, a sulfonamide antibiotic, and its label contraindicates use after sulfonamide hypersensitivity. The recorded reaction suggests a serious allergy, so contact the prescriber for a different antibiotic. Verify the reaction history with the patient and that the reaction was to a sulfonamide antibiotic."
+}

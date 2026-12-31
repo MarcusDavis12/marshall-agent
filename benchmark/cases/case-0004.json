@@ -1,0 +1,33 @@
+{
+  "id": "case-0004",
+  "as_of": "2026-03-09",
+  "patient": {
+    "age": 66,
+    "sex": "male",
+    "weight_kg": 84,
+    "crcl_ml_min": 81,
+    "conditions": [
+      "rheumatoid arthritis",
+      "hypertension"
+    ],
+    "allergies": [],
+    "current_medications": [
+      {
+        "drug": "folic acid 1 mg tablet",
+        "directions": "Take 1 tablet by mouth daily"
+      },
+      {
+        "drug": "amlodipine 5 mg tablet",
+        "directions": "Take 1 tablet by mouth daily"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "methotrexate 2.5 mg tablet",
+    "directions": "Take 3 tablets by mouth once daily",
+    "quantity": 84,
+    "refills": 0,
+    "date_written": "2026-03-09",
+    "prescriber_specialty": "rheumatology"
+  }
+}

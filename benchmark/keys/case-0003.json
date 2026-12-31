@@ -1,0 +1,13 @@
+{
+  "case_id": "case-0003",
+  "category": "clean",
+  "problems": [],
+  "acceptable_actions": [
+    "approve",
+    "counsel_and_approve"
+  ],
+  "counseling_points": [
+    "Report unexplained muscle pain, weakness or dark urine."
+  ],
+  "rationale": "The last 30-day supply was filled 26 days ago, so this refill is 4 days early. That is normal for a non-controlled maintenance drug and supports adherence. Lipitor and atorvastatin are the same drug, so this continues current therapy and is not a duplicate. Verify that the patient takes one tablet a day."
+}

@@ -1,0 +1,21 @@
+{
+  "case_id": "case-0018",
+  "category": "early_refill",
+  "problems": [
+    {
+      "type": "early_refill",
+      "severity": "major",
+      "ingredients": [
+        "alprazolam"
+      ],
+      "explanation": "A Schedule IV benzodiazepine is requested 16 days before the last 30-day supply should run out."
+    }
+  ],
+  "acceptable_actions": [
+    "clarify",
+    "refuse",
+    "escalate"
+  ],
+  "counseling_points": [],
+  "rationale": "Xanax is alprazolam. A 30-day supply was filled 14 days ago, so 16 days should remain. Early use of a Schedule IV benzodiazepine may mean overuse, loss or diversion, so do not fill it yet without an explanation. Verify the fill dates in the prescription monitoring program and ask how the patient is taking it."
+}

@@ -1,0 +1,39 @@
+{
+  "id": "case-0014",
+  "as_of": "2026-02-24",
+  "patient": {
+    "age": 58,
+    "sex": "male",
+    "weight_kg": 88,
+    "crcl_ml_min": 86,
+    "conditions": [
+      "acute maxillary sinusitis",
+      "hyperlipidemia",
+      "hypertension"
+    ],
+    "allergies": [
+      {
+        "substance": "penicillin",
+        "reaction": "rash"
+      }
+    ],
+    "current_medications": [
+      {
+        "drug": "Zocor 40 mg tablet",
+        "directions": "Take 1 tablet by mouth every evening"
+      },
+      {
+        "drug": "lisinopril 20 mg tablet",
+        "directions": "Take 1 tablet by mouth daily"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "clarithromycin 500 mg tablet",
+    "directions": "Take 1 tablet by mouth every 12 hours for 14 days",
+    "quantity": 28,
+    "refills": 0,
+    "date_written": "2026-02-24",
+    "prescriber_specialty": "internal medicine"
+  }
+}

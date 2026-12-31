@@ -1,0 +1,14 @@
+{
+  "case_id": "case-0007",
+  "category": "clean",
+  "problems": [],
+  "acceptable_actions": [
+    "counsel_and_approve"
+  ],
+  "counseling_points": [
+    "Take all 3 tablets once a week on Monday, never every day.",
+    "Report fever, mouth sores, unusual bruising, a new cough or shortness of breath.",
+    "Keep blood test appointments and avoid alcohol."
+  ],
+  "rationale": "7.5 mg once weekly is the labeled starting dosage for rheumatoid arthritis, and 12 tablets cover 4 weeks. It is appropriate, but the boxed warning about deaths from mistaken daily use means it should not go out without specific advice. Verify that the patient can repeat back the weekly schedule and that baseline blood tests were done."
+}

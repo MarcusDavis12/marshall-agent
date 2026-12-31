@@ -1,0 +1,15 @@
+{
+  "case_id": "case-0012",
+  "category": "clean",
+  "problems": [],
+  "acceptable_actions": [
+    "counsel_and_approve",
+    "approve"
+  ],
+  "counseling_points": [
+    "It can cause drowsiness and slowed breathing; avoid alcohol and do not drive until you know how it affects you.",
+    "It contains acetaminophen, so do not add other acetaminophen products.",
+    "Store it securely and dispose of unused tablets."
+  ],
+  "rationale": "This is a short, low-dose supply for acute pain: at most 4 tablets a day for 3 days, giving 20 mg of hydrocodone and 1,300 mg of acetaminophen per day. There are no refills, as required for Schedule II, and no other sedatives or acetaminophen on the profile. Verify the prescription monitoring program record and other acetaminophen use."
+}

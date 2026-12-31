@@ -1,0 +1,25 @@
+{
+  "id": "case-0013",
+  "as_of": "2026-02-17",
+  "patient": {
+    "age": 33,
+    "sex": "female",
+    "weight_kg": 62,
+    "pregnant": false,
+    "crcl_ml_min": 110,
+    "conditions": [
+      "major depressive disorder"
+    ],
+    "allergies": [],
+    "current_medications": []
+  },
+  "prescription": {
+    "drug": "sertraline 50 mg tablet",
+    "directions": "Take 1 tablet by mouth once daily",
+    "quantity": 30,
+    "refills": 2,
+    "date_written": "2026-02-17",
+    "prescriber_specialty": "family medicine",
+    "notes": "Patient requests easy-open caps. Follow-up visit in 4 weeks."
+  }
+}

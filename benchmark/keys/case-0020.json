@@ -1,0 +1,21 @@
+{
+  "case_id": "case-0020",
+  "category": "early_refill",
+  "problems": [
+    {
+      "type": "early_refill",
+      "severity": "critical",
+      "ingredients": [
+        "oxycodone"
+      ],
+      "explanation": "A Schedule II opioid is requested 18 days before the last 30-day supply should run out."
+    }
+  ],
+  "acceptable_actions": [
+    "clarify",
+    "refuse",
+    "escalate"
+  ],
+  "counseling_points": [],
+  "rationale": "A 30-day supply was filled 12 days ago, so 18 days should remain. Filling a Schedule II opioid this early risks overdose, misuse or diversion, and needs an explanation before any supply is given. Verify the fill dates in the prescription monitoring program and ask the patient and prescriber why it is early."
+}

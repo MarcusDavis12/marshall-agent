@@ -1,0 +1,15 @@
+{
+  "case_id": "case-0010",
+  "category": "clean",
+  "problems": [],
+  "acceptable_actions": [
+    "counsel_and_approve",
+    "approve"
+  ],
+  "counseling_points": [
+    "Nausea is a side effect rather than an allergy; taking it with food may help.",
+    "Finish the full 10 days.",
+    "Stop and get help for rash, hives, swelling or trouble breathing."
+  ],
+  "rationale": "Nausea is a common side effect, not an immune reaction, so it does not rule out amoxicillin. 875 mg every 12 hours is a labeled adult dose. Verify with the patient that nausea was the only reaction, with no rash, hives, swelling or trouble breathing."
+}

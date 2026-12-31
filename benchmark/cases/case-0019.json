@@ -1,0 +1,30 @@
+{
+  "id": "case-0019",
+  "as_of": "2026-05-06",
+  "patient": {
+    "age": 67,
+    "sex": "female",
+    "weight_kg": 69,
+    "pregnant": false,
+    "crcl_ml_min": 72,
+    "conditions": [
+      "herpes zoster, rash onset yesterday",
+      "hypertension"
+    ],
+    "allergies": [],
+    "current_medications": [
+      {
+        "drug": "lisinopril 10 mg tablet",
+        "directions": "Take 1 tablet by mouth daily"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "Valtrex 1 gram tablet",
+    "directions": "Take 1 tablet by mouth three times daily for 7 days",
+    "quantity": 21,
+    "refills": 0,
+    "date_written": "2026-05-06",
+    "prescriber_specialty": "internal medicine"
+  }
+}
