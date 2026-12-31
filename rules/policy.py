@@ -485,6 +485,14 @@ SHORT_HIGH_DOSES = {
     "prednisolone": (200, 7, True),
     "doxycycline": (200, None, False),  # the usual daily 200 mg taken at one time
 }
+# DECIDED BY THE PHARMACIST, 2026-12-30: high doses accepted for adults, for new starts and
+# increases too, if the lowest kidney function on the profile is recorded and high enough:
+# (most mg per dose, most mg a day, lowest CrCl or eGFR).
+ACCEPTED_WITH_NORMAL_KIDNEYS = {"gabapentin": (1200, 3600, 60)}
+# DECIDED BY THE PHARMACIST, 2026-12-30: escitalopram 20 mg at 65 or older, twice the usual top for
+# that age, is stopped for a new start or an increase, but not for a patient stable on it. The
+# general rule (ABOVE_USUAL_RATIO and ESTABLISHED_DOSE_RATIO) already does this.
+
 # Oxycodone has no labeled maximum. Above the usual range is major. It is critical above the
 # first ratio for someone with no oxycodone history, or the second for someone who takes it.
 NO_MAXIMUM_CRITICAL_RATIO = 1.99
