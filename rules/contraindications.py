@@ -55,25 +55,74 @@ def _applies(review: Review, row: Record) -> tuple[Severity | None, str]:
         terms = "|".join(
             rf"\b{re.escape(t)}(?:s|es|ing|ding)?\b" for t in criterion["condition_terms"]
         )
-        condition = review.condition_matching(terms)
-        if condition:
-            exception = policy.CONDITION_EXCEPTIONS.get(row.id)
-            if exception and re.search(exception, condition):
-                return None, f'"{condition}" is not the situation this warning covers.'
-            return severity, f"condition: {condition}"
+        excused = ""
+        for condition in review.conditions_matching(terms):
+            if not _excused(review, row.id, condition):
+                return severity, f"condition: {condition}"
+            excused = f'"{condition}" is not the situation this warning covers.'
+        return None, excused
     return None, ""
+
+
+def _excused(review: Review, row_id: str, condition: str) -> bool:
+    """Clear evidence that the warning does not apply. Doubt is never enough."""
+    if event := policy.OLD_EVENT_ROWS.get(row_id):
+        return _long_ago(review, event, condition)
+    if row_id == policy.HEART_BLOCK_ROW:
+        paced = any(
+            re.search(policy.PACEMAKER_PRESENT, text)
+            and not re.search(policy.PACEMAKER_DOUBT, text)
+            for text in (condition, *review.conditions)
+        )
+        pacing_doubt = any(
+            "pacemaker" in text and re.search(policy.PACEMAKER_DOUBT, text)
+            for text in review.conditions
+        )
+        if re.search(r"shock|decompensated", condition):
+            return False
+        mild = re.search(policy.MILD_HEART_BLOCK, condition)
+        return bool(paced and not pacing_doubt) or bool(
+            mild and not re.search(policy.SERIOUS_HEART_BLOCK, condition)
+        )
+    return False
+
+
+def _long_ago(review: Review, event: str, condition: str) -> bool:
+    """A date or "10 years ago" written right after every mention of the event."""
+    if re.search(policy.RECENT_WORDS, condition):
+        return False
+    mentions = len(re.findall(event, condition))
+    dated = re.findall(
+        rf"{event}(?: surgery)?[ ,(]*(?:x ?\d )?(?:in |done |from )?(?:"
+        r"(?:\d{1,2}[/-](?:\d{1,2}[/-])?)?((?:19|20)\d\d)|"
+        r"(\d+) (?:years?|yrs?) ago)\b",
+        condition,
+    )
+    this_year = review.case.as_of.year
+    # A bare year counts only if the event must be more than OLD_EVENT_YEARS ago.
+    ages = [this_year - int(y) - 1 if y else int(n) for y, n in dated]
+    return bool(ages) and len(ages) == mentions and min(ages) >= policy.OLD_EVENT_YEARS
+
+
+def _pregnant_condition(review: Review) -> str | None:
+    """A condition that says the patient is pregnant, unlike "pregnancy prevention"."""
+    for text in review.conditions:
+        rest = re.sub(policy.NOT_PREGNANT_WORDS, " ", text)
+        if re.search(policy.PREGNANCY_WORDS, rest):
+            return text
+    return None
 
 
 def _pregnancy(review: Review, row: Record, severity: Severity) -> tuple[Severity | None, str]:
     patient = review.case.patient
-    recorded = review.condition_matching(r"\bpregnan|\bprenatal|\bgestation|\btrimester")
+    recorded = _pregnant_condition(review)
     if patient.pregnant is None and not recorded:
         low, high = policy.COUNSEL_PREGNANCY_AGES
         if patient.sex == "female" and low <= patient.age <= high:
             review.counsel(f"Tell us if you are or may be pregnant. {row.data['summary']}")
             return None, "pregnancy status is not recorded."
         return None, ""
-    if patient.pregnant is False:
+    if patient.pregnant is False and not recorded:
         return None, ""
     if "aspirin" in row.ingredients:
         daily = amounts(review.rx).daily_mg("aspirin")
@@ -92,19 +141,24 @@ def _pregnancy(review: Review, row: Record, severity: Severity) -> tuple[Severit
             return if_unknown, "pregnancy (week not recorded); applies to early pregnancy."
         if week >= last:
             return None, f"week {week} of pregnancy is after this warning applies."
-    return severity, "pregnancy" + (f", week {week}" if week else "")
+    conflict = " (the profile also says not pregnant)" if patient.pregnant is False else ""
+    return severity, "pregnancy" + (f", week {week}" if week else "") + conflict
 
 
 def _week(review: Review) -> int | None:
-    """Latest week of pregnancy that the recorded conditions allow."""
+    """Latest week of pregnancy that the recorded conditions allow: "39 weeks", "39w1d"."""
+    weeks = []
     for text in review.conditions:
-        if found := re.search(r"\b(\d{1,2})[- ]?(?:weeks?|wks?)\b", text):
-            if re.search(r"pregnan|gestation|prenatal", text):
-                return int(found[1])
+        if re.search(policy.PREGNANCY_WORDS, text):
+            weeks += [
+                int(found)
+                for found in re.findall(r"\b(\d{1,2})[- ]?(?:weeks?|wks?|w)(?![a-z])", text)
+                if 1 <= int(found) <= 43
+            ]
         for pattern, week in ((r"first|1st", 13), (r"second|2nd", 27), (r"third|3rd", 40)):
             if re.search(rf"\b(?:{pattern}) trimester", text):
-                return week
-    return None
+                weeks.append(week)
+    return max(weeks, default=None)
 
 
 def _kidney_unknown(review: Review) -> list[Finding]:
@@ -122,6 +176,7 @@ def _kidney_unknown(review: Review) -> list[Finding]:
                 names,
                 f"Kidney function is not recorded. The patient {why}, and {', '.join(names)} "
                 "depends on it.",
+                "policy:missing-patient-facts",
             )
         ]
     review.note(

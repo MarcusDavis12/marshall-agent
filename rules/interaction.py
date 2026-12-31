@@ -3,18 +3,9 @@
 from core.schemas import Finding, FindingType, Severity
 from rules import policy
 from rules.amounts import amounts
-from rules.context import (
-    Med,
-    Review,
-    classes_of,
-    drug_classes,
-    is_known,
-    make_finding,
-    name_only,
-    unverifiable,
-    word_in,
-)
+from rules.context import Med, Review, is_known, make_finding, unverifiable
 from rules.duplication import class_duplicate
+from rules.names import classes_of, drug_classes, low_risk, name_only
 from tools import Interaction, check_interactions
 from tools.store import store
 
@@ -24,32 +15,24 @@ ORDER = list(Severity)
 def check(review: Review) -> list[Finding]:
     rx = review.rx
     findings: list[Finding] = []
-    unidentified: list[str] = []
     for med in review.current:
         if rx.ingredients and set(med.ingredients) == set(rx.ingredients):
             continue  # the same drug: see refills and duplication
-        if not med.known and not med.ingredients:
-            if word_in(policy.LOW_RISK_UNLISTED, med.text):
-                review.note("interaction", f"{med.text} is not in the tables; treated as low risk.")
-            else:
-                unidentified.append(med.text)
-            continue
-        if not rx.ingredients:
+        if not rx.ingredients or not med.ingredients:
             continue
         result = review.call(check_interactions, list(rx.ingredients), list(med.ingredients))
         hits = [hit for hit in result.interactions]
         if not is_known(rx.ingredients) or not is_known(med.ingredients):
-            hits += _by_class(rx, med)
-            if not hits:
-                unidentified.append(med.text)
+            found = {hit.record_id for hit in hits}
+            hits += [hit for hit in _by_class(rx, med) if hit.record_id not in found]
         worst = _worst(review, med, hits)
         if worst is None:
             continue
         if class_duplicate(review, med):
             continue  # two drugs of one class: rules/duplication.py reports it once
+        if worst.severity != policy.MINOR:
+            review.stopped_for.add(med.text)
         findings.append(worst)
-    if unidentified:
-        findings += _unidentified(review, unidentified)
     return findings
 
 
@@ -124,15 +107,38 @@ def _by_class(a: Med, b: Med) -> list[Interaction]:
     ]
 
 
-def _unidentified(review: Review, names: list[str]) -> list[Finding]:
-    listed = ", ".join(names)
-    if not set(review.rx.ingredients) & policy.HIGH_RISK_DRUGS:
-        review.note("interaction", f"Not checked for interactions (not in the tables): {listed}.")
+def check_unlisted(review: Review) -> list[Finding]:
+    """Current medicines whose interactions could not be fully checked. This runs last, because a
+    medicine that already has a serious finding of its own is not reported a second time."""
+    unread, outside = [], []
+    for med in review.current:
+        if review.same_drug(med) and not med.leftover:
+            continue  # the prescribed drug itself, which rules/dose.py has read
+        if med.ingredients and is_known(med.ingredients) and not med.leftover:
+            continue
+        if not med.ingredients and low_risk(med.text, review.rx.ingredients):
+            review.note("interaction", f"{med.text} is not in the tables; treated as low risk.")
+            continue
+        if med.text in review.stopped_for:
+            review.note("interaction", f"{med.text} was only partly checked for interactions.")
+            continue
+        (unread if med.leftover or not med.ingredients else outside).append(med)
+    if not unread and not outside:
         return []
+    names = [n for med in outside for n in med.ingredients if not is_known([n])]
+    names += [n for med in unread for n in med.ingredients or (name_only(med.text),)]
+    reasons = []
+    if outside:
+        listed = ", ".join(med.text for med in outside)
+        reasons.append(f"not in the tables: {listed}")
+    if unread:
+        listed = ", ".join(med.text for med in unread)
+        reasons.append(f"not recognized, or only in part, and possibly misspelled: {listed}")
     return [
         unverifiable(
-            [*review.rx.ingredients, *map(name_only, names)],
-            f"{review.rx.label} has serious interactions, and these medicines are not in the "
-            f"tables, so they could not be checked: {listed}.",
+            [*review.rx.ingredients, *names],
+            f"Interactions with {review.rx.label} could not be checked for these current "
+            f"medicines ({'; '.join(reasons)}).",
+            "policy:unchecked-current-medicine",
         )
     ]

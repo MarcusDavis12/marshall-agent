@@ -7,7 +7,6 @@ from core.schemas import Finding, FindingType
 from rules import policy
 from rules.amounts import amounts
 from rules.context import Review, make_finding, unverifiable
-from rules.duplication import other_name
 from tools import calc_days_supply, calc_refill_timing
 from tools.store import policy as policy_record
 
@@ -27,15 +26,14 @@ def check_timing(review: Review) -> list[Finding]:
             if schedule:
                 return [
                     unverifiable(
-                        rx.ingredients, f"Refill timing could not be checked: {timing.message}"
+                        rx.ingredients,
+                        f"Refill timing could not be checked: {timing.message}",
+                        "policy:unreadable-prescription",
                     )
                 ]
             review.note("refill timing", timing.message)
             continue
         if timing.status == "allowed":
-            continue
-        if not schedule and other_name(rx, med):
-            review.note("refill timing", f"Filled as {med.text}; see duplication.")
             continue
         if not schedule and _dose_changed(review, med, fill):
             review.note("refill timing", f"Early, but the {rx.label} dose has changed.")
@@ -95,17 +93,24 @@ def check_controlled(review: Review) -> list[Finding]:
     )
 
     def controlled(severity, text, *records):
+        records = records or ("policy:controlled-supply",)
         return make_finding(FindingType.CONTROLLED_SUBSTANCE, severity, names, text, records)
 
     if age_days < 0:
         text = f"The prescription is dated {rx.date_written}, after today ({case.as_of})."
         if schedule:
             return [controlled(policy.CONTROLLED_RULE_SEVERITY, text)]
-        return [unverifiable(names, text)]
+        return [unverifiable(names, text, "policy:unreadable-prescription")]
     if not schedule:
         rule = policy_record("prescription-age-noncontrolled")
         if age_days > rule.data["max_age_days"]:
-            return [unverifiable(names, f"The prescription is {age_days} days old.", rule.id)]
+            return [
+                unverifiable(
+                    names,
+                    f"The prescription is {age_days} days old.",
+                    rule.id,
+                )
+            ]
         return []
 
     findings = []
@@ -155,7 +160,7 @@ def check_controlled(review: Review) -> list[Finding]:
 
 
 def _unusual(review: Review) -> str | None:
-    """Supply length and prescriber type. Policy only: no record supports these."""
+    """Supply length and prescriber type. Project policy only: not from a regulation."""
     label, specialty = (
         review.rx.label,
         (review.case.prescription.prescriber_specialty or "").lower(),

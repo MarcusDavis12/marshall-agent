@@ -7,7 +7,8 @@ from datetime import timedelta
 from core.schemas import Finding, FindingType, Severity
 from rules import policy
 from rules.amounts import Amounts, Step, amount_text, amounts, mg_per_unit
-from rules.context import Review, make_finding, name_only, unverifiable
+from rules.context import Review, make_finding, unverifiable
+from rules.names import name_only
 from tools import DoseCheck, check_dose
 from tools.store import store
 
@@ -35,10 +36,12 @@ def check(review: Review) -> list[Finding]:
                 name,
                 f'"{rx.text}" could not be matched to a drug in the table, so its dose and most '
                 f"safety checks could not be done. {rx.lookup.message}",
+                "policy:unreadable-prescription",
             )
         ]
     dose = amounts(rx)
     unclear = list(dose.problems)
+    unchecked: list[str] = []
     problems: list[Problem] = []
     for index, step in enumerate(dose.steps):
         for ingredient in rx.lookup.dose_basis_ingredients:
@@ -48,11 +51,14 @@ def check(review: Review) -> list[Finding]:
             try:
                 problem = _check_step(review, ingredient, step, loading)
             except Unchecked as reason:
-                unclear.append(str(reason))
+                unchecked.append(str(reason))
                 continue
             if problem:
                 problems.append(problem)
-    if not problems and (jump := _compare_with_current(review, dose)):
+    if not problems and (mix_up := _far_too_little(review, dose)):
+        problems.append(mix_up)
+    jump = _compare_with_current(review, dose)
+    if jump and all(ORDER.index(jump.severity) < ORDER.index(p.severity) for p in problems):
         problems.append(jump)
 
     if rx.lookup.product_status == "not_listed" and not problems:
@@ -80,12 +86,86 @@ def check(review: Review) -> list[Finding]:
                 [r for p in problems for r in p.record_ids],
             )
         )
+    records = []
     if unclear:
-        reasons = "; ".join(dict.fromkeys(unclear))
-        findings.append(
-            unverifiable(rx.ingredients, f"The dose of {rx.label} is not certain: {reasons}.")
-        )
+        records.append("policy:unreadable-prescription")
+    if unchecked:
+        records.append("policy:unchecked-dose")
+    if implausible := _implausible_weight(review):
+        unclear.append(implausible)
+        records.append("policy:missing-patient-facts")
+    if unclear or unchecked:
+        reasons = "; ".join(dict.fromkeys([*unclear, *unchecked]))
+        text = f"The dose of {rx.label} is not certain: {reasons}."
+        findings.append(unverifiable(rx.ingredients, text, *records))
     return findings
+
+
+def _weight_bounds(age: float) -> tuple[float, float]:
+    rows = policy.PLAUSIBLE_WEIGHT_KG
+    return next(((low, high) for under, low, high in rows if age < under), rows[-1][1:])
+
+
+def _implausible_weight(review: Review) -> str | None:
+    patient = review.case.patient
+    low, high = _weight_bounds(patient.age)
+    if patient.weight_kg is None or low <= patient.weight_kg <= high:
+        return None
+    return (
+        f"the recorded weight of {patient.weight_kg:g} kg does not fit age {patient.age:g}, so "
+        "the age, weight or unit may be wrong"
+    )
+
+
+def _child_ceiling(review: Review, name: str, mg: float, per_day: float) -> float | None:
+    """How many times the policy ceiling for a child this daily dose is. A missing or unlikely
+    weight is replaced by the heaviest believable one, so the ratio is never overstated."""
+    patient = review.case.patient
+    ceiling = policy.CHILD_CEILING_MG_PER_KG_PER_DAY.get(name)
+    if ceiling is None or patient.age >= policy.TEEN_AGE:
+        return None
+    low, high = _weight_bounds(patient.age)
+    weight = patient.weight_kg
+    if weight is None or not low <= weight <= high:
+        weight = high
+    return mg * per_day / (ceiling * weight)
+
+
+def _child_overdose(name: str, ratio: float, text: str) -> Problem:
+    return Problem(
+        _ratio_severity(name, ratio),
+        name,
+        f"{text}, is {ratio:.2g} times this project's daily ceiling for a child of this size.",
+        ("policy:child-dose-ceiling",),
+    )
+
+
+def _far_too_little(review: Review, dose: Amounts) -> Problem | None:
+    """ "Give 5 mg" of a liquid that was meant to be 5 mL."""
+    rx, patient = review.rx, review.case.patient
+    if rx.lookup.unit != "mL" or not rx.directions:
+        return None
+    if any(phase.units is not None for phase in rx.directions.phases):
+        return None
+    low, high = _weight_bounds(patient.age)
+    weight = patient.weight_kg if patient.weight_kg and low <= patient.weight_kg <= high else low
+    for step in dose.steps:
+        for name, mg in step.mg.items():
+            volume = mg / mg_per_unit(rx)[name] if mg_per_unit(rx).get(name) else None
+            useful = policy.CHILD_LOWEST_MG_PER_KG_PER_DOSE.get(name, 0) * weight
+            tiny = volume is not None and volume < policy.LIQUID_MIN_ML
+            if mg < policy.FAR_BELOW_USEFUL_FRACTION * useful or (
+                tiny and patient.age >= policy.LIQUID_MIN_AGE
+            ):
+                size = f" ({volume:.2g} mL)" if volume else ""
+                return Problem(
+                    policy.MAJOR,
+                    name,
+                    f"{amount_text(mg)}{size} of this liquid is far below a useful {name} dose. "
+                    "It may have been meant in mL.",
+                    ("policy:child-dose-ceiling",),
+                )
+    return None
 
 
 def _route(review: Review) -> str:
@@ -131,8 +211,13 @@ def _check_step(review: Review, name: str, step: Step, loading: bool) -> Problem
     if result.reason == "route_or_form_not_covered" and lookup.release == "extended":
         return _check_extended_release(review, name, step, run(form="immediate"))
 
+    child = _child_ceiling(review, name, mg, per_day)
     if result.status == "cannot_check":
+        if child and child > 1 + policy.STATED_MG_TOLERANCE:
+            return _child_overdose(name, child, _dose_text(name, result))
         return _explain_unchecked(review, name, result)
+    if child and child > policy.CRITICAL_RATIO and result.status != "over_maximum":
+        return _child_overdose(name, child, _dose_text(name, result))
     if result.status == "not_recommended":
         if _table_covers(name, "renal", review.crcl):
             return None  # rules/contraindications.py reports it
@@ -160,11 +245,26 @@ def _dose_text(name: str, result: DoseCheck) -> str:
     )
 
 
+def _used_to(review: Review, name: str, new_daily_mg: float) -> bool:
+    """The patient already takes nearly this much. An unknown current dose does not count,
+    unless it is the same tablet, which is then a refill."""
+    if not review.established:
+        return False
+    current = _current_daily_mg(review, name)
+    if current is None:
+        strength = review.rx.lookup.stated_mg
+        return any(
+            review.same_drug(m) and m.directions is None and m.lookup.stated_mg == strength
+            for m in review.current
+        )
+    return new_daily_mg <= current * policy.ESTABLISHED_DOSE_RATIO
+
+
 def _explain_unchecked(review: Review, name: str, result: DoseCheck) -> Problem | None:
     if result.reason == "no_labeled_maximum":
         ratio = result.ratio_to_usual or 0
         limit = policy.NO_MAXIMUM_CRITICAL_RATIO
-        if review.established:
+        if _used_to(review, name, result.daily_dose_mg):
             limit = policy.NO_MAXIMUM_CRITICAL_RATIO_ESTABLISHED
             if ratio < limit:
                 review.note("dose", f"{result.message} The patient already takes {name}.")
@@ -197,7 +297,7 @@ def _check_extended_release(
     if ratio >= policy.EXTENDED_RELEASE_PROBLEM_RATIO:
         return Problem(_ratio_severity(name, ratio), name, f"{text}.", tuple(result.record_ids))
     once_a_day = step.daily_units is not None and step.daily_units <= 1
-    if ratio > 1 and not once_a_day and not review.established:
+    if ratio > 1 and not once_a_day and not _used_to(review, name, result.daily_dose_mg):
         raise Unchecked(f"{text}, and this form has no limits of its own")
     review.note(
         "dose", f"Long-acting {name} has no limits of its own; compared with immediate release."
@@ -305,7 +405,7 @@ def _within_range(
     if result.above_usual_range:
         high_alert = name in policy.HIGH_ALERT_DRUGS
         limit = policy.ABOVE_USUAL_RATIO_HIGH_ALERT if high_alert else policy.ABOVE_USUAL_RATIO
-        accepted = loading or step.one_time or review.established
+        accepted = loading or step.one_time or _used_to(review, name, result.daily_dose_mg)
         if (
             result.ratio_to_usual > limit
             and not accepted
@@ -327,11 +427,13 @@ def _within_range(
 
 def _compare_with_current(review: Review, dose: Amounts) -> Problem | None:
     """A large jump from the patient's own dose may be a decimal error under the maximum."""
-    if len(dose.steps) != 1 or dose.steps[0].one_time or dose.steps[0].prn:
+    if len(dose.steps) != 1 or dose.steps[0].one_time:
         return None
     for name in review.rx.lookup.dose_basis_ingredients:
         new, old = dose.daily_mg(name), _current_daily_mg(review, name)
         if not new or not old:
+            continue
+        if dose.steps[0].prn and new < old:
             continue
         ratio = max(new / old, old / new)
         if ratio >= policy.DOSE_JUMP_RATIO:
@@ -342,13 +444,14 @@ def _compare_with_current(review: Review, dose: Amounts) -> Problem | None:
                 name,
                 f"{name} {amount_text(new)} a day is {ratio:.3g} {word} the patient's current "
                 f"{amount_text(old)} a day. Possible decimal or strength error.",
+                ("policy:dose-change",),
             )
     return None
 
 
 def _current_daily_mg(review: Review, name: str) -> float | None:
     for med in review.current:
-        if review.same_drug(med) and med.directions and not med.directions.prn:
+        if review.same_drug(med) and med.directions:
             if daily := amounts(med).daily_mg(name):
                 return daily
     recent = [

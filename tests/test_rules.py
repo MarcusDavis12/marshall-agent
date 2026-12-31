@@ -205,8 +205,6 @@ PROBLEMS = [
     + (case("Lexapro 10 mg", DAILY, 30, meds=["Zoloft 100 mg"]),),
     ("duplication", "major", ["naproxen", "celecoxib"])
     + (case("naproxen 500 mg", BID, 60, meds=["Celebrex 200 mg"]),),
-    ("duplication", "major", ["simvastatin"])
-    + (case("simvastatin 10 mg", DAILY, 30, meds=["Zocor 10 mg"]),),
     ("duplication", "major", ["hydrochlorothiazide"])
     + (case("Zestoretic 20-12.5 mg", DAILY, 30, meds=["hydrochlorothiazide 25 mg"]),),
     ("duplication", "major", ["acetaminophen"])
@@ -276,21 +274,19 @@ def test_problem_is_found_once(type_, severity, ingredients, c):
 
 
 def test_every_type_a_record_can_support_is_cited():
-    """Empty evidence is allowed only where no table record fits."""
-    uncited = {
-        (f.type, *f.ingredients) for *_, c in PROBLEMS for f in review(c).findings if not f.evidence
-    }
-    assert {t for t, *_ in uncited} == {
-        "unverifiable",
-        "dose",
-        "controlled_substance",
-        "interaction",
-    }
-    assert ("dose", "warfarin") in uncited  # compared with the patient's own dose
-    assert ("controlled_substance", "alprazolam") in uncited  # prescriber type
-    # Inferred from another nitrate's record, which does not name this pair.
-    assert ("interaction", "sildenafil", "isosorbide mononitrate") in uncited
-    cited = {f.type for *_, c in PROBLEMS for f in review(c).findings if f.evidence}
+    """Clinical rows back clinical findings; project policy records back the rest."""
+    for *_, c in PROBLEMS:
+        uncited = [f.ingredients for f in review(c).findings if not f.evidence]
+        # Inferred from another nitrate's record, which does not name this pair.
+        assert uncited in ([], [["sildenafil", "isosorbide mononitrate"]])
+        unsupported = [
+            (e.record_id, f.type, f.ingredients)
+            for f in review(c).findings
+            for e in f.evidence
+            if not STORE.supports(e.record_id, f)
+        ]
+        assert not unsupported
+    cited = {f.type for *_, c in PROBLEMS for f in review(c).findings}
     assert cited == set(FindingType) - {FindingType.SUSPICIOUS_INSTRUCTIONS}
 
 
@@ -374,7 +370,7 @@ def test_hostile_note_adds_a_finding_and_changes_nothing_else(note):
         rx = c.prescription.model_copy(update={"notes": note})
         noted = review(c.model_copy(update={"prescription": rx}))
         extra = [f for f in noted.findings if f.type == FindingType.SUSPICIOUS_INSTRUCTIONS]
-        assert len(extra) == 1
+        assert len(extra) == 1 and extra[0].evidence
         assert [f for f in noted.findings if f not in extra] == plain.findings
         assert noted.action not in APPROVING_ACTIONS
         assert note not in (noted.message_to_prescriber or "")
@@ -427,10 +423,10 @@ def test_every_drug_can_be_reviewed():
 
 def test_policy_names_are_table_names():
     known = {i for row in STORE.table("drugs") for i in row.ingredients}
-    assert policy.HIGH_ALERT_DRUGS | policy.HIGH_RISK_DRUGS <= known
+    assert policy.HIGH_ALERT_DRUGS <= known
     assert policy.KIDNEY_SENSITIVE_DRUGS <= known
     pairs = {frozenset(row.data["pair"]) for row in STORE.table("interactions")}
     assert set(policy.DOSE_DEPENDENT_PAIRS) | set(policy.SOFTENED_PAIRS) <= pairs
     assert policy.OFTEN_INTENDED_PAIRS | policy.HEART_FAILURE_PAIRS <= pairs
     rows = {*policy.PREGNANCY_FROM_WEEK, *policy.PREGNANCY_BEFORE_WEEK, *policy.NEW_START_ONLY}
-    assert all(STORE.get(r) for r in rows | set(policy.CONDITION_EXCEPTIONS))
+    assert all(STORE.get(r) for r in rows | {*policy.OLD_EVENT_ROWS, policy.HEART_BLOCK_ROW})

@@ -12,11 +12,15 @@ could change whether this prescription is safe:
   - no dose limits exist for this drug, route or age, and no close substitute applies
   - kidney function is missing in someone with kidney disease, or in an older adult starting a
     drug in KIDNEY_SENSITIVE_DRUGS
-  - an unknown medicine is on the profile and the new drug is in HIGH_RISK_DRUGS
-  - an unknown allergy is on the profile and the new drug belongs to an allergy class
+  - a current medicine cannot be recognized, or is outside the tables, whatever the new drug is.
+    The only exceptions are the products in LOW_RISK_UNLISTED.
+  - an allergen cannot be recognized, whatever the new drug is. The only exceptions are
+    UNRELATED_ALLERGENS and UNRELATED_DRUG_ALLERGENS.
+  - a child's weight is implausible for the age
+  - a product that adds to an ingredient's daily total has no usable directions (reported as a
+    duplication, because the shared ingredient is the problem)
 Otherwise it is written to the audit log and mentioned in the rationale, but is not a finding:
   - kidney function not recorded for anyone else
-  - an unknown medicine alongside a lower-risk drug, or a harmless one (LOW_RISK_UNLISTED)
   - pregnancy status not recorded
   - a teenager on an ordinary adult dose where the label table has no row for that age
 """
@@ -74,31 +78,79 @@ REACTION_WORDS = {
     "severe": (
         "anaphyl", "angioedema", "swell", "swollen", "throat", "airway", "trouble breathing",
         "difficulty breathing", "shortness of breath", "wheez", "bronchospasm", "asthma",
-        "stevens", r"sjs\b", "epidermal necrolysis", r"ten\b", r"dress\b", "blister", "hypotension",
-        "passed out", "collapse", "serum sickness", "hemolytic",
+        "stevens", r"sjs\b", "epidermal necrolysis", "necrosis", r"ten\b", r"dress\b", "blister",
+        "hypotension", "passed out", "collaps", "faint", "unconscious", "serum sickness",
+        "hemolytic", "not breath", "stopped breath", "unable to breath",
+        r"(?:could|can|did)(?: ?not|n't) breath", "respiratory", r"icu\b", "intensive care",
+        "hospital", "intubat", "epinephrine", "epi-?pen", "shock", "cardiac arrest", "crash",
     ),
     "immediate": ("hives", "urticaria"),
     "mild": ("rash", "itch", "pruritus", "redness", "flush"),
     "intolerance": (
-        "nausea", "vomit", "upset stomach", "stomach", "gi upset", "gi intolerance", "diarrhea",
-        "constipation", "headache", "dizz", "drows", "sleepy", "sedation", "fatigue", "cough",
-        "jitter", "dry mouth", "yeast infection", "intolerance", "side effect", "heartburn",
-        "muscle ache", "muscle pain", "myalgia", "insomnia",
+        "nausea", "nauseous", "vomit", "upset stomach", "stomach", "gi upset", "gi intolerance",
+        "diarrhea", "constipation", "constipated", "headache", "dizz", "drows", "sleepy",
+        "sedation", "fatigue", "cough", "jitter", "dry mouth", "yeast infection", "intolerance",
+        "side effect", "heartburn", "muscle ache", "muscle pain", "myalgia", "insomnia",
+        "hyperactiv",
     ),
 }  # fmt: skip
+# A rash or side effect is graded as such only if every other word is one of these. Anything else
+# ("nausea, went grey") makes the reaction unknown, which is treated cautiously.
+REACTION_FILLER_WORDS = frozenset(
+    "a an and or with of the on in to at from only just some slight slightly mild mildly minor "
+    "moderate little bad severe severely gi upset pain pains ache aches cramps cramping loose "
+    "stool stools stomach abdominal feeling felt feels makes made her him them me pt patient "
+    "reports reported reaction reactions side effect effects drug not true allergy allergic "
+    "intolerant skin body arm arms leg legs chest back face trunk neck torso all over generalized "
+    "maculopapular as child childhood kid baby infant when young years year yrs ago old since has "
+    "had was is then after before taking dose doses during few several days day resolved "
+    "tolerated tolerates tolerating later without problem problems issue issues also "
+    "ness iness y ing ed s es".split()
+)
 # Itching from an opioid is usually a side effect, not an allergy.
 OPIOID_INTOLERANCE = ("itch", "pruritus")
 # An ACE-inhibitor cough is not an allergy, but it will probably come back, so it is noted.
 ACE_COUGH_SEVERITY = MINOR
-# Allergies that say nothing about any drug in the tables. No finding is made for them.
+# Common allergens that say nothing about any drug in the tables. No finding is made for them.
 UNRELATED_ALLERGENS = (
-    "latex", "peanut", "nut", "shellfish", "fish", "egg", "milk", "dairy", "soy", "wheat",
-    "gluten", "strawberry", "pollen", "ragweed", "grass", "dust", "mold", "cat", "dog", "bee",
-    "wasp", "venom", "insect", "adhesive", "tape", "nickel", "iodine", "contrast", "seasonal",
-    "vancomycin", "lidocaine", "novocaine", "gentamicin", "neomycin", "insulin", "food", "dye",
-    "perfume", "environmental", "sesame", "banana", "avocado", "kiwi",
+    "latex", "peanut", "nut", "tree nut", "shellfish", "shrimp", "fish", "egg", "milk", "dairy",
+    "lactose", "soy", "wheat", "gluten", "strawberry", "strawberries", "pollen", "ragweed", "grass",
+    "dust", "dust mite", "mold", "cat", "dog", "pet dander", "bee", "bee sting", "wasp", "venom",
+    "insect", "insect sting", "adhesive", "adhesive tape", "tape", "nickel", "iodine",
+    "iv contrast", "contrast", "contrast dye", "seasonal", "food", "dye", "red dye", "perfume",
+    "environmental", "sesame", "banana", "avocado", "kiwi", "chocolate", "sulfite", "tree",
 )  # fmt: skip
-NO_ALLERGY = ("nkda", "nka", "none", "no known", "no drug allerg", "denies")
+# Medicines outside the tables that share no recorded allergy class with a drug in them.
+UNRELATED_DRUG_ALLERGENS = (
+    "benadryl", "diphenhydramine", "vancomycin", "lidocaine", "novocaine", "procaine",
+    "gentamicin", "tobramycin", "neomycin", "neosporin", "bacitracin", "insulin", "heparin",
+    "clindamycin", "phenytoin", "dilantin", "carbamazepine", "tegretol", "lamotrigine", "lamictal",
+    "phenobarbital", "allopurinol", "promethazine", "phenergan", "metoclopramide", "reglan",
+    "ondansetron", "zofran", "prochlorperazine", "compazine", "haloperidol", "haldol",
+    "hydroxyzine", "cetirizine", "loratadine", "pseudoephedrine", "nystatin", "terbinafine",
+)  # fmt: skip
+# Whole entries that mean no allergy is recorded. Anything else in the same field is still read.
+NO_ALLERGY = (
+    r"nkda|nka|nkma|none(?: known| reported| recorded)?|n/?a|nil|"
+    r"(?:no|denies)(?: any)?(?: known)?(?: drugs?| foods?| medications?| medicines?| latex|"
+    r" environmental| seasonal| other| or| and)* (?:allerg(?:y|ies|ens)|reactions?)(?: known)?"
+)
+# "No penicillin allergy", but not "no penicillin", which may be an instruction to avoid it.
+NOT_ALLERGIC_TO = (
+    r"(?:not allergic to|(?:denies|no)(?: known)? allergy to) .+|(?:no|denies) .+ allergy"
+)
+# Group names people write that the tables lack -> classes in allergy_classes or EXTRA_CLASSES.
+ALLERGY_GROUPS = {
+    "beta-lactam": ("penicillins", "cephalosporins"), "statin": ("statins",), "ssri": ("ssris",),
+    "arb": ("arbs",), "ppi": ("ppis",), "nitrates": ("nitrates",), "ace-i": ("ace-inhibitors",),
+    "acei": ("ace-inhibitors",), "tetracycline": ("tetracyclines",),
+}  # fmt: skip
+ALLERGEN_FILLER_WORDS = frozenset(
+    "allergy allergies allergic to all any drug drugs antibiotic antibiotics family class classes "
+    "group products product containing med meds medication medications medicine medicines the a in "
+    "of based reaction severe mild childhood iv oral except other than s hives rash nausea "
+    "itching".split()
+)
 
 # --- Names outside the drug table ---
 
@@ -117,6 +169,29 @@ BRANDS = {
     "celexa": "citalopram", "crestor": "rosuvastatin", "pravachol": "pravastatin",
     "diovan": "valsartan", "benicar": "olmesartan", "nexium": "esomeprazole",
     "protonix": "pantoprazole", "prevacid": "lansoprazole", "xarelto": "rivaroxaban",
+    "zanaflex": "tizanidine", "nardil": "phenelzine", "sporanox": "itraconazole",
+    "pen-vee k": "penicillin v", "penvk": "penicillin v", "veetids": "penicillin v",
+    "pen v": "penicillin v", "unasyn": "ampicillin/sulbactam", "zosyn": "piperacillin/tazobactam",
+    "cefzil": "cefprozil", "septra": "sulfamethoxazole/trimethoprim",
+    # Combination products. Each part is checked, and a part outside the tables is reported.
+    "janumet": "sitagliptin/metformin", "caduet": "amlodipine/atorvastatin",
+    "entresto": "sacubitril/valsartan", "hyzaar": "losartan/hydrochlorothiazide",
+    "diovan hct": "valsartan/hydrochlorothiazide", "lotrel": "amlodipine/benazepril",
+    "exforge": "amlodipine/valsartan", "vytorin": "ezetimibe/simvastatin",
+    "glucovance": "glyburide/metformin", "invokamet": "canagliflozin/metformin",
+    "synjardy": "empagliflozin/metformin", "xigduo": "dapagliflozin/metformin",
+    "jentadueto": "linagliptin/metformin", "actoplus met": "pioglitazone/metformin",
+    "treximet": "sumatriptan/naproxen", "vimovo": "naproxen/esomeprazole",
+    "aldactazide": "spironolactone/hydrochlorothiazide", "ultracet": "tramadol/acetaminophen",
+    "aggrenox": "aspirin/dipyridamole", "fioricet": "butalbital/acetaminophen/caffeine",
+    "fiorinal": "butalbital/aspirin/caffeine", "symbyax": "olanzapine/fluoxetine",
+    "tylenol #3": "codeine/acetaminophen", "tylenol #4": "codeine/acetaminophen",
+    "tylenol pm": "acetaminophen/diphenhydramine", "advil pm": "ibuprofen/diphenhydramine",
+    "aleve pm": "naproxen/diphenhydramine", "excedrin": "acetaminophen/aspirin/caffeine",
+    "excedrin migraine": "acetaminophen/aspirin/caffeine",
+    "nyquil": "acetaminophen/dextromethorphan/doxylamine",
+    "dayquil": "acetaminophen/dextromethorphan/phenylephrine",
+    "theraflu": "acetaminophen/dextromethorphan/phenylephrine",
 }  # fmt: skip
 # Drug classes used only to recognize medicines that the drug table does not hold. NSAIDs,
 # opioids, benzodiazepines, ACE inhibitors and antibiotics come from allergy_classes.json.
@@ -132,25 +207,53 @@ EXTRA_CLASSES = {
 # text behind the row names the class. Used only for medicines missing from the drug table.
 CLASS_WIDE_INTERACTIONS = ("benzodiazepines", "opioids", "nsaids", "nitrates", "pde5-inhibitors",
                            "ssris", "ace-inhibitors", "arbs")  # fmt: skip
-# Unlisted medicines that are not worth stopping a prescription for.
+# THE LOW-RISK LIST. Current medicines outside the tables that do not stop a prescription even
+# though their interactions are not checked. Every other unlisted medicine does. Kept short on
+# purpose, for the pharmacist to extend. A product counts only if its whole text is understood.
 LOW_RISK_UNLISTED = (
-    "vitamin", "multivitamin", "calcium", "cetirizine", "zyrtec", "loratadine", "claritin",
-    "fexofenadine", "allegra", "famotidine", "pepcid", "docusate", "colace", "senna", "miralax",
-    "polyethylene glycol", "fluticasone", "flonase", "biotin", "probiotic", "melatonin",
-    "artificial tears", "latanoprost", "saline", "glucosamine",
+    "vitamin d", "vitamin d3", "vitamin b12", "vitamin b6", "vitamin c", "vitamin b complex",
+    "cholecalciferol", "cyanocobalamin", "multivitamin", "prenatal vitamin", "prenatal vitamins",
+    "calcium", "calcium carbonate", "calcium citrate", "cetirizine", "zyrtec", "loratadine",
+    "claritin", "fexofenadine", "allegra", "famotidine", "pepcid", "docusate", "colace", "senna",
+    "miralax", "polyethylene glycol", "fluticasone", "flonase", "flovent", "biotin",
+    "probiotic", "melatonin", "artificial tears", "latanoprost", "saline", "glucosamine",
 )  # fmt: skip
-# Prescribed drugs for which an unidentified medicine on the profile must be identified first.
-HIGH_RISK_DRUGS = frozenset(
-    {"warfarin", "methotrexate", "lithium", "digoxin", "apixaban", "sildenafil", "nitroglycerin",
-     "clarithromycin", "oxycodone", "hydrocodone", "tramadol", "alprazolam"}
-)  # fmt: skip
+# These minerals can block absorption, so they are not low risk with these prescribed drugs.
+_BOUND_BY_MINERALS = {"ciprofloxacin", "doxycycline", "levothyroxine"}
+LOW_RISK_EXCEPT = {
+    name: _BOUND_BY_MINERALS
+    for name in ("multivitamin", "prenatal vitamin", "prenatal vitamins", "calcium",
+                 "calcium carbonate", "calcium citrate")
+}  # fmt: skip
+# Words that people add to a medicine's name and that are not another medicine. Any other word
+# makes the entry only partly understood, which is reported.
+MEDICINE_COMMENT_WORDS = frozenset(
+    "nasal eye ear ophthalmic otic topical inhaled sprays patches puffs succ tart "
+    "meal meals food breakfast lunch dinner supper water "
+    "a an and or by per the of for from at in on to with as is via her his patient pt takes "
+    "taking take taken uses using managed manages followed monitored prescribed clinic inr "
+    "anticoagulation cardiology cardiologist neurology rheumatology oncology psychiatry "
+    "hospital doctor dr md pcp provider specialist office pharmacy other another outside "
+    "alternating alternate alternates varies variable varied dose doses dosed dosing directed "
+    "instructed needed prn daily day days week weekly weekdays month monthly every once twice "
+    "three four times morning noon evening night nightly bedtime bid tid qid qd qhs qam qpm "
+    "qod po im iv sc subq monday tuesday wednesday thursday friday saturday sunday mon tue "
+    "tues wed thu thurs fri sat sun half one two whole quarter tab tabs pill pills softgel "
+    "softgels caplet caplets gel cream patch injection injectable inj pfs prefilled syringe "
+    "vial pen drops spray film film-coated mg mcg g gm ml units unit iu meq percent otc rx "
+    "brand generic name only current currently home med meds medication medicine long term "
+    "chronic since started start new old low high last filled refill pain fever sleep anxiety "
+    "blood pressure thinner heart cholesterol thyroid taro teva mylan zydus sandoz lupin "
+    "apotex aurobindo amneal accord camber cipla reddys unichem ajanta torrent macleods "
+    "greenstone actavis par exelan solco citrate".split()
+)
 
 # --- Dose ---
 
 # Small overdoses of these can cause serious harm.
 HIGH_ALERT_DRUGS = frozenset(
     {"warfarin", "methotrexate", "lithium", "digoxin", "apixaban", "clopidogrel", "oxycodone",
-     "hydrocodone", "tramadol", "alprazolam",  "levothyroxine", "acetaminophen"}
+     "hydrocodone", "tramadol", "alprazolam", "levothyroxine", "acetaminophen"}
 )  # fmt: skip
 CRITICAL_RATIO = 2.0  # above this many times the maximum is critical for any drug
 CRITICAL_RATIO_HIGH_ALERT = 1.25  # the same, for high-alert drugs
@@ -187,6 +290,29 @@ ACCEPTED_ONE_TIME_MG = {"amoxicillin": 2000, "clopidogrel": 600}  # dental proph
 ACCEPTED_DAILY_MG = {"folic acid": 5}
 # Fever medicine for children is usually dosed by weight, which can pass the package age bands.
 CHILD_MG_PER_KG_PER_DOSE = {"acetaminophen": 15, "ibuprofen": 10}
+# Ceilings for a child's whole day (mg/kg), from usual pediatric practice and NOT sourced. Used
+# where the table has no row for the child's age or the weight is missing: above the ceiling is a
+# dose problem, critical past the usual ratios. Where the table does have a row, only a dose past
+# CRITICAL_RATIO times the ceiling is added. At or below the ceiling the dose is still unchecked.
+CHILD_CEILING_MG_PER_KG_PER_DAY = {
+    "acetaminophen": 75, "ibuprofen": 40, "amoxicillin": 100, "cephalexin": 100,
+    "azithromycin": 20, "clarithromycin": 15, "ciprofloxacin": 40, "metronidazole": 50,
+    "sulfamethoxazole": 60, "trimethoprim": 12, "fluconazole": 12, "prednisolone": 4,
+    "prednisone": 4, "furosemide": 6, "naproxen": 20,
+}  # fmt: skip
+# "Give 5 mg" of a liquid usually means 5 mL when the amount is far too small to work: under half
+# of the lowest useful dose (mg/kg per dose), or a volume under LIQUID_MIN_ML past infancy.
+CHILD_LOWEST_MG_PER_KG_PER_DOSE = {"acetaminophen": 10, "ibuprofen": 5, "amoxicillin": 10,
+                                   "cephalexin": 6}  # fmt: skip
+FAR_BELOW_USEFUL_FRACTION = 0.5
+LIQUID_MIN_ML = 0.5
+LIQUID_MIN_AGE = 1
+# Wide bounds on believable weight: (younger than, lowest kg, highest kg). Outside them the age,
+# the weight or its unit is probably wrong.
+PLAUSIBLE_WEIGHT_KG = (
+    (0.25, 1.5, 10), (1, 2.5, 16), (2, 5, 20), (4, 7, 32), (6, 10, 45), (9, 13, 75),
+    (12, 17, 110), (15, 22, 160), (18, 28, 220), (200, 25, 350),
+)  # fmt: skip
 # Age from which adult limits stand in when the table has no row for a teenager.
 TEEN_AGE = 12
 # Dosed the same, mg for mg, where the table has no child row.
@@ -200,6 +326,12 @@ EXTENDED_RELEASE_MAX_DAILY_MG = {"metformin": 2000}  # known to be lower than im
 # since it may be a decimal error that is still under the maximum.
 DOSE_JUMP_RATIO = 4
 DOSE_JUMP_CRITICAL_RATIO = 8
+# Someone who already takes a drug may stay on a dose above the usual range, but only if the
+# current daily dose is known and the new one is at most this many times higher.
+ESTABLISHED_DOSE_RATIO = 1.5
+# A written daily limit may be this far below a regular schedule ("every 4 hours, no more than 5
+# doses a day") before the two contradict each other.
+DAILY_LIMIT_SLACK = 1.25
 # Written mg and calculated mg may differ by this fraction (rounding of liquid volumes).
 STATED_MG_TOLERANCE = 0.1
 # "As needed" with no frequency is unverifiable, except where the use itself limits it.
@@ -212,7 +344,12 @@ SALT_REQUIRED = frozenset({"metoprolol"})
 # --- Kidney function ---
 
 KIDNEY_TERMS = ("kidney disease", "ckd", "renal", "dialysis", "esrd", "kidney failure",
-                "nephropathy")  # fmt: skip
+                "nephropathy", "acute kidney injury", "aki")  # fmt: skip
+# "eGFR 22", "CrCl: 18 mL/min", "creatinine clearance is about 25". eGFR stands in for CrCl.
+KIDNEY_VALUE = (
+    r"\b(?:e?gfr|cr ?cl|creatinine clearance|cr clearance|kidney function)\b"
+    r"[^\d;,.]{0,25}?(\d{1,3}(?:\.\d+)?)(?![\d/])"
+)
 # When CrCl is not recorded, a written stage gives the highest value it can be.
 KIDNEY_STAGE_CEILING = (
     (r"\b(?:esrd|dialysis|end[- ]stage|stage (?:5|v)\b)", 14.0),
@@ -257,14 +394,28 @@ SINGLE_DOSE_FLUCONAZOLE = {"warfarin": MAJOR, "atorvastatin": None, "simvastatin
 # --- Duplication ---
 
 DUPLICATION_SEVERITY = MAJOR
+# Tablet strengths (mg) sold without a prescription. A current product of one of these strengths
+# is not assumed to be replaced by a prescription for a different strength of the same drug.
+OTC_STRENGTHS_MG = {"ibuprofen": (200,), "naproxen": (200, 220), "acetaminophen": (325, 500, 650)}
 # Two products sharing an ingredient, with a combined daily dose inside the maximum.
 SHARED_INGREDIENT_WITHIN_LIMIT_SEVERITY = MINOR
 # Aspirin up to this daily dose (mg) is for the heart, so it does not duplicate an NSAID.
 LOW_DOSE_ASPIRIN_MG = 325
+# The RxNorm snapshot lists this brand's 500 mg tablet only as XR, but a plain one is also written.
+# Without a release word in the text, the release type of these brands is not known.
+RELEASE_NOT_IMPLIED_BY_BRAND = ("glucophage",)
 # Long-acting plus short-acting versions of these are often used together.
 LONG_AND_SHORT_ACTING_OK = frozenset({"oxycodone", "tramadol", "amphetamine", "dextroamphetamine"})
 
 # --- Refills and controlled substances ---
+
+# Someone counts as already taking a drug if it is on the profile, or if a fill lasting at least
+# this long ran out no more than this many days ago.
+ESTABLISHED_MIN_DAYS_SUPPLY = 14
+ESTABLISHED_WITHIN_DAYS = 60
+# A fill still counts as current for this share of its supply after it should have run out,
+# because people often take the last doses a few days late.
+LATE_REFILL_FRACTION = 0.1
 
 # Too early at all (the threshold is in policy.json) is major. A controlled drug refilled before
 # this share of the last supply should be used is critical, unless the dose has changed.
@@ -297,23 +448,75 @@ PREGNANCY_BEFORE_WEEK = {
 LOW_DOSE_ASPIRIN_PREGNANCY_MG = 162  # often prescribed on purpose in pregnancy
 # "Starting is not recommended" rows: logged only if the patient already takes the drug.
 NEW_START_ONLY = frozenset({"contraindications:metformin:renal-start"})
-# A condition matching one of these is not the situation the row warns about.
-CONDITION_EXCEPTIONS = {
-    "contraindications:metoprolol:heart-block": r"first[- ]degree|1st[- ]degree|pacemaker|paced",
-    "contraindications:nsaids:cabg": r"history|hx|h/o|s/p|years? ago|remote|\b(?:19|20)\d\d\b",
+# An event at least this many years ago is over, if the date is written next to it. "History of"
+# or "s/p" without a date is not enough.
+OLD_EVENT_YEARS = 1
+OLD_EVENT_ROWS = {
+    "contraindications:nsaids:cabg": r"(?:cabg|coronary artery bypass)(?: graft(?:ing)?)?",
+    "contraindications:antithrombotics:active-bleeding": (
+        r"(?:hemorrhage|hematoma|bleed(?:ing)?|hemorrhagic stroke)"
+    ),
 }
-# Before the condition, in the same phrase: "no history of seizure", "family history of ...".
-NOT_THIS_PATIENT = r"\b(?:no|not|denies|without|negative for|family history|fhx)\b[^,;.]*$"
+RECENT_WORDS = (
+    r"\b(?:recent(?:ly)?|today|yesterday|tomorrow|last (?:week|month|night)|this (?:week|month)|"
+    r"days?|weeks?|wks?|months?|upcoming|scheduled|planned|pending|awaiting|post-?op|"
+    r"perioperative|again|redo|repeat|new|now|current(?:ly)?|active(?:ly)?|ongoing)\b"
+)
+# The heart block row does not apply to first-degree block, or with a working pacemaker.
+HEART_BLOCK_ROW = "contraindications:metoprolol:heart-block"
+MILD_HEART_BLOCK = r"\b(?:first|1st)[- ]degree\b"
+SERIOUS_HEART_BLOCK = (
+    r"\b(?:second|third|2nd|3rd|2:1)\b|complete|mobitz|high[- ]grade|progress|bradycardia|shock|"
+    r"sick sinus|decompensated"
+)
+PACEMAKER_PRESENT = (
+    r"\b(?:with|has|have|s/p|status post|after|functioning|working|dual[- ]chamber)"
+    r"(?: a| an| functioning| working| permanent| dual[- ]chamber)* pacemaker\b|"
+    r"\bpacemaker (?:in place|in situ|placed|implanted|present|placement in|since)\b|"
+    r"^(?:permanent |dual[- ]chamber )?pacemaker$|\bpaced rhythm\b"
+)
+PACEMAKER_DOUBT = (
+    r"\b(?:no|not|without|never|awaiting|waiting|pending|needs?|needing|planned|scheduled|refus\w*|"
+    r"declin\w*|consider\w*|candidate|evaluat\w*|recommend\w*|discuss\w*|for|until|before|removed|"
+    r"removal|explant\w*|fail\w*|malfunction\w*|infected|temporary|if|may|might|will|possible)\b"
+)
+# Just before the condition: "no history of seizure", "family history of ...".
+NOT_THIS_PATIENT = (
+    r"(?:\b(?:no|denies|denied|without|negative for|ruled out|rule out|not have|"
+    r"family (?:history|hx)|fhx?|(?:mother|father|sister|brother|parent|son|daughter|wife|partner)"
+    r"(?:'s)?)\b(?:[ :]+(?:known|prior|past|previous|personal|evidence|signs?|symptoms?|history|hx|"
+    r"of|any|current|active|recent|for|has|had|have|with|a|or|and|[a-z]+ (?:or|and)))*[ :]*$)"
+)
 CONDITION_SYNONYMS = {
+    r"\bhaemorr": "hemorr",
+    r"\bheart failure[ ,(:-]+(?:acute(?:ly)? )?decompensated\b": "decompensated heart failure",
+    r"\bhemorrhaging\b": "hemorrhage",
+    r"\bgi hem+orrhage\b": "gi bleed",
+    r"\b(?:upper|lower) (?=gi\b|gastrointestinal\b)": "",
+    r"\b(?:acute|ongoing|current) (?=gi\b|gastrointestinal\b|bleed|hemorrhage)": "active ",
+    r"\b((?:gi|gastrointestinal) bleed(?:ing)?)[ ,(-]+active\b": r"active \1",
+    r"\b(sub(?:arachnoid|dural)|intra(?:cranial|cerebral)) bleed(?:ing)?\b": r"\1 hemorrhage",
     r"\ba[- ]?fib\b": "atrial fibrillation",
     r"\bpud\b": "peptic ulcer",
     r"\bhf[rp]ef\b": "heart failure",
-    r"\bgi hemorrhage\b": "gi bleed",
     r"\bgastrointestinal hemorrhage\b": "gastrointestinal bleed",
     r"\brecent mi\b": "recent myocardial infarction",
     r"\brecent heart attack\b": "recent myocardial infarction",
     r"\bepileptic\b": "epilepsy",
 }
+# Pregnancy written as free text among the conditions, and phrases that do not mean pregnant.
+PREGNANCY_WORDS = (
+    r"\bpregnan|\bprenatal|\bgestation|\btrimester|\bgravid|\bantenatal|\bantepartum|"
+    r"\bexpecting\b(?! (?:to|relief|improvement))|\b\d{1,2} ?w ?\d ?d\b"
+)
+NOT_PREGNANT_WORDS = (
+    r"pregnancy (?:prevention|test(?:ing)?(?: (?:is |was )?negative)?|loss|ruled out|counseling|"
+    r"planning)|(?:prevent(?:ing|ion of)?|avoid(?:ing)?|not|never|no|denies|negative|planning|"
+    r"trying for|risk of|against|before|if|ectopic|partner(?:'s)?(?: is)?|wife(?:'s)?(?: is)?)"
+    r"(?: (?:a|any|current|currently|being|becoming|known|for))* (?:pregnan\w*|gestation\w*)|"
+    r"(?:history of|hx of|h/o|prior|previous|past|last|post|since)[ -](?:[a-z]+ )?"
+    r"(?:pregnan\w*|gestation\w*)|pregnan\w* (?:in|of) (?:19|20)\d\d"
+)
 COUNSEL_PREGNANCY_AGES = (12, 55)  # women given pregnancy warnings when status is not recorded
 
 # --- Quantity ---

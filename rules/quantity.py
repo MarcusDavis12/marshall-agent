@@ -34,13 +34,13 @@ def check(review: Review) -> list[Finding]:
     text += f"{quantity:g}."
     prn = any(s.prn for s in dose.steps)
     if ratio < policy.QUANTITY_SHORT_RATIO and not prn:
-        return [unverifiable(rx.ingredients, f"{text} The intended course is not clear.")]
+        return [_unclear(review, f"{text} The intended course is not clear.")]
     over = policy.LIQUID_OVER_RATIO if liquid else policy.QUANTITY_OVER_RATIO
     if ratio > over and quantity - needed >= 1:
         if prn and not rx.lookup.schedule:
             review.note("quantity", text)
             return []
-        return [unverifiable(rx.ingredients, f"{text} The intended course is not clear.")]
+        return [_unclear(review, f"{text} The intended course is not clear.")]
     return []
 
 
@@ -57,9 +57,9 @@ def _open_ended(review: Review, steps, quantity: float) -> list[Finding]:
     if steps[0].prn:
         review.note("quantity", f"The quantity lasts {supply.days_supply} days or more.")
         return []
-    return [
-        unverifiable(
-            review.rx.ingredients,
-            f"The quantity of {quantity:g} lasts {supply.days_supply} days, which may be an error.",
-        )
-    ]
+    text = f"The quantity of {quantity:g} lasts {supply.days_supply} days, which may be an error."
+    return [_unclear(review, text)]
+
+
+def _unclear(review: Review, text: str) -> Finding:
+    return unverifiable(review.rx.ingredients, text, "policy:unreadable-prescription")

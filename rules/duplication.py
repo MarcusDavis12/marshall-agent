@@ -1,19 +1,23 @@
 """Duplicate therapy: the same ingredient twice, or two drugs of one class."""
 
-import re
 from collections.abc import Iterable
 
 from core.schemas import Finding, FindingType, Severity
 from rules import policy
 from rules.amounts import amounts
-from rules.context import Med, Review, classes_of, is_known, make_finding
-from tools import calc_refill_timing, check_dose, check_interactions
-from tools.store import store
+from rules.context import Med, Review, is_known, make_finding
+from rules.names import classes_of
+from tools import check_dose, check_interactions
+from tools.drugs import RELEASE_WORDS
 
 
 def check(review: Review) -> list[Finding]:
-    found = [_compare(review, med) for med in review.current]
-    findings = [f for f in found if f]
+    findings: list[Finding] = []
+    for med in review.current:
+        if finding := _compare(review, med):
+            findings.append(finding)
+            review.stopped_for.add(med.text)
+    findings += _totals(review, has_class_finding=bool(findings))
     review.audit.record(
         review.case.id,
         "check_duplication",
@@ -24,95 +28,69 @@ def check(review: Review) -> list[Finding]:
 
 
 def _compare(review: Review, med: Med) -> Finding | None:
+    """A different release form of the same drug, or another drug of the same class."""
     rx = review.rx
-    shared = sorted(set(rx.ingredients) & set(med.ingredients))
-    if shared and set(rx.ingredients) == set(med.ingredients):
+    if rx.ingredients and set(rx.ingredients) == set(med.ingredients):
         return _same_drug(review, med)
-    if other := [i for i in shared if i != "acetaminophen"]:
-        if _long_with_short(rx, med, other):
-            review.note("duplication", f"Long- and short-acting {other[0]} are often combined.")
-            return None
-        return _shared_ingredient(review, med, other)
+    if set(rx.ingredients) & set(med.ingredients) - {"acetaminophen"}:
+        return None  # a shared ingredient: see _totals
     if group := class_duplicate(review, med):
         return _finding(
             review,
-            med,
+            [med],
             _class_severity(rx, med),
             [*rx.ingredients, *med.ingredients],
             f"{rx.label} and {med.label} ({med.source}) are both {group}.",
         )
-    if shared:
-        return _shared_ingredient(review, med, shared)
     return None
 
 
 def _finding(
-    review: Review, med: Med, severity: Severity, ingredients: list[str], text: str
+    review: Review, meds: list[Med], severity: Severity, ingredients: list[str], text: str
 ) -> Finding:
+    records = [r for med in meds for r in med.lookup.record_ids]
     return make_finding(
         FindingType.DUPLICATION,
         severity,
         ingredients,
         text,
-        [*review.rx.lookup.record_ids, *med.lookup.record_ids],
+        [*review.rx.lookup.record_ids, *records],
     )
 
 
 def _same_drug(review: Review, med: Med) -> Finding | None:
-    """Usually this is the refill or dose change of a medicine the patient already takes."""
+    """Usually the refill or dose change of a medicine the patient already takes, under either
+    its brand or generic name. Taking it too early is for rules/refills.py to report."""
     rx = review.rx
     if _long_with_short(rx, med, rx.ingredients):
         review.note("duplication", f"Long- and short-acting {rx.label} are often combined.")
         return None
-    if _releases_differ(rx, med):
-        reason = "in a different release form"
-    elif other_name(rx, med) and not _refill_is_due(review):
-        reason = f"under another name ({med.text})"
-    else:
-        review.note(
-            "duplication",
-            f"{rx.label} is already on the profile; read as a refill or dose change, not a "
-            "second supply.",
-        )
+    if not _releases_differ(rx, med):
         return None
     return _finding(
         review,
-        med,
+        [med],
         policy.DUPLICATION_SEVERITY,
         list(rx.ingredients),
-        f"The patient already takes {rx.label} {reason}. Confirm this replaces it.",
+        f"The patient already takes {rx.label} in a different release form. Confirm this "
+        "replaces it.",
     )
 
 
 def _releases_differ(a: Med, b: Med) -> bool:
-    releases = {a.lookup.release, b.lookup.release}
+    releases = {_release(a), _release(b)}
     return "extended" in releases and None not in releases and len(releases) > 1
+
+
+def _release(med: Med) -> str | None:
+    words = med.text.lower().split()
+    if set(words) & set(policy.RELEASE_NOT_IMPLIED_BY_BRAND) and not set(words) & {*RELEASE_WORDS}:
+        return None
+    return med.lookup.release
 
 
 def _long_with_short(a: Med, b: Med, shared: Iterable[str]) -> bool:
     return _releases_differ(a, b) and set(shared) <= policy.LONG_AND_SHORT_ACTING_OK
-
-
-def _refill_is_due(review: Review) -> bool:
-    """The supply on record has nearly run out, so this is a refill under another name."""
-    timings = [
-        calc_refill_timing(f.date_filled, f.days_supply, review.case.as_of, False).status
-        for med, f in review.fills
-        if review.same_drug(med)
-    ]
-    return bool(timings) and all(t == "allowed" for t in timings)
-
-
-def other_name(a: Med, b: Med) -> bool:
-    """One is written by brand and the other is not, or by a different brand."""
-    return _brand(a) != _brand(b)
-
-
-def _brand(med: Med) -> str | None:
-    """The brand name written, if any."""
-    row = store().get(med.lookup.record_ids[0]) if med.lookup.record_ids else None
-    names = row.data["brand_names"] if row else []
-    return next((b for b in names if re.search(rf"(?i)\b{re.escape(b)}\b", med.text)), None)
 
 
 def class_duplicate(review: Review, med: Med) -> str | None:
@@ -149,28 +127,89 @@ def _class_severity(rx: Med, med: Med) -> Severity:
     return policy.DUPLICATION_SEVERITY
 
 
-def _shared_ingredient(review: Review, med: Med, shared: list[str]) -> Finding | None:
-    """Two products with one ingredient in common, such as Norco and Tylenol."""
+def _replaced(review: Review) -> Med | None:
+    """The current product that this prescription continues: the same drug, preferably in the
+    same strength. An over-the-counter strength is not assumed to be replaced by another one."""
     rx = review.rx
-    name = shared[0]
-    text = f"{rx.label} and {med.label} ({med.source}) both contain {name}"
-    if name != "acetaminophen":
-        return _finding(review, med, policy.DUPLICATION_SEVERITY, shared, f"{text}.")
-    ours, theirs = amounts(rx).daily_mg(name), amounts(med).daily_mg(name)
-    if ours and theirs:
-        total = ours + theirs
-        result = review.call(check_dose, name, total / 24, 24, review.case.patient.age)
-        if result.status == "over_maximum":
-            return _finding(
-                review,
-                med,
-                policy.DUPLICATION_SEVERITY,
-                shared,
-                f"{text}: up to {total:g} mg a day together, above the {result.max_daily_mg:g} mg "
-                "maximum.",
-            )
-        text += f", up to {total:g} mg a day together"
+    same = [m for m in review.current if m.ingredients and review.same_drug(m)]
+    strength = rx.lookup.stated_mg
+
+    def added(med: Med) -> bool:
+        otc = policy.OTC_STRENGTHS_MG.get(rx.ingredients[0], ()) if rx.ingredients else ()
+        return med.lookup.stated_mg != strength and any(v in otc for v in med.lookup.stated_mg)
+
+    same = [m for m in same if not added(m)]
+    return next((m for m in same if m.lookup.stated_mg == strength), same[0] if same else None)
+
+
+def _totals(review: Review, has_class_finding: bool) -> list[Finding]:
+    """Add up each prescribed ingredient over the prescription and every current product."""
+    rx, replaced = review.rx, _replaced(review)
+    if replaced:
+        review.note(
+            "duplication",
+            f"{rx.label} is already on the profile; read as a refill or dose change, not a "
+            "second supply.",
+        )
+    findings: list[Finding] = []
+    for name in rx.ingredients:
+        others = [m for m in review.current if m is not replaced and name in m.ingredients]
+        others = [m for m in others if m.text not in review.stopped_for or _products_differ(rx, m)]
+        others = [m for m in others if not _long_with_short(rx, m, [name])]
+        if others and (found := _total(review, name, others, has_class_finding)):
+            findings.append(found)
+    return _one_per_product(findings)
+
+
+def _products_differ(a: Med, b: Med) -> bool:
+    return set(a.ingredients) != set(b.ingredients)
+
+
+def _one_per_product(findings: list[Finding]) -> list[Finding]:
+    """Two combination products can share two ingredients. That is one problem."""
+    if len(findings) < 2:
+        return findings
+    findings.sort(key=lambda f: list(Severity).index(f.severity))
+    names = list(dict.fromkeys(i for f in findings for i in f.ingredients))
+    text = " ".join(f.description for f in findings)
+    return [findings[0].model_copy(update={"ingredients": names, "description": text})]
+
+
+def _total(review: Review, name: str, others: list[Med], quiet: bool) -> Finding | None:
+    rx = review.rx
+    same_drug = all(review.same_drug(m) for m in others)
+    products = ", ".join(m.text for m in others)
+    text = f"{rx.label} and the patient's current {products} all contain {name}"
+    parts = [amounts(m).daily_mg(name) for m in (rx, *others)]
+    total = sum(p for p in parts if p)
+    result = None
+    if total:
+        result = review.call(
+            check_dose, name, total / 24, 24, review.case.patient.age, review.case.patient.weight_kg
+        )
+    over = result is not None and result.status == "over_maximum"
+    if over and result.exceeded == ["frequency"]:
+        over = False
     limit = check_dose(name, 1, 1, review.case.patient.age).max_daily_mg
-    if limit:
-        review.counsel(f"Do not take more than {limit:g} mg of {name} a day from all products.")
-    return _finding(review, med, policy.SHARED_INGREDIENT_WITHIN_LIMIT_SEVERITY, shared, f"{text}.")
+    severity = policy.DUPLICATION_SEVERITY
+    if over:
+        at_least = "" if None not in parts else "at least "
+        text += f": {at_least}{total:g} mg a day together, above the maximum"
+    elif None in parts:
+        text += ", and the total daily amount cannot be verified because directions are missing"
+    elif limit is None and name == "acetaminophen":
+        text += f": {total:g} mg a day together, which cannot be compared with a limit"
+    else:
+        text += f": up to {total:g} mg a day together"
+        if same_drug:  # two strengths of one drug, taken together within the limit
+            review.note("duplication", f"{text}.")
+            return None
+        if name == "acetaminophen":
+            severity = policy.SHARED_INGREDIENT_WITHIN_LIMIT_SEVERITY
+            review.counsel(f"Do not take more than {limit:g} mg of {name} a day from all products.")
+    if quiet and not over:
+        review.note("duplication", f"{text}.")
+        return None
+    if severity != policy.SHARED_INGREDIENT_WITHIN_LIMIT_SEVERITY:
+        review.stopped_for.update(m.text for m in others)
+    return _finding(review, others, severity, [name], f"{text}.")
