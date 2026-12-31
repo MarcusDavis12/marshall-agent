@@ -489,6 +489,8 @@ SHORT_HIGH_DOSES = {
 # increases too, if the lowest kidney function on the profile is recorded and high enough:
 # (most mg per dose, most mg a day, lowest CrCl or eGFR).
 ACCEPTED_WITH_NORMAL_KIDNEYS = {"gabapentin": (1200, 3600, 60)}
+# DECIDED BY THE PHARMACIST, 2026-12-30: a sudden increase of gabapentin to DOSE_JUMP_RATIO times
+# the current daily dose or more is still questioned, whatever the kidney function.
 # DECIDED BY THE PHARMACIST, 2026-12-30: escitalopram 20 mg at 65 or older, twice the usual top for
 # that age, is stopped for a new start or an increase, but not for a patient stable on it. The
 # general rule (ABOVE_USUAL_RATIO and ESTABLISHED_DOSE_RATIO) already does this.
