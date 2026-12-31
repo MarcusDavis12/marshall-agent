@@ -126,8 +126,12 @@ def _dose(med: Med, phase: Phase, unit_mg: dict[str, float], problems: list[str]
         if per_day is None:
             problems.append('"as needed" is written with no limit on how often')
     limit = med.directions.max_daily_mg
-    if limit:
-        target = "acetaminophen" if "acetaminophen" in mg else names[0]
+    target = "acetaminophen" if "acetaminophen" in mg else names[0]
+    slack = 1 if med.directions.prn else policy.DAILY_LIMIT_SLACK
+    least = 0 if med.directions.prn else phase.doses_per_day_min * mg[target]
+    if limit and (mg[target] > limit or least > limit * slack):
+        problems.append("the daily limit in the directions contradicts the dose or schedule")
+    elif limit:
         per_day = min(per_day or limit / mg[target], limit / mg[target])
     return Step(
         mg=mg,

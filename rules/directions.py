@@ -10,6 +10,7 @@ import re
 from typing import Literal
 
 from core.schemas import Strict
+from rules import policy
 
 Unit = Literal["solid", "mL", "puff"]
 
@@ -204,7 +205,12 @@ def _normalize(text: str) -> str:
     s = re.sub(r"\b1 times or 2 times\b", "1-2 times", s)
     s = re.sub(r"\bat (?:the )?(?:first sign|onset) of\b", "prn for", s)
     s = re.sub(r"\b(?:as|if|when) needed\b|\bprn\b", "prn", s)
-    s = re.sub(r"\bat (\d{1,2})(?::\d\d)? ?(am|pm)\b", r"\2", s)
+    # "Each night at 9 pm" and "at 9 pm every night" name one time, not two.
+    clock = r"(?:at |around |about )*\d{1,2}(?: ?:\d\d| , \d\d)? ?pm"
+    night = r"(?:(?:each|every|in the|at) )?(?:night|evening|bedtime)|nightly|qhs|qpm"
+    s = re.sub(rf"\b({night})[ ,]*{clock}\b", r"\1", s)
+    s = re.sub(rf"\b{clock}[ ,]*({night})\b", r"\1", s)
+    s = re.sub(r"\bat (\d{1,2})(?::\d\d| , \d\d)? ?(am|pm)\b", r"\2", s)
     s = re.sub(r"\b(breakfast|lunch),? and (?=lunch|dinner|supper)", r"\1 and with ", s)
     s = re.sub(rf"\bfever (?:greater than|over|above|>) ?{NUM}(?: ?f\b)?", "fever", s)
     s = re.sub(r"\bthrough\b|\bthru\b", "-", s)
@@ -376,7 +382,17 @@ def _pull_frequency(text: _Text, caps: _Caps, prn: bool) -> tuple[float | None, 
         return None, 0
     else:
         return None
-    return (min(high, caps.doses) if caps.doses else high), (0 if prn else low)
+    if caps.doses:
+        _check_limit(prn, low, 1, caps.doses)
+        high = min(high, caps.doses)
+    return high, (0 if prn else low)
+
+
+def _check_limit(prn: bool, least: float, one_dose: float, limit: float) -> None:
+    """A daily limit may trim "as needed" doses. It may not contradict the dose itself, or a
+    regular schedule: picking either half would be a guess."""
+    if one_dose > limit or (not prn and least > limit * policy.DAILY_LIMIT_SLACK):
+        raise _NotParsed("the daily limit contradicts the dose or schedule")
 
 
 def _parse_phase(segment: str, caps: _Caps, prn: bool) -> Phase:
@@ -385,6 +401,9 @@ def _parse_phase(segment: str, caps: _Caps, prn: bool) -> Phase:
     repeat = text.pull(
         rf"(?:may |can )?repeat(?: dose)?(?: 1 times| x ?1)? (?:in|after) {RANGE} ?"
         rf"({HOURS}|days?|weeks?)(?: 1 times| x ?1)?"
+        r"(?: if (?:the )?(?:symptoms?|infection|itching|discharge|headache|migraine|pain)"
+        r"(?: (?:is|are|has|have|still|do|does))*(?: not)?"
+        r" (?:persists?|continues?|remains?|returns?|present|resolved?|improved?|gone|better))?"
     )
     text.pull(r"(?:and )?(?:may |can )?repeat(?: dose)?(?= (?:every|q))")
 
@@ -463,7 +482,7 @@ def _parse_phase(segment: str, caps: _Caps, prn: bool) -> Phase:
         raise _NotParsed("the dose is zero")
     daily = units * high if units and high else None
     if caps.units and units:
-        units = min(units, caps.units)
+        _check_limit(prn, units_min * low, units, caps.units)
         daily = min(daily or caps.units, caps.units)
         high = min(high, caps.units / units) if high else caps.units / units
     return Phase(
@@ -552,6 +571,8 @@ def _parse(raw: str) -> dict:
         _pull_reasons(step)
         if len(steps) > 1 and step.leftover() in ("", "stop"):
             if as_needed_step and phases:  # "... for 3 days, then as needed" has no end date
+                if phases[-1].days is None:
+                    raise _NotParsed("the directions are both scheduled and as needed")
                 phases[-1] = phases[-1].model_copy(update={"days": None})
             continue
         starts = [

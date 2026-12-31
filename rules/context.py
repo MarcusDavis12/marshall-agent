@@ -4,7 +4,7 @@ import re
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from datetime import timedelta
-from functools import cache, cached_property
+from functools import cached_property
 from typing import Any
 
 from pydantic import BaseModel
@@ -13,32 +13,9 @@ from core.audit import AuditLog
 from core.schemas import CaseInput, Evidence, Finding, FindingType, Severity
 from rules import policy
 from rules.directions import Directions, parse_directions
+from rules.names import read_medicine, resolve
 from tools import DrugLookup, lookup_drug
 from tools.store import known_ingredients, store
-
-
-def word_in(words: Iterable[str], text: str) -> str | None:
-    """The first of `words` that appears in `text` as a whole word (or its plural)."""
-    text = text.lower()
-    return next(
-        (w for w in words if re.search(rf"(?<!\w){re.escape(w.lower())}(?:s|es)?(?!\w)", text)),
-        None,
-    )
-
-
-@cache
-def drug_classes() -> dict[str, frozenset[str]]:
-    """Class name -> member ingredients, for recognizing drugs outside the drug table."""
-    classes = {
-        row.id.split(":")[1]: frozenset(m.lower() for m in row.data["members"])
-        for row in store().table("allergy_classes")
-        if row.data["kind"] == "membership"
-    }
-    return classes | {name: frozenset(m) for name, m in policy.EXTRA_CLASSES.items()}
-
-
-def classes_of(ingredient: str) -> set[str]:
-    return {name for name, members in drug_classes().items() if ingredient in members}
 
 
 @dataclass(frozen=True)
@@ -48,8 +25,9 @@ class Med:
     text: str
     lookup: DrugLookup
     directions: Directions | None
-    ingredients: tuple[str, ...]  # from the table, or recognized by class membership only
+    ingredients: tuple[str, ...]  # from the table, or recognized by name only
     source: str = "prescribed"
+    leftover: str = ""  # words that were not understood and could be another medicine
 
     @property
     def known(self) -> bool:
@@ -60,50 +38,20 @@ class Med:
         return self.lookup.drug or (self.ingredients[0] if self.ingredients else self.text)
 
 
-_SIG_START = re.compile(
-    r"(?i)[\s,(-]+(?=(?:take|daily|once|twice|every|bid|tid|qid|qd|qhs|q\d+h|prn|as needed|po|"
-    r"by mouth|at bedtime|nightly|weekly|three times|\d+ (?:tab|cap|puff))\b)"
-)
-
-
-def name_only(text: str) -> str:
-    """ "Amiodarone 200 mg tablet" -> "amiodarone", for naming a drug outside the tables."""
-    return re.split(r"[\s,(]*\d", text)[0].strip().lower() or text.strip().lower() or "unknown"
-
-
-def with_generic_names(text: str) -> str:
-    for brand, generic in policy.BRANDS.items():
-        text = re.sub(rf"(?i)\b{re.escape(brand)}\b", generic, text)
-    return text
-
-
-def resolve(text: str) -> tuple[DrugLookup, str | None]:
-    """Look up a drug. If that fails, retry with a brand swapped for its generic name, then with
-    directions split off ("warfarin 5 mg daily"), which are returned as the second value."""
-    first = lookup_drug(text)
-    if first.status == "resolved":
-        return first, None
-    renamed = with_generic_names(text)
-    if renamed != text and (found := lookup_drug(renamed)).status == "resolved":
-        return found, None
-    if cut := _SIG_START.search(renamed):
-        found = lookup_drug(renamed[: cut.start()])
-        if found.status == "resolved":
-            return found, renamed[cut.end() :].strip(" )")
-    return first, None
-
-
 def make_med(text: str, directions: str | None, source: str) -> Med:
     lookup, trailing = resolve(text)
-    ingredients = tuple(lookup.ingredients)
+    ingredients, leftover = tuple(lookup.ingredients), ""
     if not ingredients:
-        members = sorted({m for group in drug_classes().values() for m in group})
-        renamed = with_generic_names(text)
-        ingredients = tuple(m for m in members if word_in([m], renamed))
+        reading = read_medicine(text)
+        ingredients, leftover = tuple(sorted(reading.names)), reading.leftover
+        if ingredients and source != "prescribed":
+            # "warfarin (dose varies)" is still warfarin, though its strength is not clear.
+            named = lookup_drug(" ".join(ingredients))
+            lookup = named if named.status == "resolved" else lookup
     sig = directions or trailing
     if trailing and not directions and not re.match(r"(?i)take|\d", trailing):
         sig = f"take 1 {trailing}"  # "warfarin 5 mg daily" means one 5 mg dose daily
-    return Med(text, lookup, parse_directions(sig) if sig else None, ingredients, source)
+    return Med(text, lookup, parse_directions(sig) if sig else None, ingredients, source, leftover)
 
 
 @dataclass
@@ -114,6 +62,7 @@ class Review:
     audit: AuditLog = field(default_factory=AuditLog)
     notes: list[str] = field(default_factory=list)  # for the rationale: known, but not findings
     counseling: list[str] = field(default_factory=list)
+    stopped_for: set[str] = field(default_factory=set)  # medicines a serious finding is about
 
     def call(self, tool: Callable[..., Any], *args: Any, **kwargs: Any) -> Any:
         """Run a tool and record its input and result."""
@@ -163,7 +112,8 @@ class Review:
         ]
         listed = {m.ingredients or (m.text.lower(),) for m in meds}
         for med, fill in self.fills:
-            runs_out = fill.date_filled + timedelta(days=fill.days_supply)
+            late = int(fill.days_supply * policy.LATE_REFILL_FRACTION)
+            runs_out = fill.date_filled + timedelta(days=fill.days_supply + late)
             key = med.ingredients or (med.text.lower(),)
             if key not in listed and fill.date_filled <= self.case.as_of < runs_out:
                 listed.add(key)
@@ -184,9 +134,15 @@ class Review:
 
     @cached_property
     def established(self) -> bool:
-        """The patient already takes, or has filled, the prescribed drug."""
-        return any(map(self.same_drug, self.current)) or any(
-            self.same_drug(med) for med, _ in self.fills
+        """The patient takes the prescribed drug now, or did recently for long enough. One short
+        or old fill does not count."""
+        listed = [make_med(m.drug, None, "") for m in self.case.patient.current_medications]
+        since = self.case.as_of - timedelta(days=policy.ESTABLISHED_WITHIN_DAYS)
+        return any(map(self.same_drug, listed)) or any(
+            self.same_drug(med)
+            and fill.days_supply >= policy.ESTABLISHED_MIN_DAYS_SUPPLY
+            and since <= fill.date_filled + timedelta(days=fill.days_supply)
+            for med, fill in self.fills
         )
 
     @cached_property
@@ -200,13 +156,19 @@ class Review:
             found.append(text)
         return found
 
+    def conditions_matching(self, pattern: str) -> list[str]:
+        """The recorded conditions that match, ignoring "no history of ..." and the like."""
+        return [
+            text
+            for text in self.conditions
+            if any(
+                not re.search(policy.NOT_THIS_PATIENT, text[: match.start()])
+                for match in re.finditer(pattern, text)
+            )
+        ]
+
     def condition_matching(self, pattern: str) -> str | None:
-        """The recorded condition that matches, ignoring "no history of ..." and the like."""
-        for text in self.conditions:
-            for match in re.finditer(pattern, text):
-                if not re.search(policy.NOT_THIS_PATIENT, text[: match.start()]):
-                    return text
-        return None
+        return next(iter(self.conditions_matching(pattern)), None)
 
     @cached_property
     def kidney_disease(self) -> bool:
@@ -214,17 +176,27 @@ class Review:
 
     @cached_property
     def crcl(self) -> float | None:
-        """Recorded CrCl, or the highest value a written kidney disease stage allows."""
-        if self.case.patient.crcl_ml_min is not None:
-            return self.case.patient.crcl_ml_min
-        if self.kidney_disease:
-            for pattern, ceiling in policy.KIDNEY_STAGE_CEILING:
-                if self.condition_matching(pattern):
-                    self.note(
-                        "kidney", f"CrCl not recorded; taken as at most {ceiling:g} from the stage."
-                    )
-                    return ceiling
-        return None
+        """The lowest kidney function on the profile: the recorded CrCl, a value written among
+        the conditions, or the highest value a written kidney disease stage allows."""
+        recorded = self.case.patient.crcl_ml_min
+        written = [
+            float(match[1])
+            for text in self.conditions
+            for match in re.finditer(policy.KIDNEY_VALUE, text)
+        ]
+        written += [
+            ceiling
+            for text in self.conditions_matching("|".join(policy.KIDNEY_TERMS))
+            for pattern, ceiling in policy.KIDNEY_STAGE_CEILING
+            if re.search(pattern, text)
+        ]
+        if not written:
+            return recorded
+        lowest = min(written)
+        if recorded is not None and recorded <= lowest:
+            return recorded
+        self.note("kidney", f"Kidney function taken as at most {lowest:g} from the conditions.")
+        return lowest
 
 
 def make_finding(

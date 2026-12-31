@@ -910,7 +910,8 @@
   ],
   "ingredients": [
    "apixaban",
-   "clopidogrel"
+   "clopidogrel",
+   "warfarin"
   ],
   "sources": [
    {
@@ -928,6 +929,22 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de8b0b67-eb25-4684-83b5-7ad785314227",
     "retrieved": "2026-12-31",
     "quote": "contraindicated in patients with active pathological bleeding such as peptic ulcer or intracranial hemorrhage"
+   },
+   {
+    "name": "openFDA",
+    "reference": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0cbce382-9c88-4f58-ae0f-532a841e8f95",
+    "retrieved": "2026-12-31",
+    "quote": "Active ulceration or overt bleeding of the gastrointestinal, genitourinary, or respiratory tract"
+   },
+   {
+    "name": "openFDA",
+    "reference": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0cbce382-9c88-4f58-ae0f-532a841e8f95",
+    "retrieved": "2026-12-31",
+    "quote": "Central nervous system hemorrhage"
    }
   ],
   "data": {
@@ -935,7 +952,24 @@
    "criterion": {
     "condition_terms": [
      "active bleeding",
-     "intracranial hemorrhage"
+     "actively bleeding",
+     "active hemorrhage",
+     "active gi bleed",
+     "active gastrointestinal bleed",
+     "active peptic ulcer",
+     "bleeding ulcer",
+     "bleeding peptic ulcer",
+     "bleeding stomach ulcer",
+     "intracranial hemorrhage",
+     "intracranial bleed",
+     "intracerebral hemorrhage",
+     "subarachnoid hemorrhage",
+     "subdural hematoma",
+     "subdural hemorrhage",
+     "cerebral hemorrhage",
+     "brain hemorrhage",
+     "brain bleed",
+     "hemorrhagic stroke"
     ]
    },
    "severity": "critical",

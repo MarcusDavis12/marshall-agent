@@ -2037,5 +2037,129 @@
    "effect": "Raises digoxin levels: digoxin toxicity.",
    "management": "Consider another antibiotic; monitor the digoxin level."
   }
+ },
+ {
+  "id": "interactions:ciprofloxacin+tizanidine",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "ciprofloxacin",
+   "tizanidine"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "888dc7f9-ad9c-4c00-8d50-8ddfd9bd27c0",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=888dc7f9-ad9c-4c00-8d50-8ddfd9bd27c0",
+    "retrieved": "2026-12-31",
+    "quote": "Concomitant administration of tizanidine and CIPRO is contraindicated due to the potentiation of hypotensive and sedative effects of tizanidine"
+   }
+  ],
+  "data": {
+   "pair": [
+    "ciprofloxacin",
+    "tizanidine"
+   ],
+   "severity": "critical",
+   "effect": "Ciprofloxacin raises tizanidine levels, causing low blood pressure and sedation.",
+   "management": "Contraindicated. Ask for a different antibiotic or muscle relaxant."
+  }
+ },
+ {
+  "id": "interactions:itraconazole+simvastatin",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "itraconazole",
+   "simvastatin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "8f55d5de-5a4f-4a39-8c84-c53976dd6af9",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f55d5de-5a4f-4a39-8c84-c53976dd6af9",
+    "retrieved": "2026-12-31",
+    "quote": "If treatment with a CYP3A4 inhibitor is unavoidable, suspend ZOCOR during the course of strong CYP3A4 inhibitor treatment. Examples: Select azole anti-fungals (e.g., itraconazole"
+   }
+  ],
+  "data": {
+   "pair": [
+    "itraconazole",
+    "simvastatin"
+   ],
+   "severity": "critical",
+   "effect": "Itraconazole raises simvastatin levels, with a risk of muscle breakdown.",
+   "management": "Do not use together. Suspend simvastatin during itraconazole treatment."
+  }
+ },
+ {
+  "id": "interactions:phenelzine+sertraline",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "phenelzine",
+   "sertraline"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "fda754f6-d0f3-4dce-a17a-927d64f912f7",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fda754f6-d0f3-4dce-a17a-927d64f912f7",
+    "retrieved": "2026-12-31",
+    "quote": "ZOLOFT is contraindicated in patients taking MAOIs"
+   },
+   {
+    "name": "openFDA",
+    "reference": "fda754f6-d0f3-4dce-a17a-927d64f912f7",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fda754f6-d0f3-4dce-a17a-927d64f912f7",
+    "retrieved": "2026-12-31",
+    "quote": "Examples: selegiline, tranylcypromine, isocarboxazid, phenelzine"
+   }
+  ],
+  "data": {
+   "pair": [
+    "phenelzine",
+    "sertraline"
+   ],
+   "severity": "critical",
+   "effect": "Risk of serotonin syndrome.",
+   "management": "Contraindicated, including within 14 days of stopping either drug."
+  }
+ },
+ {
+  "id": "interactions:lisinopril+sacubitril",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "lisinopril",
+   "sacubitril"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "838c2d78-d2d8-4981-9ec9-e50ef9e1a5d8",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=838c2d78-d2d8-4981-9ec9-e50ef9e1a5d8",
+    "retrieved": "2026-12-31",
+    "quote": "Zestril is contraindicated in combination with a neprilysin inhibitor (e.g., sacubitril)"
+   }
+  ],
+  "data": {
+   "pair": [
+    "lisinopril",
+    "sacubitril"
+   ],
+   "severity": "critical",
+   "effect": "Higher risk of angioedema.",
+   "management": "Contraindicated. Do not give within 36 hours of sacubitril/valsartan."
+  }
  }
 ]

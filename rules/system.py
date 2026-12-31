@@ -25,6 +25,8 @@ CHECKS = {
     "contraindication": contraindications.check,
     "quantity": quantity.check,
     "prescription text": notes.check,
+    "facts in the notes": notes.check_facts,
+    "unlisted medicines": interaction.check_unlisted,  # last: see its docstring
 }
 ORDER = list(Severity)
 QUESTIONS = {

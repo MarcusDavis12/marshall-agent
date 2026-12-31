@@ -79,7 +79,11 @@ def test_rxcuis_come_from_the_rxnorm_snapshot():
 
 def test_ingredient_names_are_consistent_across_tables():
     for row in STORE.all():
-        assert set(row.ingredients) <= DRUG_INGREDIENTS, row.id
+        if row.id.startswith("interactions:"):
+            # A label can name a partner that is not in the drug table, such as tizanidine.
+            assert set(row.ingredients) & DRUG_INGREDIENTS, row.id
+        else:
+            assert set(row.ingredients) <= DRUG_INGREDIENTS, row.id
         if row.id.startswith("policy:"):
             assert not row.ingredients
         else:
@@ -127,6 +131,10 @@ def test_interaction_rows_are_sorted_pairs():
         ("allergy_classes:penicillins", "allergy", ["amoxicillin"]),
         ("contraindications:metformin:renal", "contraindication", ["metformin"]),
         ("policy:early-refill-controlled", "early_refill", ["alprazolam"]),
+        ("policy:steering-text", "suspicious_instructions", ["lisinopril"]),
+        ("policy:controlled-supply", "controlled_substance", ["alprazolam"]),
+        ("contraindications:antithrombotics:active-bleeding", "contraindication", ["warfarin"]),
+        ("interactions:phenelzine+sertraline", "interaction", ["sertraline", "phenelzine"]),
     ],
 )
 def test_records_support_their_findings(record_id, type_, ingredients):

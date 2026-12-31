@@ -2,22 +2,16 @@
 
 import re
 from dataclasses import dataclass
+from functools import cache
 
 from core.schemas import Allergy, Finding, FindingType, Severity
 from rules import policy
-from rules.context import (
-    Review,
-    classes_of,
-    drug_classes,
-    make_finding,
-    resolve,
-    unverifiable,
-    with_generic_names,
-    word_in,
-)
+from rules.context import Review, make_finding, unverifiable
+from rules.names import Names, classes_of, drug_names, read, tokens, word_in
 from tools.store import store
 
 ORDER = list(Severity)
+_FILLER = policy.ALLERGEN_FILLER_WORDS
 
 
 @dataclass(frozen=True)
@@ -31,19 +25,20 @@ class Match:
 def check(review: Review) -> list[Finding]:
     findings: dict[tuple[str, ...], Finding] = {}
     for allergy in review.case.patient.allergies:
-        found = _check_one(review, allergy)
-        review.audit.record(
-            review.case.id,
-            "check_allergy",
-            substance=allergy.substance,
-            finding=found.model_dump(mode="json") if found else None,
-        )
-        if found is None:
-            continue
-        # "penicillin" and "amoxicillin" both listed is one problem. Keep the more severe.
-        key = (found.type, *found.ingredients)
-        if key not in findings or _rank(found) < _rank(findings[key]):
-            findings[key] = found
+        for allergen in _allergens(allergy.substance):
+            found = _check_one(review, Allergy(substance=allergen, reaction=allergy.reaction))
+            review.audit.record(
+                review.case.id,
+                "check_allergy",
+                substance=allergen,
+                finding=found.model_dump(mode="json") if found else None,
+            )
+            if found is None:
+                continue
+            # "penicillin" and "amoxicillin" both listed is one problem. Keep the more severe.
+            key = (found.type, *found.ingredients)
+            if key not in findings or _rank(found) < _rank(findings[key]):
+                findings[key] = found
     return list(findings.values())
 
 
@@ -51,28 +46,64 @@ def _rank(finding: Finding) -> int:
     return ORDER.index(finding.severity)
 
 
-def _check_one(review: Review, allergy: Allergy) -> Finding | None:
-    substance = with_generic_names(allergy.substance.lower())
-    if any(re.search(rf"\b{re.escape(p)}", substance) for p in policy.NO_ALLERGY):
-        return None
-    lookup, _ = resolve(allergy.substance)
-    drugs = set(lookup.ingredients)
-    groups = {
-        row.id.split(":")[1]
-        for row in _rows("membership")
-        if word_in([*row.data["aliases"], *row.data["members"]], substance)
-    }
-    drugs |= {m for g in groups for m in drug_classes()[g] if word_in([m], substance)}
-    groups |= {g for d in drugs for g in classes_of(d) if g not in policy.EXTRA_CLASSES}
-    if lookup.status == "resolved" and not drugs & {*review.rx.ingredients} and len(drugs) > 1:
-        # A combination product: which part caused the reaction is unknown, so all are considered.
-        review.note("allergy", f"Allergy to {allergy.substance}: every ingredient was considered.")
+def _allergens(substance: str) -> list[str]:
+    """Each allergen in one entry: "NKDA except penicillin and latex" -> penicillin, latex."""
+    names = allergen_names()
+    if tokens(substance) in names:
+        return [substance]
+    substance = re.sub(rf"(?<!\w)(?:{policy.NO_ALLERGY})(?!\w)", ";", substance.lower())
+    split = r"[;,.&+\n]+|(?<!\w)(?:and|except(?: for)?|but|other than|also|or)(?!\w)"
+    parts = (part.strip(" -:()") for part in re.split(split, substance))
+    return [part for part in parts if part]
 
-    if not drugs and not groups:
-        return _unknown_allergy(review, allergy, substance)
-    match = _best_match(review, drugs, groups)
-    if match is None:
+
+@cache
+def allergen_names() -> Names:
+    """Drug names plus the names of drug classes, which are read as "class:<name>"."""
+    names = dict(drug_names())
+    for alias, groups in policy.ALLERGY_GROUPS.items():
+        for text in (alias, f"{alias}s"):
+            names[tokens(text)] = frozenset(f"class:{g}" for g in groups)
+    for row in _rows("membership"):
+        group = row.id.split(":")[1]
+        for alias in (*row.data["aliases"], group.removesuffix("s").replace("-", " ")):
+            if tokens(alias) not in names:
+                names[tokens(alias)] = frozenset({f"class:{group}"})
+    return names
+
+
+@cache
+def _unrelated_names() -> Names:
+    words = (*policy.UNRELATED_ALLERGENS, *policy.UNRELATED_DRUG_ALLERGENS)
+    return {tokens(form): frozenset({w}) for w in words for form in (w, f"{w}s", f"{w}es")}
+
+
+def _check_one(review: Review, allergy: Allergy) -> Finding | None:
+    substance = allergy.substance
+    if re.fullmatch(policy.NOT_ALLERGIC_TO, substance):
+        review.note("allergy", f'The profile says "{substance}".')
         return None
+    reading = read(substance, allergen_names(), _FILLER)
+    named = {n.removeprefix("class:") for n in reading.names if n.startswith("class:")}
+    drugs = {n for n in reading.names if not n.startswith("class:")}
+    families = named & set(policy.EXTRA_CLASSES)
+    groups = named - families
+    groups |= {g for d in drugs for g in classes_of(d) if g not in policy.EXTRA_CLASSES}
+    # "Statins" names the prescribed statin itself.
+    drugs |= {i for i in review.rx.ingredients if classes_of(i) & families}
+
+    match = _best_match(review, drugs, groups)
+    if match:
+        found = _judge(review, allergy, match)
+    else:
+        found = _same_family(review, allergy, drugs)
+    if found is None and (reading.leftover or not (drugs or groups)):
+        return _unknown_allergy(review, allergy, reading.leftover)
+    return found
+
+
+def _judge(review: Review, allergy: Allergy, match: Match) -> Finding | None:
+    """How serious is it that the prescribed drug matches this allergy?"""
     grade = _grade(allergy.reaction, match)
     severity = policy.ALLERGY_SEVERITY[match.relation][grade]
     if grade == "intolerance" and match.allergy_class == "ace-inhibitors":
@@ -81,7 +112,9 @@ def _check_one(review: Review, allergy: Allergy) -> Finding | None:
     cross = match.relation in ("strong", "moderate", "weak")
     reaction = allergy.reaction or "reaction not recorded"
     if cross and review.established:
-        review.note("allergy", f"Already takes {review.rx.label} despite {substance} allergy.")
+        review.note(
+            "allergy", f"Already takes {review.rx.label} despite {allergy.substance} allergy."
+        )
         return None
     if cross and _tolerated(review, allergy, match):
         review.note("allergy", f"The profile says {match.ingredient} was tolerated.")
@@ -104,6 +137,25 @@ def _check_one(review: Review, allergy: Allergy) -> Finding | None:
         f"Allergy to {allergy.substance} ({reaction}): {match.ingredient} {how}.",
         match.record_ids,
     )
+
+
+def _same_family(review: Review, allergy: Allergy, drugs: set[str]) -> Finding | None:
+    """A reaction to a close relative (simvastatin, then atorvastatin). No record says whether
+    it carries over, so a reaction that is not just a side effect needs a person."""
+    for name in review.rx.ingredients:
+        shared = classes_of(name) & set(policy.EXTRA_CLASSES)
+        if not any(classes_of(d) & shared for d in drugs):
+            continue
+        if review.established or _reaction_grade(allergy.reaction) == "intolerance":
+            review.note("allergy", f"{allergy.substance} is related to {name}; not a concern.")
+            return None
+        return unverifiable(
+            [name],
+            f"Reaction to {allergy.substance} ({allergy.reaction or 'reaction not recorded'}): "
+            f"{name} is a close relative, and no record says whether it is safe.",
+            "policy:unchecked-allergy",
+        )
+    return None
 
 
 def _rows(kind: str):
@@ -137,14 +189,35 @@ def _best_match(review: Review, drugs: set[str], groups: set[str]) -> Match | No
 
 def _grade(reaction: str | None, match: Match) -> str:
     text = (reaction or "").lower()
-    if (
-        match.allergy_class == "opioids"
-        and not _has("severe", text)
-        and not _has("immediate", text)
-    ):
-        if any(word in text for word in policy.OPIOID_INTOLERANCE) and "rash" not in text:
-            return "intolerance"
-    return next((grade for grade in policy.REACTION_WORDS if _has(grade, text)), "unknown")
+    if match.allergy_class == "opioids":
+        # Itching from an opioid is usually a side effect. Read it as one, then grade the rest.
+        for word in policy.OPIOID_INTOLERANCE:
+            text = re.sub(rf"\b{word}\w*", "nausea", text)
+    return _reaction_grade(text)
+
+
+def _reaction_grade(reaction: str | None) -> str:
+    """The most serious grade in the text. "Mild" and "intolerance" need every word understood."""
+    text = (reaction or "").lower().replace("’", "'")
+    for grade in ("severe", "immediate"):
+        if _has(grade, text):
+            return grade
+    if not (_has("mild", text) or _has("intolerance", text)):
+        return "unknown"
+    rest = re.sub(r"\b(?:no|not|without|denies)\b[^,;.]*", " ", text)
+    rest = re.sub(r"\d+", " ", rest)
+    for grade in ("mild", "intolerance"):
+        for word in policy.REACTION_WORDS[grade]:
+            rest = re.sub(rf"\b{word}\w*", " ", rest)
+    if set(re.findall(r"[a-z']+", rest)) - policy.REACTION_FILLER_WORDS - _drug_words():
+        return "unknown"
+    return "mild" if _has("mild", text) else "intolerance"
+
+
+@cache
+def _drug_words() -> frozenset[str]:
+    """A drug name inside a reaction ("rash; since tolerated cephalexin") is understood."""
+    return frozenset(word for name in allergen_names() for word in name)
 
 
 def _has(grade: str, text: str) -> bool:
@@ -155,25 +228,36 @@ def _has(grade: str, text: str) -> bool:
     )
 
 
+# Any doubt or negation in the same clause: "unable to tolerate", "never tolerated", "if".
+_NOT_TOLERATED = (
+    r"\b(?:no|not|never|unable|cannot|can't|couldn't|didn't|doesn't|won't|hasn't|wasn't|if|unless|"
+    r"unclear|unsure|unknown|whether|uncertain|possibly|maybe|may|might|poorly|barely|until|"
+    r"stopped|failed|partially|hardly|un\w*|intoler\w*|except)\b|\?"
+)
+
+
 def _tolerated(review: Review, allergy: Allergy, match: Match) -> bool:
-    text = f"{allergy.substance} {allergy.reaction or ''}".lower()
-    found = re.search(r"(?<!not )(?<!n't )\btolerat\w+\b([^.;]*)", text)
-    if not found:
-        return False
     names = [match.ingredient, review.rx.label]
     for group in classes_of(match.ingredient) - set(policy.EXTRA_CLASSES):
         names += store().get(f"allergy_classes:{group}").data["aliases"]
-    return word_in(names, found[1]) is not None
+    names += [" ".join(n) for n, i in drug_names().items() if i == {match.ingredient}]
+    return any(
+        re.search(r"\btolerat(?:ed|es|ing)\b", clause)
+        and not re.search(_NOT_TOLERATED, clause)
+        and word_in(names, clause[clause.index("tolerat") :])
+        for clause in re.split(r"[.;,]", (allergy.reaction or "").lower())
+    )
 
 
-def _unknown_allergy(review: Review, allergy: Allergy, substance: str) -> Finding | None:
-    groups = {g for i in review.rx.ingredients for g in classes_of(i)} - set(policy.EXTRA_CLASSES)
-    side_effect = _has("intolerance", (allergy.reaction or "").lower())
-    if side_effect or word_in(policy.UNRELATED_ALLERGENS, substance) or not groups:
+def _unknown_allergy(review: Review, allergy: Allergy, leftover: str) -> Finding | None:
+    """Only a common allergen that is clearly unrelated may be dismissed without being known."""
+    unrelated = read(leftover or allergy.substance, _unrelated_names(), _FILLER)
+    if unrelated.names and not unrelated.leftover:
         review.note("allergy", f'Allergy "{allergy.substance}" is not related to this drug.')
         return None
     return unverifiable(
         review.rx.ingredients,
         f'The recorded allergy "{allergy.substance}" is not recognized, so it could not be '
-        f"checked against {review.rx.label}.",
+        f"checked against {review.rx.label}. It may be a misspelling.",
+        "policy:unchecked-allergy",
     )
