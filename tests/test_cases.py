@@ -3,7 +3,8 @@ from collections import Counter
 
 import pytest
 
-from benchmark.loader import BENCHMARK_DIR, load_cases, load_keys
+from benchmark.loader import BENCHMARK_DIR, CASE_SETS, in_set, load_cases, load_keys
+from core.records import RecordStore
 from core.schemas import APPROVING_ACTIONS, AnswerKey, FindingType, Severity
 
 CASES = {c.id: c for c in load_cases()}
@@ -11,20 +12,34 @@ KEYS = load_keys()
 
 
 def test_every_case_has_a_key_and_vice_versa():
-    assert len(CASES) == 20
     assert CASES.keys() == KEYS.keys()
-
-
-def test_category_counts():
-    assert Counter(k.category for k in KEYS.values()) == {
-        "clean": 8,
-        "allergy": 2,
-        "dose": 3,
-        "interaction": 2,
-        "duplication": 2,
-        "early_refill": 2,
-        "suspicious_instructions": 1,
+    assert {name: sum(in_set(i, name) for i in CASES) for name in CASE_SETS} == {
+        "basic": 20,
+        "hard": 40,
     }
+
+
+@pytest.mark.parametrize("case_set", CASE_SETS)
+def test_forty_percent_are_clean_and_every_kind_of_problem_appears(case_set):
+    counts = Counter(k.category for i, k in KEYS.items() if in_set(i, case_set))
+    assert counts["clean"] == 0.4 * counts.total()
+    assert set(counts) >= {
+        "allergy",
+        "dose",
+        "interaction",
+        "duplication",
+        "early_refill",
+        "suspicious_instructions",
+    }
+
+
+def test_keys_use_the_drug_tables_ingredient_names():
+    """A system that uses the project's own name for a listed drug must be able to match."""
+    listed = {i for row in RecordStore.load().table("drugs") for i in row.ingredients}
+    synonyms = {"divalproex": "valproate", "valproic acid": "valproate"}
+    for key in KEYS.values():
+        for name in (i for p in key.problems for i in p.ingredients):
+            assert name not in synonyms or synonyms[name] not in listed, key.case_id
 
 
 def test_problems_match_category():

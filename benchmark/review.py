@@ -111,7 +111,11 @@ def line(label: str, value: Any, indent: int = 2) -> str:
     width = min(shutil.get_terminal_size((100, 24)).columns, 100)
     hang = " " * min(len(head), 22)
     return textwrap.fill(
-        clean(value), max(width, 40), initial_indent=head, subsequent_indent=hang
+        clean(value),
+        max(width, 40),
+        initial_indent=head,
+        subsequent_indent=hang,
+        break_on_hyphens=False,  # never split "6-25 mg"
     ) or head.rstrip(": ")
 
 
@@ -125,6 +129,7 @@ def bullets(label: str, values: list[str], indent: int = 2) -> list[str]:
             max(min(shutil.get_terminal_size((100, 24)).columns, 100), 40),
             initial_indent=f"{pad}  - ",
             subsequent_indent=f"{pad}    ",
+            break_on_hyphens=False,
         )
         for v in values
     ]

@@ -77,7 +77,7 @@ The LLM never does arithmetic or recalls doses from memory. It uses tools for bo
 | Drug names and IDs | [RxNorm API](https://lhncbc.nlm.nih.gov/RxNav/APIs/RxNormAPIs.html) |
 | Dosing, warnings, contraindications | DailyMed and openFDA labels |
 | Dose limits | Hand-built table, with each row citing its label section |
-| Interactions | Hand-built table of 67 pairs so far, sourced from labels, about 100 by Phase 4 |
+| Interactions | Hand-built table of 554 pairs across 154 drugs, sourced from labels |
 | Patients and prescriptions | Synthetic, written for this project |
  
 RxNav's drug interaction features were [discontinued on January 2, 2024](https://lhncbc.nlm.nih.gov/RxNav/information/FAQs.html), which is why the interaction table is built by hand. A DrugBank license is a possible alternative.
@@ -96,6 +96,8 @@ uv run python -m benchmark.review --status              # what a pharmacist stil
 uv run python -m benchmark.review --set basic           # review one set of cases, in a terminal
 uv run python -m benchmark.review                       # review everything
 ```
+
+There are 60 development cases: 20 `basic` ones, and 40 `hard` ones written blind to the rules. The rules were corrected against the basic set, so only the hard set is a fair baseline.
 
 Reports go to `runs/<system>/`. Recorded scores are in `benchmark/results/`.
 
@@ -204,7 +206,7 @@ Hidden cases and their answer keys stay out of the public repository.
  
 - [x] **Phase 1: Scorer.** Schema, 20 cases, and scoring. *Done when the "approve everything" agent gets a bad score.*
 - [x] **Phase 2: Rules.** Drug tools and safety checks. *Done when the rules-only baseline is scored.*
-- [ ] **Phase 3: Agent.** LLM reasoning and policy gate. *Done when it beats the rules-only baseline.*
+- [ ] **Phase 3: Agent.** LLM reasoning and policy gate. *Done when it beats the rules-only baseline on the hard cases.*
 - [ ] **Phase 4: Full benchmark.** 150 cases, 50 hidden. *Done when a licensed pharmacist has reviewed the answer keys.*
 - [ ] **Phase 5: Analysis.** Comparisons and failure review. *Done when the value of each part is measured.*
 - [ ] **Phase 6: Demo.** Review queue and write-up. *Done when a stranger can run it from this README.*

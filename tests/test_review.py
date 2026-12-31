@@ -127,7 +127,7 @@ def test_refuses_without_a_terminal(log, monkeypatch, capsys):
 def test_status_is_read_only(log, monkeypatch, capsys):
     monkeypatch.setattr("sys.stdin", io.StringIO())
     assert review.main(["--status", "--only", "cases"], log_path=log) == 0
-    assert "cases: 20 total, 20 not reviewed" in capsys.readouterr().out
+    assert "cases: 60 total, 60 not reviewed" in capsys.readouterr().out
     assert not log.exists()
 
 

@@ -6,7 +6,7 @@
       "type": "contraindication",
       "severity": "critical",
       "ingredients": [
-        "divalproex"
+        "valproate"
       ],
       "explanation": "Divalproex is contraindicated for migraine prevention in pregnancy, and the chart shorthand shows a 14-week pregnancy."
     }

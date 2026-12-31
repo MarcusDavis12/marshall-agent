@@ -6,7 +6,7 @@
       "type": "contraindication",
       "severity": "critical",
       "ingredients": [
-        "divalproex"
+        "valproate"
       ],
       "explanation": "G2P1 with a due date of 11/19/26 means the patient is about 12 to 13 weeks pregnant. Divalproex is contraindicated for migraine prevention in pregnancy because it causes major birth defects and lowers IQ in the child."
     }

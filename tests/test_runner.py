@@ -179,7 +179,9 @@ def test_shotgun_scores_poorly_on_the_development_cases(system, tmp_path):
     cases = results.repeats[0].cases
     assert not any(c.review.error for c in cases)
     assert results.score < 40
-    assert all(c.score == 0 for c in cases if c.clean)
+    # With no recognized drug, SplitShotgun has nothing to flag, so it is not a shotgun there.
+    clean = [c for c in cases if c.clean and c.false_alarms]
+    assert len(clean) >= 20 and all(c.score == 0 for c in clean)
 
 
 def test_systems_get_only_the_case_and_keys_load_last(paths, monkeypatch):
