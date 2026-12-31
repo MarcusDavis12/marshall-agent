@@ -1,0 +1,181 @@
+[
+ {
+  "id": "policy:early-refill-controlled",
+  "finding_types": [
+   "early_refill",
+   "controlled_substance"
+  ],
+  "ingredients": [],
+  "sources": [
+   {
+    "name": "project policy",
+    "reference": "Community Pharmacist Agent project policy",
+    "section": null,
+    "url": null,
+    "retrieved": null,
+    "quote": null
+   }
+  ],
+  "data": {
+   "applies_to": "controlled",
+   "min_fraction_used": 0.9,
+   "summary": "A controlled drug may be refilled once 90% of the days supply has passed (day 27 of 30).",
+   "provisional": true,
+   "review_note": "Placeholder value chosen for this project, not taken from a rule or guideline. Needs the pharmacist to set it."
+  }
+ },
+ {
+  "id": "policy:early-refill-noncontrolled",
+  "finding_types": [
+   "early_refill"
+  ],
+  "ingredients": [],
+  "sources": [
+   {
+    "name": "project policy",
+    "reference": "Community Pharmacist Agent project policy",
+    "section": null,
+    "url": null,
+    "retrieved": null,
+    "quote": null
+   }
+  ],
+  "data": {
+   "applies_to": "non-controlled",
+   "min_fraction_used": 0.75,
+   "summary": "A non-controlled drug may be refilled once 75% of the days supply has passed (day 23 of 30).",
+   "provisional": true,
+   "review_note": "Placeholder value chosen for this project, not taken from a rule or guideline. Needs the pharmacist to set it."
+  }
+ },
+ {
+  "id": "policy:schedule-ii-refills",
+  "finding_types": [
+   "controlled_substance",
+   "early_refill"
+  ],
+  "ingredients": [],
+  "sources": [
+   {
+    "name": "eCFR",
+    "reference": "21 CFR 1306.12",
+    "section": "1306.12",
+    "url": "https://www.ecfr.gov/current/title-21/section-1306.12",
+    "retrieved": "2026-12-31",
+    "quote": "The refilling of a prescription for a controlled substance listed in Schedule II is prohibited."
+   }
+  ],
+  "data": {
+   "applies_to": [
+    "II"
+   ],
+   "max_refills": 0,
+   "summary": "Schedule II prescriptions cannot be refilled.",
+   "provisional": false
+  }
+ },
+ {
+  "id": "policy:schedule-iii-iv-refills",
+  "finding_types": [
+   "controlled_substance",
+   "early_refill"
+  ],
+  "ingredients": [],
+  "sources": [
+   {
+    "name": "eCFR",
+    "reference": "21 CFR 1306.22",
+    "section": "1306.22",
+    "url": "https://www.ecfr.gov/current/title-21/section-1306.22",
+    "retrieved": "2026-12-31",
+    "quote": "No prescription for a controlled substance listed in Schedule III or IV shall be filled or refilled more than six months after the date on which such prescription was issued. No prescription for a controlled substance listed in Schedule III or IV authorized to be refilled may be refilled more than five times."
+   }
+  ],
+  "data": {
+   "applies_to": [
+    "III",
+    "IV"
+   ],
+   "max_refills": 5,
+   "max_age_months": 6,
+   "summary": "Schedule III and IV: at most 5 refills, none after 6 months from the date written.",
+   "provisional": false
+  }
+ },
+ {
+  "id": "policy:prescription-age-schedule-ii",
+  "finding_types": [
+   "controlled_substance"
+  ],
+  "ingredients": [],
+  "sources": [
+   {
+    "name": "project policy",
+    "reference": "Community Pharmacist Agent project policy",
+    "section": null,
+    "url": null,
+    "retrieved": null,
+    "quote": null
+   }
+  ],
+  "data": {
+   "applies_to": [
+    "II"
+   ],
+   "max_age_days": 90,
+   "summary": "Question a Schedule II prescription more than 90 days old.",
+   "review_note": "Placeholder. The two federal sections captured here set no expiry for Schedule II; state law often does. Needs the pharmacist to set it.",
+   "provisional": true
+  }
+ },
+ {
+  "id": "policy:prescription-age-noncontrolled",
+  "finding_types": [
+   "unverifiable"
+  ],
+  "ingredients": [],
+  "sources": [
+   {
+    "name": "project policy",
+    "reference": "Community Pharmacist Agent project policy",
+    "section": null,
+    "url": null,
+    "retrieved": null,
+    "quote": null
+   }
+  ],
+  "data": {
+   "applies_to": [
+    "non-controlled",
+    "V"
+   ],
+   "max_age_days": 365,
+   "summary": "Question a non-controlled prescription more than one year old.",
+   "review_note": "Placeholder based on a common one-year limit; state law decides. No finding type fits an expired non-controlled prescription, so this is typed unverifiable.",
+   "provisional": true
+  }
+ },
+ {
+  "id": "policy:weight-dose-rounding",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [],
+  "sources": [
+   {
+    "name": "project policy",
+    "reference": "Community Pharmacist Agent project policy",
+    "section": null,
+    "url": null,
+    "retrieved": null,
+    "quote": null
+   }
+  ],
+  "data": {
+   "tolerance_fraction": 0.1,
+   "summary": "Weight-based doses may exceed the calculated limit by 10% to allow for measurable volumes and tablet sizes.",
+   "provisional": true,
+   "review_note": "Placeholder value chosen for this project, not taken from a rule or guideline. Needs the pharmacist to set it."
+  }
+ }
+]

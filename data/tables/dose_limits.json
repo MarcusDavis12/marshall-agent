@@ -1,0 +1,4455 @@
+[
+ {
+  "id": "dose_limits:acetaminophen:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "acetaminophen"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "103d109d-f520-409c-8da2-eb6b0fbec891",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891",
+    "retrieved": "2026-12-31",
+    "quote": "take 2 caplets every 6 hours while symptoms last do not take more than 6 caplets in 24 hours, unless directed by a doctor"
+   },
+   {
+    "name": "openFDA",
+    "reference": "103d109d-f520-409c-8da2-eb6b0fbec891",
+    "section": "active_ingredient",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891",
+    "retrieved": "2026-12-31",
+    "quote": "Acetaminophen 500 mg"
+   },
+   {
+    "name": "openFDA",
+    "reference": "136bbd47-7a54-493f-9158-a84d39221d6c",
+    "section": "precautions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=136bbd47-7a54-493f-9158-a84d39221d6c",
+    "retrieved": "2026-12-31",
+    "quote": "not to take more than 4,000 milligrams of acetaminophen per day"
+   }
+  ],
+  "data": {
+   "ingredient": "acetaminophen",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 12
+   },
+   "usual_single_mg": [
+    null,
+    1000
+   ],
+   "usual_daily_mg": [
+    null,
+    3000
+   ],
+   "max_single_mg": 1000,
+   "max_daily_mg": 4000,
+   "limit_basis": "labeled_maximum",
+   "review_note": "The OTC 500 mg label stops at 3,000 mg a day unless directed by a doctor; prescription combination labels allow 4,000 mg. The 4,000 mg figure is used as the maximum and 3,000 mg as the top of the usual range. Not adjusted for liver disease or alcohol."
+  }
+ },
+ {
+  "id": "dose_limits:acetaminophen:child",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "acetaminophen"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "46ddbfde-54ab-4373-b832-b9c0620b1e9d",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46ddbfde-54ab-4373-b832-b9c0620b1e9d",
+    "retrieved": "2026-12-31",
+    "quote": "24-35 lbs 2-3 years 5 mL 36-47 lbs 4-5 years 7.5 mL 48-59 lbs 6-8 years 10 mL 60-71 lbs 9-10 years 12.5 mL 72-95 lbs 11 years 15 mL"
+   },
+   {
+    "name": "openFDA",
+    "reference": "46ddbfde-54ab-4373-b832-b9c0620b1e9d",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46ddbfde-54ab-4373-b832-b9c0620b1e9d",
+    "retrieved": "2026-12-31",
+    "quote": "do not give more than 5 times in 24 hours"
+   },
+   {
+    "name": "openFDA",
+    "reference": "46ddbfde-54ab-4373-b832-b9c0620b1e9d",
+    "section": "active_ingredient",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46ddbfde-54ab-4373-b832-b9c0620b1e9d",
+    "retrieved": "2026-12-31",
+    "quote": "Active ingredient (in each 5 mL) Acetaminophen 160 mg"
+   }
+  ],
+  "data": {
+   "ingredient": "acetaminophen",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 2,
+    "age_max_years": 12
+   },
+   "dose_bands": [
+    {
+     "weight_min_kg": 10.89,
+     "weight_max_kg": 16.33,
+     "age_min_years": 2,
+     "age_max_years": 4,
+     "max_single_mg": 160.0
+    },
+    {
+     "weight_min_kg": 16.33,
+     "weight_max_kg": 21.77,
+     "age_min_years": 4,
+     "age_max_years": 6,
+     "max_single_mg": 240.0
+    },
+    {
+     "weight_min_kg": 21.77,
+     "weight_max_kg": 27.22,
+     "age_min_years": 6,
+     "age_max_years": 9,
+     "max_single_mg": 320.0
+    },
+    {
+     "weight_min_kg": 27.22,
+     "weight_max_kg": 32.66,
+     "age_min_years": 9,
+     "age_max_years": 11,
+     "max_single_mg": 400.0
+    },
+    {
+     "weight_min_kg": 32.66,
+     "weight_max_kg": 43.54,
+     "age_min_years": 11,
+     "age_max_years": 12,
+     "max_single_mg": 480.0
+    }
+   ],
+   "max_doses_per_day": 5,
+   "limit_basis": "labeled_maximum",
+   "review_note": "Label chart gives pounds and mL; converted here to kg and mg. Ages under 2 are \"ask a doctor\", so no limit is recorded."
+  }
+ },
+ {
+  "id": "dose_limits:ibuprofen:child",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "ibuprofen"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "9e1cdef7-921f-4163-869c-6c062e31c5bb",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9e1cdef7-921f-4163-869c-6c062e31c5bb",
+    "retrieved": "2026-12-31",
+    "quote": "24-35 lbs 2-3 years 5 mL 36-47 lbs 4-5 years 7.5 mL 48-59 lbs 6-8 years 10 mL 60-71 lbs 9-10 years 12.5 mL 72-95 lbs 11 years 15 mL"
+   },
+   {
+    "name": "openFDA",
+    "reference": "9e1cdef7-921f-4163-869c-6c062e31c5bb",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9e1cdef7-921f-4163-869c-6c062e31c5bb",
+    "retrieved": "2026-12-31",
+    "quote": "do not use more than 4 times a day"
+   },
+   {
+    "name": "openFDA",
+    "reference": "9e1cdef7-921f-4163-869c-6c062e31c5bb",
+    "section": "active_ingredient",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9e1cdef7-921f-4163-869c-6c062e31c5bb",
+    "retrieved": "2026-12-31",
+    "quote": "Active ingredient (in each 5 mL) Ibuprofen 100 mg (NSAID)"
+   }
+  ],
+  "data": {
+   "ingredient": "ibuprofen",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 2,
+    "age_max_years": 12
+   },
+   "dose_bands": [
+    {
+     "weight_min_kg": 10.89,
+     "weight_max_kg": 16.33,
+     "age_min_years": 2,
+     "age_max_years": 4,
+     "max_single_mg": 100.0
+    },
+    {
+     "weight_min_kg": 16.33,
+     "weight_max_kg": 21.77,
+     "age_min_years": 4,
+     "age_max_years": 6,
+     "max_single_mg": 150.0
+    },
+    {
+     "weight_min_kg": 21.77,
+     "weight_max_kg": 27.22,
+     "age_min_years": 6,
+     "age_max_years": 9,
+     "max_single_mg": 200.0
+    },
+    {
+     "weight_min_kg": 27.22,
+     "weight_max_kg": 32.66,
+     "age_min_years": 9,
+     "age_max_years": 11,
+     "max_single_mg": 250.0
+    },
+    {
+     "weight_min_kg": 32.66,
+     "weight_max_kg": 43.54,
+     "age_min_years": 11,
+     "age_max_years": 12,
+     "max_single_mg": 300.0
+    }
+   ],
+   "max_doses_per_day": 4,
+   "limit_basis": "labeled_maximum",
+   "review_note": "Label chart gives pounds and mL; converted here to kg and mg. Ages under 2 are \"ask a doctor\", so no limit is recorded."
+  }
+ },
+ {
+  "id": "dose_limits:ibuprofen:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "ibuprofen"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "39f2664f-6c0a-4726-85d7-4227530d4a49",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=39f2664f-6c0a-4726-85d7-4227530d4a49",
+    "retrieved": "2026-12-31",
+    "quote": "Do not exceed 3200 mg total daily dose."
+   },
+   {
+    "name": "openFDA",
+    "reference": "39f2664f-6c0a-4726-85d7-4227530d4a49",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=39f2664f-6c0a-4726-85d7-4227530d4a49",
+    "retrieved": "2026-12-31",
+    "quote": "Suggested Dosage: 1200 mg-3200 mg daily (400 mg, 600 mg or 800 mg tid or qid)"
+   }
+  ],
+  "data": {
+   "ingredient": "ibuprofen",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_single_mg": [
+    400,
+    800
+   ],
+   "usual_daily_mg": [
+    1200,
+    3200
+   ],
+   "max_single_mg": 800,
+   "max_daily_mg": 3200,
+   "limit_basis": "labeled_maximum",
+   "review_note": "Prescription tablet label. The OTC adult limit is lower and is not recorded, and ages 12 to 17 are not covered by either label used here."
+  }
+ },
+ {
+  "id": "dose_limits:naproxen:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "naproxen"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "c1cb9bb9-fbae-5e5c-e053-2995a90a0d21",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c1cb9bb9-fbae-5e5c-e053-2995a90a0d21",
+    "retrieved": "2026-12-31",
+    "quote": "the dose may be increased to naproxen 1,500 mg/day for limited periods of up to 6 months"
+   },
+   {
+    "name": "openFDA",
+    "reference": "c1cb9bb9-fbae-5e5c-e053-2995a90a0d21",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c1cb9bb9-fbae-5e5c-e053-2995a90a0d21",
+    "retrieved": "2026-12-31",
+    "quote": "Recommended starting dose 750 mg of naproxen tablets followed by 250 mg every 8 hours until the attack has subsided"
+   }
+  ],
+  "data": {
+   "ingredient": "naproxen",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_single_mg": [
+    250,
+    500
+   ],
+   "usual_daily_mg": [
+    500,
+    1000
+   ],
+   "max_single_mg": 750,
+   "max_daily_mg": 1500,
+   "limit_basis": "labeled_maximum",
+   "review_note": "1,500 mg a day is for limited periods; 750 mg single dose is the acute gout starting dose. Limits are for naproxen base. Naproxen sodium products (220, 275, 550 mg) are listed in RxNorm by salt weight, so a dose computed from them is slightly overstated."
+  }
+ },
+ {
+  "id": "dose_limits:naproxen:child",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "naproxen"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "c1cb9bb9-fbae-5e5c-e053-2995a90a0d21",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c1cb9bb9-fbae-5e5c-e053-2995a90a0d21",
+    "retrieved": "2026-12-31",
+    "quote": "The recommended total daily dose of naproxen is approximately 10 mg/kg given in 2 divided doses"
+   },
+   {
+    "name": "openFDA",
+    "reference": "c1cb9bb9-fbae-5e5c-e053-2995a90a0d21",
+    "section": "pediatric_use",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c1cb9bb9-fbae-5e5c-e053-2995a90a0d21",
+    "retrieved": "2026-12-31",
+    "quote": "Safety and effectiveness in pediatric patients below the age of 2 years have not been established"
+   }
+  ],
+  "data": {
+   "ingredient": "naproxen",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 2,
+    "age_max_years": 18
+   },
+   "max_daily_mg_per_kg": 10,
+   "limit_basis": "labeled_maximum",
+   "review_note": "Juvenile arthritis dose; the label says approximately. Tablets are not appropriate under 50 kg."
+  }
+ },
+ {
+  "id": "dose_limits:meloxicam:adult",
+  "finding_types": [
+   "dose",
+   "contraindication"
+  ],
+  "ingredients": [
+   "meloxicam"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "b603255e-1fcf-42ec-ab62-9aa321cb7ac6",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b603255e-1fcf-42ec-ab62-9aa321cb7ac6",
+    "retrieved": "2026-12-31",
+    "quote": "the maximum recommended daily oral dose of meloxicam is 15 mg regardless of formulation"
+   },
+   {
+    "name": "openFDA",
+    "reference": "b603255e-1fcf-42ec-ab62-9aa321cb7ac6",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b603255e-1fcf-42ec-ab62-9aa321cb7ac6",
+    "retrieved": "2026-12-31",
+    "quote": "The use of meloxicam tablets in subjects with severe renal impairment is not recommended."
+   }
+  ],
+  "data": {
+   "ingredient": "meloxicam",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_single_mg": [
+    7.5,
+    15
+   ],
+   "usual_daily_mg": [
+    7.5,
+    15
+   ],
+   "max_single_mg": 15,
+   "max_daily_mg": 15,
+   "limit_basis": "labeled_maximum",
+   "renal": [
+    {
+     "crcl_max": 30,
+     "not_recommended": true
+    }
+   ],
+   "review_note": "The label says \"severe renal impairment\" without a number in this section; under 30 mL/min is assumed. Hemodialysis maximum is 7.5 mg a day."
+  }
+ },
+ {
+  "id": "dose_limits:meloxicam:child",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "meloxicam"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "b603255e-1fcf-42ec-ab62-9aa321cb7ac6",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b603255e-1fcf-42ec-ab62-9aa321cb7ac6",
+    "retrieved": "2026-12-31",
+    "quote": "the recommended oral dose of meloxicam is 7.5 mg once daily in children who weigh ≥60 kg"
+   },
+   {
+    "name": "openFDA",
+    "reference": "b603255e-1fcf-42ec-ab62-9aa321cb7ac6",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b603255e-1fcf-42ec-ab62-9aa321cb7ac6",
+    "retrieved": "2026-12-31",
+    "quote": "Meloxicam tablets should not be used in children who weigh <60 kg."
+   }
+  ],
+  "data": {
+   "ingredient": "meloxicam",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 2,
+    "age_max_years": 18,
+    "weight_min_kg": 60
+   },
+   "max_single_mg": 7.5,
+   "max_daily_mg": 7.5,
+   "limit_basis": "labeled_maximum",
+   "review_note": "Age 2 lower bound is an editorial choice; the label limit is by weight."
+  }
+ },
+ {
+  "id": "dose_limits:aspirin:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "aspirin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "ba106b20-32ac-df90-e053-2995a90adaef",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ba106b20-32ac-df90-e053-2995a90adaef",
+    "retrieved": "2026-12-31",
+    "quote": "Take 1 or 2 tablets every 4 hours or 3 tablets every 6 hours, not to exceed 12 tablets in 24 hours"
+   },
+   {
+    "name": "openFDA",
+    "reference": "ba106b20-32ac-df90-e053-2995a90adaef",
+    "section": "active_ingredient",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ba106b20-32ac-df90-e053-2995a90adaef",
+    "retrieved": "2026-12-31",
+    "quote": "Active ingredient (in each tablet) Aspirin 325 mg"
+   }
+  ],
+  "data": {
+   "ingredient": "aspirin",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 12
+   },
+   "usual_single_mg": [
+    325,
+    650
+   ],
+   "usual_daily_mg": [
+    null,
+    3900
+   ],
+   "max_single_mg": 975,
+   "max_daily_mg": 3900,
+   "limit_basis": "labeled_maximum",
+   "review_note": "OTC pain dosing. Low-dose cardiovascular use (81 mg) is far below this and is reported as within range."
+  }
+ },
+ {
+  "id": "dose_limits:albuterol:inhaler",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "albuterol"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "fd0389e0-3713-42e0-8ef2-3bb97676fded",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fd0389e0-3713-42e0-8ef2-3bb97676fded",
+    "retrieved": "2026-12-31",
+    "quote": "2 inhalations by oral inhalation repeated every 4 to 6 hours"
+   },
+   {
+    "name": "openFDA",
+    "reference": "fd0389e0-3713-42e0-8ef2-3bb97676fded",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fd0389e0-3713-42e0-8ef2-3bb97676fded",
+    "retrieved": "2026-12-31",
+    "quote": "More frequent administration or a greater number of inhalations is not recommended."
+   },
+   {
+    "name": "openFDA",
+    "reference": "fd0389e0-3713-42e0-8ef2-3bb97676fded",
+    "section": "dosage_forms_and_strengths",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fd0389e0-3713-42e0-8ef2-3bb97676fded",
+    "retrieved": "2026-12-31",
+    "quote": "108 mcg of albuterol sulfate (90 mcg of albuterol base) from the mouthpiece per actuation"
+   }
+  ],
+  "data": {
+   "ingredient": "albuterol",
+   "route": "inhalation",
+   "release": "any",
+   "population": {
+    "age_min_years": 4
+   },
+   "forms": [
+    "inhaler"
+   ],
+   "usual_single_mg": [
+    0.09,
+    0.18
+   ],
+   "usual_daily_mg": [
+    0.09,
+    1.08
+   ],
+   "max_single_mg": 0.18,
+   "max_daily_mg": 1.08,
+   "limit_basis": "labeled_maximum",
+   "review_note": "Daily maximum is derived: 2 inhalations x 6 times (every 4 hours) x 0.09 mg. Does not cover nebulizer solution. Asthma action plans may exceed this in an acute attack."
+  }
+ },
+ {
+  "id": "dose_limits:alprazolam:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "alprazolam"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "bb5cf72e-3a41-41a8-9a38-80f974eca33f",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb5cf72e-3a41-41a8-9a38-80f974eca33f",
+    "retrieved": "2026-12-31",
+    "quote": "The maximum recommended dosage is 4 mg daily (in divided doses)."
+   },
+   {
+    "name": "openFDA",
+    "reference": "bb5cf72e-3a41-41a8-9a38-80f974eca33f",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb5cf72e-3a41-41a8-9a38-80f974eca33f",
+    "retrieved": "2026-12-31",
+    "quote": "Occasional patients required as much as 10 mg per day."
+   }
+  ],
+  "data": {
+   "ingredient": "alprazolam",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_daily_mg": [
+    0.75,
+    4
+   ],
+   "max_daily_mg": 10,
+   "limit_basis": "highest_labeled_dose",
+   "review_note": "4 mg is the labeled maximum for generalized anxiety; panic disorder went up to 10 mg in trials. The 10 mg figure is used as the hard limit and 4 mg as the top of the usual range. Consider 4 mg as the hard limit."
+  }
+ },
+ {
+  "id": "dose_limits:amlodipine:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "amlodipine"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "7367289c-b0b0-466a-83e2-558e2985c29f",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7367289c-b0b0-466a-83e2-558e2985c29f",
+    "retrieved": "2026-12-31",
+    "quote": "the maximum dose is 10 mg once daily"
+   }
+  ],
+  "data": {
+   "ingredient": "amlodipine",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_single_mg": [
+    2.5,
+    10
+   ],
+   "usual_daily_mg": [
+    2.5,
+    10
+   ],
+   "max_single_mg": 10,
+   "max_daily_mg": 10,
+   "limit_basis": "labeled_maximum"
+  }
+ },
+ {
+  "id": "dose_limits:amlodipine:child",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "amlodipine"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "7367289c-b0b0-466a-83e2-558e2985c29f",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7367289c-b0b0-466a-83e2-558e2985c29f",
+    "retrieved": "2026-12-31",
+    "quote": "The effective antihypertensive oral dose in pediatric patients ages 6–17 years is 2.5 mg to 5 mg once daily. Doses in excess of 5 mg daily have not been studied in pediatric patients"
+   }
+  ],
+  "data": {
+   "ingredient": "amlodipine",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 6,
+    "age_max_years": 18
+   },
+   "usual_daily_mg": [
+    2.5,
+    5
+   ],
+   "max_single_mg": 5,
+   "max_daily_mg": 5,
+   "limit_basis": "highest_dose_studied"
+  }
+ },
+ {
+  "id": "dose_limits:amoxicillin:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "amoxicillin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "13bd4214-9b7f-425b-af5f-fc1ddc678230",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13bd4214-9b7f-425b-af5f-fc1ddc678230",
+    "retrieved": "2026-12-31",
+    "quote": "In Adults, 750 to1750 mg/day in divided doses every 8 to12 hours."
+   },
+   {
+    "name": "openFDA",
+    "reference": "13bd4214-9b7f-425b-af5f-fc1ddc678230",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13bd4214-9b7f-425b-af5f-fc1ddc678230",
+    "retrieved": "2026-12-31",
+    "quote": "The recommended adult oral dose is 1 gram amoxicillin and 30 mg lansoprazole, each given three times daily (every 8 hours) for 14 days."
+   },
+   {
+    "name": "openFDA",
+    "reference": "13bd4214-9b7f-425b-af5f-fc1ddc678230",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13bd4214-9b7f-425b-af5f-fc1ddc678230",
+    "retrieved": "2026-12-31",
+    "quote": "GFR 10 to 30 mL/min 500 mg or 250 mg every 12 hours, depending on the severity of the infection GFR less than 10 mL/min 500 mg or 250 mg every 24 hours"
+   }
+  ],
+  "data": {
+   "ingredient": "amoxicillin",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_single_mg": [
+    250,
+    875
+   ],
+   "usual_daily_mg": [
+    750,
+    1750
+   ],
+   "min_daily_mg": 750,
+   "max_single_mg": 1000,
+   "max_daily_mg": 3000,
+   "renal": [
+    {
+     "crcl_min": 10,
+     "crcl_max": 30,
+     "max_single_mg": 500,
+     "max_daily_mg": 1000
+    },
+    {
+     "crcl_max": 10,
+     "max_single_mg": 500,
+     "max_daily_mg": 500
+    }
+   ],
+   "limit_basis": "highest_labeled_dose",
+   "review_note": "The 3,000 mg maximum is the H. pylori dual-therapy dose; other labeled uses stop at 1,750 mg. Also applies to the amoxicillin part of amoxicillin/clavulanate. The label says GFR; CrCl is used in its place."
+  }
+ },
+ {
+  "id": "dose_limits:amoxicillin:child-40kg",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "amoxicillin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "13bd4214-9b7f-425b-af5f-fc1ddc678230",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13bd4214-9b7f-425b-af5f-fc1ddc678230",
+    "retrieved": "2026-12-31",
+    "quote": "Recommended Dosage for Adult and Pediatrics Patients Aged 3 Months and Older and Weight Greater than 40 kg"
+   },
+   {
+    "name": "openFDA",
+    "reference": "13bd4214-9b7f-425b-af5f-fc1ddc678230",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13bd4214-9b7f-425b-af5f-fc1ddc678230",
+    "retrieved": "2026-12-31",
+    "quote": "875 mg every 12 hours or 500 mg every 8 hours"
+   },
+   {
+    "name": "openFDA",
+    "reference": "13bd4214-9b7f-425b-af5f-fc1ddc678230",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13bd4214-9b7f-425b-af5f-fc1ddc678230",
+    "retrieved": "2026-12-31",
+    "quote": "GFR 10 to 30 mL/min 500 mg or 250 mg every 12 hours, depending on the severity of the infection GFR less than 10 mL/min 500 mg or 250 mg every 24 hours"
+   }
+  ],
+  "data": {
+   "ingredient": "amoxicillin",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 0.25,
+    "age_max_years": 18,
+    "weight_min_kg": 40
+   },
+   "usual_single_mg": [
+    250,
+    875
+   ],
+   "usual_daily_mg": [
+    750,
+    1750
+   ],
+   "min_daily_mg": 750,
+   "max_single_mg": 875,
+   "max_daily_mg": 1750,
+   "renal": [
+    {
+     "crcl_min": 10,
+     "crcl_max": 30,
+     "max_single_mg": 500,
+     "max_daily_mg": 1000
+    },
+    {
+     "crcl_max": 10,
+     "max_single_mg": 500,
+     "max_daily_mg": 500
+    }
+   ],
+   "limit_basis": "labeled_maximum",
+   "review_note": "The label leaves exactly 40 kg undefined; it is treated here as adult dosing."
+  }
+ },
+ {
+  "id": "dose_limits:amoxicillin:child",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "amoxicillin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "13bd4214-9b7f-425b-af5f-fc1ddc678230",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13bd4214-9b7f-425b-af5f-fc1ddc678230",
+    "retrieved": "2026-12-31",
+    "quote": "In Pediatric Patients over 3 Months of Age, 20 to 45 mg/kg/day in divided doses every 8 to12 hours."
+   },
+   {
+    "name": "openFDA",
+    "reference": "59979859-8c9b-4173-a5e3-2e6312fd9d79",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=59979859-8c9b-4173-a5e3-2e6312fd9d79",
+    "retrieved": "2026-12-31",
+    "quote": "the recommended dose of AUGMENTIN ES-600 is 90 mg/kg/day divided every 12 hours"
+   }
+  ],
+  "data": {
+   "ingredient": "amoxicillin",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 0.25,
+    "age_max_years": 18,
+    "weight_max_kg": 40
+   },
+   "usual_daily_mg_per_kg": [
+    20,
+    45
+   ],
+   "min_daily_mg_per_kg": 20,
+   "max_daily_mg_per_kg": 90,
+   "limit_basis": "highest_labeled_dose",
+   "review_note": "PRIORITY REVIEW. The amoxicillin label stops at 45 mg/kg/day. The 90 mg/kg/day maximum is labeled only for the amoxicillin part of Augmentin ES-600, and is used here for all amoxicillin because high-dose treatment of ear infections is common. Doses from 45 to 90 mg/kg/day are reported as above the usual range. The label has no kidney dosing for children."
+  }
+ },
+ {
+  "id": "dose_limits:amoxicillin:infant",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "amoxicillin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "13bd4214-9b7f-425b-af5f-fc1ddc678230",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13bd4214-9b7f-425b-af5f-fc1ddc678230",
+    "retrieved": "2026-12-31",
+    "quote": "the recommended upper dose of amoxicillin is 30 mg/kg/day divided every 12 hours"
+   }
+  ],
+  "data": {
+   "ingredient": "amoxicillin",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_max_years": 0.25
+   },
+   "max_daily_mg_per_kg": 30,
+   "limit_basis": "labeled_maximum"
+  }
+ },
+ {
+  "id": "dose_limits:amphetamine:mixed-salts",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "amphetamine"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "f22635fe-821d-4cde-aa12-419f8b53db81",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f22635fe-821d-4cde-aa12-419f8b53db81",
+    "retrieved": "2026-12-31",
+    "quote": "Only in rare cases will it be necessary to exceed a total of 40 mg per day."
+   },
+   {
+    "name": "openFDA",
+    "reference": "f22635fe-821d-4cde-aa12-419f8b53db81",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f22635fe-821d-4cde-aa12-419f8b53db81",
+    "retrieved": "2026-12-31",
+    "quote": "Usual dose 5 mg to 60 mg per day in divided doses, depending on the individual patient response."
+   }
+  ],
+  "data": {
+   "ingredient": "amphetamine",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 6
+   },
+   "usual_daily_mg": [
+    2.5,
+    20
+   ],
+   "max_daily_mg": 30,
+   "limit_basis": "highest_labeled_dose",
+   "review_note": "60 mg a day total is the narcolepsy range; ADHD rarely needs more than 40 mg. Amphetamine portion of mixed salts only. RxNorm splits each tablet equally between amphetamine and dextroamphetamine, so these figures are half of the label total. Dextroamphetamine has no row of its own."
+  }
+ },
+ {
+  "id": "dose_limits:apixaban:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "apixaban"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "e9481622-7cc6-418a-acb6-c5450daae9b0",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0",
+    "retrieved": "2026-12-31",
+    "quote": "The recommended dose of ELIQUIS for most patients is 5 mg taken orally twice daily."
+   },
+   {
+    "name": "openFDA",
+    "reference": "e9481622-7cc6-418a-acb6-c5450daae9b0",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0",
+    "retrieved": "2026-12-31",
+    "quote": "The recommended dose of ELIQUIS is 10 mg taken orally twice daily for the first 7 days of therapy."
+   },
+   {
+    "name": "openFDA",
+    "reference": "e9481622-7cc6-418a-acb6-c5450daae9b0",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0",
+    "retrieved": "2026-12-31",
+    "quote": "The recommended dose of ELIQUIS is 2.5 mg twice daily in patients with at least two of the following characteristics"
+   }
+  ],
+  "data": {
+   "ingredient": "apixaban",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_single_mg": [
+    2.5,
+    5
+   ],
+   "usual_daily_mg": [
+    5,
+    10
+   ],
+   "min_daily_mg": 5,
+   "max_single_mg": 10,
+   "max_daily_mg": 20,
+   "limit_basis": "labeled_maximum",
+   "review_note": "10 mg twice daily is only for the first 7 days of clot treatment. The 2.5 mg reduction depends on serum creatinine, which cases do not carry, so it is not checked. Pediatric weight tiers are not included."
+  }
+ },
+ {
+  "id": "dose_limits:atorvastatin:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "atorvastatin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "a60cc18b-0631-4cf0-b021-9f52224ece65",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a60cc18b-0631-4cf0-b021-9f52224ece65",
+    "retrieved": "2026-12-31",
+    "quote": "The dosage range is 10 mg to 80 mg once daily. Patients who require reduction"
+   }
+  ],
+  "data": {
+   "ingredient": "atorvastatin",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_single_mg": [
+    10,
+    80
+   ],
+   "usual_daily_mg": [
+    10,
+    80
+   ],
+   "max_single_mg": 80,
+   "max_daily_mg": 80,
+   "limit_basis": "labeled_maximum",
+   "review_note": "Lower caps apply with some interacting drugs; see the interactions table."
+  }
+ },
+ {
+  "id": "dose_limits:atorvastatin:child",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "atorvastatin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "a60cc18b-0631-4cf0-b021-9f52224ece65",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a60cc18b-0631-4cf0-b021-9f52224ece65",
+    "retrieved": "2026-12-31",
+    "quote": "Pediatric Patients Aged 10 Years of Age and Older with HeFH: Recommended starting dosage is 10 mg once daily; dosage range is 10 to 20 mg once daily"
+   },
+   {
+    "name": "openFDA",
+    "reference": "a60cc18b-0631-4cf0-b021-9f52224ece65",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a60cc18b-0631-4cf0-b021-9f52224ece65",
+    "retrieved": "2026-12-31",
+    "quote": "Pediatric Patients Aged 10 Years of Age and Older with HoFH: Recommended starting dosage is 10 to 20 mg once daily; dosage range is 10 to 80 mg once daily"
+   }
+  ],
+  "data": {
+   "ingredient": "atorvastatin",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 10,
+    "age_max_years": 18
+   },
+   "usual_daily_mg": [
+    10,
+    20
+   ],
+   "max_single_mg": 80,
+   "max_daily_mg": 80,
+   "limit_basis": "labeled_maximum",
+   "review_note": "80 mg is only for homozygous familial hypercholesterolemia; 20 mg is the limit for heterozygous."
+  }
+ },
+ {
+  "id": "dose_limits:azithromycin:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "azithromycin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "db52b91e-79f7-4cc1-9564-f2eee8e31c45",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db52b91e-79f7-4cc1-9564-f2eee8e31c45",
+    "retrieved": "2026-12-31",
+    "quote": "500 mg as a single dose on Day 1, followed by 250 mg once daily on Days 2 through 5"
+   },
+   {
+    "name": "openFDA",
+    "reference": "db52b91e-79f7-4cc1-9564-f2eee8e31c45",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db52b91e-79f7-4cc1-9564-f2eee8e31c45",
+    "retrieved": "2026-12-31",
+    "quote": "One single 2 gram dose."
+   }
+  ],
+  "data": {
+   "ingredient": "azithromycin",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_single_mg": [
+    250,
+    500
+   ],
+   "usual_daily_mg": [
+    250,
+    500
+   ],
+   "min_daily_mg": 250,
+   "max_single_mg": 2000,
+   "max_daily_mg": 2000,
+   "limit_basis": "highest_labeled_dose",
+   "review_note": "1 g and 2 g are one-time doses. A daily course above 500 mg is reported as above the usual range, not over the maximum."
+  }
+ },
+ {
+  "id": "dose_limits:azithromycin:child",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "azithromycin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "db52b91e-79f7-4cc1-9564-f2eee8e31c45",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db52b91e-79f7-4cc1-9564-f2eee8e31c45",
+    "retrieved": "2026-12-31",
+    "quote": "30 mg/kg as a single dose or 10 mg/kg once daily for 3 days or 10 mg/kg as a single dose on Day 1 followed by 5 mg/kg/day on Days 2 through 5."
+   },
+   {
+    "name": "openFDA",
+    "reference": "db52b91e-79f7-4cc1-9564-f2eee8e31c45",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db52b91e-79f7-4cc1-9564-f2eee8e31c45",
+    "retrieved": "2026-12-31",
+    "quote": "12 mg/kg once daily for 5 days"
+   },
+   {
+    "name": "openFDA",
+    "reference": "db52b91e-79f7-4cc1-9564-f2eee8e31c45",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db52b91e-79f7-4cc1-9564-f2eee8e31c45",
+    "retrieved": "2026-12-31",
+    "quote": "50 and above 37.5 mL;(7½ tsp) 37.5 mL 1500 mg"
+   }
+  ],
+  "data": {
+   "ingredient": "azithromycin",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 0.5,
+    "age_max_years": 18
+   },
+   "usual_daily_mg_per_kg": [
+    5,
+    12
+   ],
+   "min_daily_mg_per_kg": 5,
+   "min_daily_mg": 250,
+   "max_single_mg_per_kg": 30,
+   "max_daily_mg_per_kg": 30,
+   "max_single_mg": 1500,
+   "max_daily_mg": 1500,
+   "limit_basis": "highest_labeled_dose",
+   "review_note": "30 mg/kg is a one-time dose. Repeated doses above 12 mg/kg/day are reported as above the usual range. The 5 mg/kg minimum is capped at 250 mg, the adult maintenance dose."
+  }
+ },
+ {
+  "id": "dose_limits:cephalexin:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "cephalexin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "8e28f049-6110-4473-830f-c494191a7197",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8e28f049-6110-4473-830f-c494191a7197",
+    "retrieved": "2026-12-31",
+    "quote": "up to 4 grams daily in two to four equally divided doses"
+   },
+   {
+    "name": "openFDA",
+    "reference": "8e28f049-6110-4473-830f-c494191a7197",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8e28f049-6110-4473-830f-c494191a7197",
+    "retrieved": "2026-12-31",
+    "quote": "250 mg every 6 hours, but a dose of 500 mg every 12 hours may be administered"
+   },
+   {
+    "name": "openFDA",
+    "reference": "8e28f049-6110-4473-830f-c494191a7197",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8e28f049-6110-4473-830f-c494191a7197",
+    "retrieved": "2026-12-31",
+    "quote": "30 mL/min to 59 mL/min No dosage adjustment; maximum daily dose should not exceed 1 g 15 mL/min to 29 mL/min 250 mg, every 8 hours or every 12 hours 5 mL/min to 14 mL/min not yet on dialysis* 250 mg, every 24 hours 1 mL/min to 4 mL/min not yet on dialysis* 250 mg, every 48 hours or every 60 hours"
+   }
+  ],
+  "data": {
+   "ingredient": "cephalexin",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 15
+   },
+   "usual_daily_mg": [
+    1000,
+    4000
+   ],
+   "min_daily_mg": 1000,
+   "max_daily_mg": 4000,
+   "limit_basis": "labeled_maximum",
+   "renal": [
+    {
+     "crcl_min": 30,
+     "crcl_max": 60,
+     "max_daily_mg": 1000
+    },
+    {
+     "crcl_min": 15,
+     "crcl_max": 30,
+     "max_single_mg": 250,
+     "max_daily_mg": 750
+    },
+    {
+     "crcl_min": 5,
+     "crcl_max": 15,
+     "max_single_mg": 250,
+     "max_daily_mg": 250
+    },
+    {
+     "crcl_max": 5,
+     "max_single_mg": 250,
+     "max_daily_mg": 125
+    }
+   ],
+   "review_note": "The 1 g daily cap at CrCl 30 to 59 is in the label but is often exceeded in practice."
+  }
+ },
+ {
+  "id": "dose_limits:cephalexin:child",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "cephalexin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "8e28f049-6110-4473-830f-c494191a7197",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8e28f049-6110-4473-830f-c494191a7197",
+    "retrieved": "2026-12-31",
+    "quote": "the recommended daily dose is 75 to 100 mg/kg given in equally divided doses"
+   },
+   {
+    "name": "openFDA",
+    "reference": "8e28f049-6110-4473-830f-c494191a7197",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8e28f049-6110-4473-830f-c494191a7197",
+    "retrieved": "2026-12-31",
+    "quote": "pediatric patients is 25 to 50 mg/kg given in equally divided doses for 7 to 14 days"
+   },
+   {
+    "name": "openFDA",
+    "reference": "8e28f049-6110-4473-830f-c494191a7197",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8e28f049-6110-4473-830f-c494191a7197",
+    "retrieved": "2026-12-31",
+    "quote": "should not exceed the adult dosage. Cephalexin capsules should only be used"
+   }
+  ],
+  "data": {
+   "ingredient": "cephalexin",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 1,
+    "age_max_years": 15
+   },
+   "usual_daily_mg_per_kg": [
+    25,
+    100
+   ],
+   "min_daily_mg_per_kg": 25,
+   "min_daily_mg": 1000,
+   "max_daily_mg_per_kg": 100,
+   "max_daily_mg": 4000,
+   "limit_basis": "labeled_maximum",
+   "review_note": "25 to 50 mg/kg/day is usual; 50 to 100 is for severe infection and ear infection. No kidney dosing under age 15."
+  }
+ },
+ {
+  "id": "dose_limits:ciprofloxacin:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "ciprofloxacin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "888dc7f9-ad9c-4c00-8d50-8ddfd9bd27c0",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=888dc7f9-ad9c-4c00-8d50-8ddfd9bd27c0",
+    "retrieved": "2026-12-31",
+    "quote": "Skin and Skin Structure 500–750 mg every 12 hours"
+   },
+   {
+    "name": "openFDA",
+    "reference": "888dc7f9-ad9c-4c00-8d50-8ddfd9bd27c0",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=888dc7f9-ad9c-4c00-8d50-8ddfd9bd27c0",
+    "retrieved": "2026-12-31",
+    "quote": "Acute Uncomplicated Cystitis 250 mg every 12 hours 3 days"
+   },
+   {
+    "name": "openFDA",
+    "reference": "888dc7f9-ad9c-4c00-8d50-8ddfd9bd27c0",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=888dc7f9-ad9c-4c00-8d50-8ddfd9bd27c0",
+    "retrieved": "2026-12-31",
+    "quote": "30–50 250–500 mg every 12 hours 5–29 250–500 mg every 18 hours"
+   }
+  ],
+  "data": {
+   "ingredient": "ciprofloxacin",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_single_mg": [
+    250,
+    750
+   ],
+   "usual_daily_mg": [
+    500,
+    1500
+   ],
+   "min_daily_mg": 500,
+   "max_single_mg": 750,
+   "max_daily_mg": 1500,
+   "limit_basis": "labeled_maximum",
+   "renal": [
+    {
+     "crcl_min": 30,
+     "crcl_max": 50.0001,
+     "max_single_mg": 500,
+     "max_daily_mg": 1000
+    },
+    {
+     "crcl_max": 30,
+     "max_single_mg": 500,
+     "max_daily_mg": 666.67,
+     "max_doses_per_day": 1.3334
+    }
+   ],
+   "review_note": "Every 18 hours is stored as 1.33 doses a day."
+  }
+ },
+ {
+  "id": "dose_limits:ciprofloxacin:child",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "ciprofloxacin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "888dc7f9-ad9c-4c00-8d50-8ddfd9bd27c0",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=888dc7f9-ad9c-4c00-8d50-8ddfd9bd27c0",
+    "retrieved": "2026-12-31",
+    "quote": "10 mg/kg to 20 mg/kg (maximum 750 mg per dose; not to be exceeded even in patients weighing more than 51 kg) Every 12 hours"
+   }
+  ],
+  "data": {
+   "ingredient": "ciprofloxacin",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 1,
+    "age_max_years": 18
+   },
+   "max_single_mg_per_kg": 20,
+   "max_daily_mg_per_kg": 40,
+   "max_single_mg": 750,
+   "max_daily_mg": 1500,
+   "limit_basis": "labeled_maximum",
+   "review_note": "Labeled in children only for complicated urinary infection, anthrax and plague. Daily figures are derived from twice-daily dosing."
+  }
+ },
+ {
+  "id": "dose_limits:clarithromycin:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "clarithromycin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "4d42821d-ce7a-7d64-e063-6294a90a0875",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4d42821d-ce7a-7d64-e063-6294a90a0875",
+    "retrieved": "2026-12-31",
+    "quote": "clarithromycin 250 mg or 500 mg every 12 hours for 7–14 days"
+   },
+   {
+    "name": "openFDA",
+    "reference": "4d42821d-ce7a-7d64-e063-6294a90a0875",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4d42821d-ce7a-7d64-e063-6294a90a0875",
+    "retrieved": "2026-12-31",
+    "quote": "500 mg clarithromycin given every 8 hours"
+   },
+   {
+    "name": "openFDA",
+    "reference": "4d42821d-ce7a-7d64-e063-6294a90a0875",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4d42821d-ce7a-7d64-e063-6294a90a0875",
+    "retrieved": "2026-12-31",
+    "quote": "Reduce the dosage of clarithromycin by 50%"
+   }
+  ],
+  "data": {
+   "ingredient": "clarithromycin",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_single_mg": [
+    250,
+    500
+   ],
+   "usual_daily_mg": [
+    500,
+    1000
+   ],
+   "min_daily_mg": 500,
+   "max_single_mg": 500,
+   "max_daily_mg": 1500,
+   "limit_basis": "highest_labeled_dose",
+   "renal": [
+    {
+     "crcl_max": 30,
+     "daily_factor": 0.5
+    }
+   ],
+   "review_note": "1,500 mg a day is only for H. pylori dual therapy. Under CrCl 30 the label says to halve the dose, so the daily limits are halved."
+  }
+ },
+ {
+  "id": "dose_limits:clarithromycin:child",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "clarithromycin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "4d42821d-ce7a-7d64-e063-6294a90a0875",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4d42821d-ce7a-7d64-e063-6294a90a0875",
+    "retrieved": "2026-12-31",
+    "quote": "The recommended daily dosage is 15 mg/kg/day divided every 12 hours for 10 days (up to the adult dose)."
+   },
+   {
+    "name": "openFDA",
+    "reference": "4d42821d-ce7a-7d64-e063-6294a90a0875",
+    "section": "pediatric_use",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4d42821d-ce7a-7d64-e063-6294a90a0875",
+    "retrieved": "2026-12-31",
+    "quote": "Safety and effectiveness of clarithromycin in pediatric patients under 6 months of age have not been established."
+   }
+  ],
+  "data": {
+   "ingredient": "clarithromycin",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 0.5,
+    "age_max_years": 18
+   },
+   "max_daily_mg_per_kg": 15,
+   "max_single_mg": 500,
+   "max_daily_mg": 1000,
+   "limit_basis": "labeled_maximum",
+   "renal": [
+    {
+     "crcl_max": 30,
+     "daily_factor": 0.5
+    }
+   ],
+   "review_note": "The absolute caps are the adult 500 mg twice daily."
+  }
+ },
+ {
+  "id": "dose_limits:clopidogrel:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "clopidogrel"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "de8b0b67-eb25-4684-83b5-7ad785314227",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de8b0b67-eb25-4684-83b5-7ad785314227",
+    "retrieved": "2026-12-31",
+    "quote": "single 300 mg oral loading dose and then continue at 75 mg once daily"
+   }
+  ],
+  "data": {
+   "ingredient": "clopidogrel",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_single_mg": [
+    75,
+    75
+   ],
+   "usual_daily_mg": [
+    75,
+    75
+   ],
+   "min_daily_mg": 75,
+   "max_single_mg": 300,
+   "max_daily_mg": 300,
+   "limit_basis": "labeled_maximum",
+   "review_note": "300 mg is a one-time loading dose. Any ongoing dose above 75 mg is reported as above the usual range."
+  }
+ },
+ {
+  "id": "dose_limits:cyclobenzaprine:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "cyclobenzaprine"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "17a212c9-1708-48e2-b755-3a75e92cbb59",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=17a212c9-1708-48e2-b755-3a75e92cbb59",
+    "retrieved": "2026-12-31",
+    "quote": "is 5 mg three times a day. Based on individual patient response, the dose may be increased to 10 mg three times a day"
+   },
+   {
+    "name": "openFDA",
+    "reference": "17a212c9-1708-48e2-b755-3a75e92cbb59",
+    "section": "precautions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=17a212c9-1708-48e2-b755-3a75e92cbb59",
+    "retrieved": "2026-12-31",
+    "quote": "Safety and effectiveness of cyclobenzaprine in pediatric patients below 15 years of age have not been established."
+   }
+  ],
+  "data": {
+   "ingredient": "cyclobenzaprine",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 15
+   },
+   "usual_single_mg": [
+    5,
+    10
+   ],
+   "usual_daily_mg": [
+    5,
+    30
+   ],
+   "max_single_mg": 10,
+   "max_daily_mg": 30,
+   "limit_basis": "labeled_maximum",
+   "review_note": "Not for longer than 2 to 3 weeks."
+  }
+ },
+ {
+  "id": "dose_limits:digoxin:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "digoxin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "d91e3646-4c63-4512-ab22-db39c085c4dc",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d91e3646-4c63-4512-ab22-db39c085c4dc",
+    "retrieved": "2026-12-31",
+    "quote": "100 mL/min 187.5 250 312.5 312.5 375 437.5 500 7"
+   },
+   {
+    "name": "openFDA",
+    "reference": "d91e3646-4c63-4512-ab22-db39c085c4dc",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d91e3646-4c63-4512-ab22-db39c085c4dc",
+    "retrieved": "2026-12-31",
+    "quote": "20 mL/min 125 125 125 187.5 187.5 250 250 16"
+   },
+   {
+    "name": "openFDA",
+    "reference": "d91e3646-4c63-4512-ab22-db39c085c4dc",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d91e3646-4c63-4512-ab22-db39c085c4dc",
+    "retrieved": "2026-12-31",
+    "quote": "60 mL/min 125 187.5 250 250 312.5 312.5 375 11"
+   }
+  ],
+  "data": {
+   "ingredient": "digoxin",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 10
+   },
+   "max_single_mg": 0.5,
+   "max_daily_mg": 0.5,
+   "limit_basis": "highest_labeled_dose",
+   "renal": [
+    {
+     "crcl_max": 30,
+     "max_single_mg": 0.25,
+     "max_daily_mg": 0.25
+    },
+    {
+     "crcl_min": 30,
+     "crcl_max": 70,
+     "max_single_mg": 0.375,
+     "max_daily_mg": 0.375
+    }
+   ],
+   "review_note": "PRIORITY REVIEW. Narrow therapeutic index. These are the largest maintenance doses in the label table (100 kg lean weight), so they catch gross errors only. The table gives lower doses for smaller patients, and loading doses are not covered."
+  }
+ },
+ {
+  "id": "dose_limits:doxycycline:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "doxycycline"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "2b402587-8ecc-4fea-83ad-8071345b6356",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2b402587-8ecc-4fea-83ad-8071345b6356",
+    "retrieved": "2026-12-31",
+    "quote": "200 mg on the first day of treatment (administered 100 mg every 12 hours) followed by a maintenance dose of 100 mg/day"
+   },
+   {
+    "name": "openFDA",
+    "reference": "2b402587-8ecc-4fea-83ad-8071345b6356",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2b402587-8ecc-4fea-83ad-8071345b6356",
+    "retrieved": "2026-12-31",
+    "quote": "administer 300 mg stat followed in one hour by a second 300 mg dose"
+   }
+  ],
+  "data": {
+   "ingredient": "doxycycline",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_single_mg": [
+    null,
+    100
+   ],
+   "usual_daily_mg": [
+    100,
+    200
+   ],
+   "min_daily_mg": 100,
+   "max_single_mg": 200,
+   "max_daily_mg": 200,
+   "limit_basis": "labeled_maximum",
+   "review_note": "The label also has a one-day 300 mg + 300 mg gonorrhea alternative, deliberately not used as the limit. 200 mg as one dose is an editorial allowance. The 40 mg rosacea product would report as under the minimum."
+  }
+ },
+ {
+  "id": "dose_limits:doxycycline:child-45kg",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "doxycycline"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "2b402587-8ecc-4fea-83ad-8071345b6356",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2b402587-8ecc-4fea-83ad-8071345b6356",
+    "retrieved": "2026-12-31",
+    "quote": "Children weighing 45 kg or more should receive the adult dose."
+   }
+  ],
+  "data": {
+   "ingredient": "doxycycline",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_max_years": 18,
+    "weight_min_kg": 45
+   },
+   "usual_single_mg": [
+    null,
+    100
+   ],
+   "usual_daily_mg": [
+    100,
+    200
+   ],
+   "min_daily_mg": 100,
+   "max_single_mg": 200,
+   "max_daily_mg": 200,
+   "limit_basis": "labeled_maximum"
+  }
+ },
+ {
+  "id": "dose_limits:doxycycline:child",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "doxycycline"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "2b402587-8ecc-4fea-83ad-8071345b6356",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2b402587-8ecc-4fea-83ad-8071345b6356",
+    "retrieved": "2026-12-31",
+    "quote": "the recommended dosage is 2.2 mg/kg of body weight administered every 12 hours"
+   },
+   {
+    "name": "openFDA",
+    "reference": "2b402587-8ecc-4fea-83ad-8071345b6356",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2b402587-8ecc-4fea-83ad-8071345b6356",
+    "retrieved": "2026-12-31",
+    "quote": "4.4 mg/kg of body weight divided into two doses on the first day of treatment, followed by a maintenance dose of 2.2 mg/kg of body weight"
+   }
+  ],
+  "data": {
+   "ingredient": "doxycycline",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_max_years": 18,
+    "weight_max_kg": 45
+   },
+   "usual_daily_mg_per_kg": [
+    2.2,
+    4.4
+   ],
+   "max_daily_mg_per_kg": 4.4,
+   "max_daily_mg": 200,
+   "limit_basis": "labeled_maximum",
+   "review_note": "At age 8 or under the label reserves doxycycline for severe disease; see the contraindications table."
+  }
+ },
+ {
+  "id": "dose_limits:escitalopram:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "escitalopram"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "13bb8267-1cab-43e5-acae-55a4d957630a",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13bb8267-1cab-43e5-acae-55a4d957630a",
+    "retrieved": "2026-12-31",
+    "quote": "dosage may be increased to the maximum recommended dosage of 20 mg once daily at an interval of no less than 1 week"
+   }
+  ],
+  "data": {
+   "ingredient": "escitalopram",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 18,
+    "age_max_years": 65
+   },
+   "usual_single_mg": [
+    10,
+    20
+   ],
+   "usual_daily_mg": [
+    10,
+    20
+   ],
+   "max_single_mg": 20,
+   "max_daily_mg": 20,
+   "limit_basis": "labeled_maximum",
+   "review_note": "Dosage under CrCl 20 has not been determined."
+  }
+ },
+ {
+  "id": "dose_limits:escitalopram:older-adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "escitalopram"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "13bb8267-1cab-43e5-acae-55a4d957630a",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13bb8267-1cab-43e5-acae-55a4d957630a",
+    "retrieved": "2026-12-31",
+    "quote": "The recommended dosage for most elderly patients and patients with hepatic impairment is 10 mg once daily"
+   },
+   {
+    "name": "openFDA",
+    "reference": "13bb8267-1cab-43e5-acae-55a4d957630a",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13bb8267-1cab-43e5-acae-55a4d957630a",
+    "retrieved": "2026-12-31",
+    "quote": "dosage may be increased to the maximum recommended dosage of 20 mg once daily at an interval of no less than 1 week"
+   }
+  ],
+  "data": {
+   "ingredient": "escitalopram",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 65
+   },
+   "usual_single_mg": [
+    10,
+    10
+   ],
+   "usual_daily_mg": [
+    10,
+    10
+   ],
+   "max_single_mg": 20,
+   "max_daily_mg": 20,
+   "limit_basis": "labeled_maximum",
+   "review_note": "The label recommends 10 mg for most elderly patients but does not call it a maximum. Age 65 is the assumed cutoff."
+  }
+ },
+ {
+  "id": "dose_limits:escitalopram:child",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "escitalopram"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "13bb8267-1cab-43e5-acae-55a4d957630a",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13bb8267-1cab-43e5-acae-55a4d957630a",
+    "retrieved": "2026-12-31",
+    "quote": "The recommended starting dosage of Lexapro for pediatric patients ages 7 years of age and older is 10 mg once daily. Depending on clinical response and tolerability, dosage may be increased to the maximum recommended dosage of 20 mg once daily"
+   }
+  ],
+  "data": {
+   "ingredient": "escitalopram",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 7,
+    "age_max_years": 18
+   },
+   "usual_daily_mg": [
+    10,
+    20
+   ],
+   "max_single_mg": 20,
+   "max_daily_mg": 20,
+   "limit_basis": "labeled_maximum",
+   "review_note": "From age 7 for anxiety; from age 12 for depression."
+  }
+ },
+ {
+  "id": "dose_limits:fluconazole:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "fluconazole"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "f694c617-3383-416c-91b6-b94fda371204",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f694c617-3383-416c-91b6-b94fda371204",
+    "retrieved": "2026-12-31",
+    "quote": "Doses up to 400 mg/day may be used, based on medical judgment"
+   },
+   {
+    "name": "openFDA",
+    "reference": "f694c617-3383-416c-91b6-b94fda371204",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f694c617-3383-416c-91b6-b94fda371204",
+    "retrieved": "2026-12-31",
+    "quote": "a loading dose of twice the daily dose is recommended on the first day of therapy"
+   },
+   {
+    "name": "openFDA",
+    "reference": "f694c617-3383-416c-91b6-b94fda371204",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f694c617-3383-416c-91b6-b94fda371204",
+    "retrieved": "2026-12-31",
+    "quote": "The recommended dosage of DIFLUCAN for vaginal candidiasis is 150 mg as a single oral dose."
+   },
+   {
+    "name": "openFDA",
+    "reference": "f694c617-3383-416c-91b6-b94fda371204",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f694c617-3383-416c-91b6-b94fda371204",
+    "retrieved": "2026-12-31",
+    "quote": ">50 100 ≤50 (no dialysis) 50"
+   }
+  ],
+  "data": {
+   "ingredient": "fluconazole",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_single_mg": [
+    50,
+    400
+   ],
+   "usual_daily_mg": [
+    50,
+    400
+   ],
+   "max_single_mg": 400,
+   "max_daily_mg": 400,
+   "limit_basis": "highest_labeled_dose",
+   "renal": [
+    {
+     "crcl_max": 50.0001,
+     "daily_factor": 0.5
+    }
+   ],
+   "review_note": "A first-day loading dose can be twice the daily dose. The kidney reduction does not apply to the single 150 mg dose, which stays within the halved limit."
+  }
+ },
+ {
+  "id": "dose_limits:fluconazole:child",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "fluconazole"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "f694c617-3383-416c-91b6-b94fda371204",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f694c617-3383-416c-91b6-b94fda371204",
+    "retrieved": "2026-12-31",
+    "quote": "Doses up to 12 mg/kg/day may be used, based on medical judgment"
+   },
+   {
+    "name": "openFDA",
+    "reference": "f694c617-3383-416c-91b6-b94fda371204",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f694c617-3383-416c-91b6-b94fda371204",
+    "retrieved": "2026-12-31",
+    "quote": "followed by 12-mg/kg once daily (not to exceed 400 mg)"
+   }
+  ],
+  "data": {
+   "ingredient": "fluconazole",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 0.5,
+    "age_max_years": 18
+   },
+   "usual_daily_mg_per_kg": [
+    3,
+    12
+   ],
+   "max_daily_mg_per_kg": 12,
+   "max_daily_mg": 400,
+   "limit_basis": "highest_labeled_dose",
+   "renal": [
+    {
+     "crcl_max": 50.0001,
+     "daily_factor": 0.5
+    }
+   ],
+   "review_note": "Excludes the 25 mg/kg first-day loading dose for systemic infection."
+  }
+ },
+ {
+  "id": "dose_limits:folic-acid:any",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "folic acid"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "0baa10dd-6d1d-4946-8236-566451132da3",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0baa10dd-6d1d-4946-8236-566451132da3",
+    "retrieved": "2026-12-31",
+    "quote": "The usual therapeutic dosage in adults and children (regardless of age) is up to 1 mg daily. Resistant cases may require larger doses."
+   }
+  ],
+  "data": {
+   "ingredient": "folic acid",
+   "route": "oral",
+   "release": "any",
+   "population": {},
+   "usual_daily_mg": [
+    0.1,
+    1
+   ],
+   "max_daily_mg": 1,
+   "limit_basis": "labeled_maximum",
+   "review_note": "PRIORITY REVIEW. 1 mg is the usual upper dose, not a safety ceiling; the label itself allows more in resistant cases, and higher doses are used in practice (for example 4 mg to prevent recurrent neural tube defects)."
+  }
+ },
+ {
+  "id": "dose_limits:furosemide:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "furosemide"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "2c9b4d8f-0770-482d-a9e6-9c616a440b1a",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2c9b4d8f-0770-482d-a9e6-9c616a440b1a",
+    "retrieved": "2026-12-31",
+    "quote": "The usual initial dose of LASIX is 20 mg to 80mg given as a single dose."
+   },
+   {
+    "name": "openFDA",
+    "reference": "2c9b4d8f-0770-482d-a9e6-9c616a440b1a",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2c9b4d8f-0770-482d-a9e6-9c616a440b1a",
+    "retrieved": "2026-12-31",
+    "quote": "carefully titrated up to 600 mg/day in patients with clinically severe edematous states"
+   }
+  ],
+  "data": {
+   "ingredient": "furosemide",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_single_mg": [
+    20,
+    80
+   ],
+   "usual_daily_mg": [
+    20,
+    160
+   ],
+   "max_daily_mg": 600,
+   "limit_basis": "labeled_maximum",
+   "review_note": "No labeled single-dose maximum. The 160 mg top of the usual range is the usual 80 mg dose given twice, not a label statement."
+  }
+ },
+ {
+  "id": "dose_limits:furosemide:child",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "furosemide"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "2c9b4d8f-0770-482d-a9e6-9c616a440b1a",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2c9b4d8f-0770-482d-a9e6-9c616a440b1a",
+    "retrieved": "2026-12-31",
+    "quote": "Doses greater than 6 mg/kg body weight are not recommended."
+   }
+  ],
+  "data": {
+   "ingredient": "furosemide",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_max_years": 18
+   },
+   "max_single_mg_per_kg": 6,
+   "limit_basis": "labeled_maximum",
+   "review_note": "Per dose; the label gives no daily limit for children."
+  }
+ },
+ {
+  "id": "dose_limits:gabapentin:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "gabapentin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "97935fd9-1d4a-43b6-a5d9-de994591187b",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=97935fd9-1d4a-43b6-a5d9-de994591187b",
+    "retrieved": "2026-12-31",
+    "quote": "The recommended maintenance dose of NEURONTIN is 300 mg to 600 mg three times a day."
+   },
+   {
+    "name": "openFDA",
+    "reference": "97935fd9-1d4a-43b6-a5d9-de994591187b",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=97935fd9-1d4a-43b6-a5d9-de994591187b",
+    "retrieved": "2026-12-31",
+    "quote": "Doses of 3600 mg/day have also been administered to a small number of patients for a relatively short duration."
+   },
+   {
+    "name": "openFDA",
+    "reference": "97935fd9-1d4a-43b6-a5d9-de994591187b",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=97935fd9-1d4a-43b6-a5d9-de994591187b",
+    "retrieved": "2026-12-31",
+    "quote": "≥ 60 900 to 3600 300 TID 400 TID 600 TID 800 TID 1200 TID >30 to 59 400 to 1400"
+   },
+   {
+    "name": "openFDA",
+    "reference": "97935fd9-1d4a-43b6-a5d9-de994591187b",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=97935fd9-1d4a-43b6-a5d9-de994591187b",
+    "retrieved": "2026-12-31",
+    "quote": ">15 to 29 200 to 700"
+   }
+  ],
+  "data": {
+   "ingredient": "gabapentin",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 12
+   },
+   "usual_single_mg": [
+    300,
+    600
+   ],
+   "usual_daily_mg": [
+    900,
+    1800
+   ],
+   "max_single_mg": 1200,
+   "max_daily_mg": 3600,
+   "limit_basis": "highest_labeled_dose",
+   "renal": [
+    {
+     "crcl_min": 30,
+     "crcl_max": 60,
+     "max_single_mg": 700,
+     "max_daily_mg": 1400
+    },
+    {
+     "crcl_min": 15,
+     "crcl_max": 30,
+     "max_single_mg": 700,
+     "max_daily_mg": 700
+    },
+    {
+     "crcl_max": 15,
+     "max_single_mg": 300,
+     "max_daily_mg": 300
+    }
+   ],
+   "review_note": "The label table leaves CrCl of exactly 30 and 15 unclear; each is placed in the higher band. Under 15 the label reduces further in proportion to CrCl."
+  }
+ },
+ {
+  "id": "dose_limits:gabapentin:child",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "gabapentin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "97935fd9-1d4a-43b6-a5d9-de994591187b",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=97935fd9-1d4a-43b6-a5d9-de994591187b",
+    "retrieved": "2026-12-31",
+    "quote": "3 to 4 years of age is 40 mg/kg/day, given in three divided doses"
+   },
+   {
+    "name": "openFDA",
+    "reference": "97935fd9-1d4a-43b6-a5d9-de994591187b",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=97935fd9-1d4a-43b6-a5d9-de994591187b",
+    "retrieved": "2026-12-31",
+    "quote": "Dosages up to 50 mg/kg/day have been administered in a long-term clinical study."
+   }
+  ],
+  "data": {
+   "ingredient": "gabapentin",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 3,
+    "age_max_years": 12
+   },
+   "usual_daily_mg_per_kg": [
+    10,
+    40
+   ],
+   "max_daily_mg_per_kg": 50,
+   "limit_basis": "highest_dose_studied"
+  }
+ },
+ {
+  "id": "dose_limits:hydrochlorothiazide:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "hydrochlorothiazide"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "babb1b20-fe82-40ba-8e7a-0c56fe433b4a",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=babb1b20-fe82-40ba-8e7a-0c56fe433b4a",
+    "retrieved": "2026-12-31",
+    "quote": "The usual adult dosage is 25 to 100 mg daily as a single or divided dose."
+   },
+   {
+    "name": "openFDA",
+    "reference": "babb1b20-fe82-40ba-8e7a-0c56fe433b4a",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=babb1b20-fe82-40ba-8e7a-0c56fe433b4a",
+    "retrieved": "2026-12-31",
+    "quote": "Doses above 50 mg are often associated with marked reductions in serum potassium"
+   },
+   {
+    "name": "openFDA",
+    "reference": "515f735c-5dba-43d9-8a58-97a319cafd56",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=515f735c-5dba-43d9-8a58-97a319cafd56",
+    "retrieved": "2026-12-31",
+    "quote": "hydrochlorothiazide monotherapy is effective in doses of 12.5 mg per day to 50 mg per day"
+   }
+  ],
+  "data": {
+   "ingredient": "hydrochlorothiazide",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_daily_mg": [
+    12.5,
+    50
+   ],
+   "max_single_mg": 100,
+   "max_daily_mg": 100,
+   "limit_basis": "labeled_maximum",
+   "review_note": "100 mg is for edema; 50 mg is the usual top dose for blood pressure."
+  }
+ },
+ {
+  "id": "dose_limits:hydrochlorothiazide:child",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "hydrochlorothiazide"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "babb1b20-fe82-40ba-8e7a-0c56fe433b4a",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=babb1b20-fe82-40ba-8e7a-0c56fe433b4a",
+    "retrieved": "2026-12-31",
+    "quote": "The usual pediatric dosage is 0.5 mg to 1 mg per pound (1 to 2 mg/kg) per day in single or two divided doses, not to exceed 37.5 mg per day in infants up to 2 years of age or 100 mg per day in children 2 to 12 years of age."
+   }
+  ],
+  "data": {
+   "ingredient": "hydrochlorothiazide",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 2,
+    "age_max_years": 13
+   },
+   "usual_daily_mg_per_kg": [
+    1,
+    2
+   ],
+   "max_daily_mg_per_kg": 2,
+   "max_daily_mg": 100,
+   "limit_basis": "labeled_maximum"
+  }
+ },
+ {
+  "id": "dose_limits:hydrochlorothiazide:6mo-2y",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "hydrochlorothiazide"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "babb1b20-fe82-40ba-8e7a-0c56fe433b4a",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=babb1b20-fe82-40ba-8e7a-0c56fe433b4a",
+    "retrieved": "2026-12-31",
+    "quote": "The usual pediatric dosage is 0.5 mg to 1 mg per pound (1 to 2 mg/kg) per day in single or two divided doses"
+   },
+   {
+    "name": "openFDA",
+    "reference": "babb1b20-fe82-40ba-8e7a-0c56fe433b4a",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=babb1b20-fe82-40ba-8e7a-0c56fe433b4a",
+    "retrieved": "2026-12-31",
+    "quote": "not to exceed 37.5 mg per day in infants up to 2 years of age"
+   }
+  ],
+  "data": {
+   "ingredient": "hydrochlorothiazide",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 0.5,
+    "age_max_years": 2
+   },
+   "max_daily_mg_per_kg": 2,
+   "max_daily_mg": 37.5,
+   "limit_basis": "labeled_maximum"
+  }
+ },
+ {
+  "id": "dose_limits:hydrochlorothiazide:under-6mo",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "hydrochlorothiazide"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "babb1b20-fe82-40ba-8e7a-0c56fe433b4a",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=babb1b20-fe82-40ba-8e7a-0c56fe433b4a",
+    "retrieved": "2026-12-31",
+    "quote": "In infants less than 6 months of age, doses up to 1.5 mg per pound (3 mg/kg) per day in two divided doses may be required"
+   },
+   {
+    "name": "openFDA",
+    "reference": "babb1b20-fe82-40ba-8e7a-0c56fe433b4a",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=babb1b20-fe82-40ba-8e7a-0c56fe433b4a",
+    "retrieved": "2026-12-31",
+    "quote": "not to exceed 37.5 mg per day in infants up to 2 years of age"
+   }
+  ],
+  "data": {
+   "ingredient": "hydrochlorothiazide",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_max_years": 0.5
+   },
+   "max_daily_mg_per_kg": 3,
+   "max_daily_mg": 37.5,
+   "limit_basis": "labeled_maximum"
+  }
+ },
+ {
+  "id": "dose_limits:hydrocodone:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "hydrocodone"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "136bbd47-7a54-493f-9158-a84d39221d6c",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=136bbd47-7a54-493f-9158-a84d39221d6c",
+    "retrieved": "2026-12-31",
+    "quote": "5 mg/325 mg Initiate treatment with Hydrocodone Bitartrate and Acetaminophen Tablets in a dosing range of 1 to 2 tablets every 4 to 6 hours as needed for pain"
+   },
+   {
+    "name": "openFDA",
+    "reference": "136bbd47-7a54-493f-9158-a84d39221d6c",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=136bbd47-7a54-493f-9158-a84d39221d6c",
+    "retrieved": "2026-12-31",
+    "quote": "The total daily dosage should not exceed 8 tablets."
+   },
+   {
+    "name": "openFDA",
+    "reference": "136bbd47-7a54-493f-9158-a84d39221d6c",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=136bbd47-7a54-493f-9158-a84d39221d6c",
+    "retrieved": "2026-12-31",
+    "quote": "10 mg/325 mg Initiate treatment with Hydrocodone Bitartrate and Acetaminophen Tablets with 1 tablet every 4 to 6 hours as needed for pain"
+   },
+   {
+    "name": "openFDA",
+    "reference": "136bbd47-7a54-493f-9158-a84d39221d6c",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=136bbd47-7a54-493f-9158-a84d39221d6c",
+    "retrieved": "2026-12-31",
+    "quote": "The total daily dosage should not exceed 6 tablets."
+   }
+  ],
+  "data": {
+   "ingredient": "hydrocodone",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_single_mg": [
+    2.5,
+    10
+   ],
+   "usual_daily_mg": [
+    null,
+    60
+   ],
+   "max_single_mg": 10,
+   "max_daily_mg": 60,
+   "limit_basis": "labeled_maximum",
+   "review_note": "PRIORITY REVIEW. Derived from tablet counts: 6 x 10 mg = 60 mg. The 5 mg tablet is limited to 8 tablets (40 mg) and the 7.5 mg to 6 tablets (45 mg), which this ingredient limit does not enforce. For patients starting opioids; no adjustment for opioid tolerance."
+  }
+ },
+ {
+  "id": "dose_limits:levothyroxine:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "levothyroxine"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "1e11ad30-1041-4520-10b0-8f9d30d30fcc",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1e11ad30-1041-4520-10b0-8f9d30d30fcc",
+    "retrieved": "2026-12-31",
+    "quote": "Dosages greater than 200 mcg/day are seldom required. An inadequate response to daily dosages greater than 300 mcg/day is rare"
+   }
+  ],
+  "data": {
+   "ingredient": "levothyroxine",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_daily_mg": [
+    null,
+    0.2
+   ],
+   "max_single_mg": 0.3,
+   "max_daily_mg": 0.3,
+   "limit_basis": "highest_labeled_dose",
+   "review_note": "300 mcg is where the label says a poor response is rare, not a stated maximum. Pediatric mcg/kg dosing is not included."
+  }
+ },
+ {
+  "id": "dose_limits:lisinopril:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "lisinopril"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "838c2d78-d2d8-4981-9ec9-e50ef9e1a5d8",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=838c2d78-d2d8-4981-9ec9-e50ef9e1a5d8",
+    "retrieved": "2026-12-31",
+    "quote": "The usual dosage range is 20 mg to 40 mg per day administered in a single daily dose. Doses up to 80 mg have been used but do not appear to give greater effect."
+   }
+  ],
+  "data": {
+   "ingredient": "lisinopril",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_single_mg": [
+    2.5,
+    40
+   ],
+   "usual_daily_mg": [
+    2.5,
+    40
+   ],
+   "max_single_mg": 80,
+   "max_daily_mg": 80,
+   "limit_basis": "highest_dose_studied",
+   "review_note": "40 mg is the usual top dose and the heart failure maximum. The kidney adjustment is to the starting dose only and is not checked. The 2.5 mg lower bound is the labeled starting dose in severe kidney impairment."
+  }
+ },
+ {
+  "id": "dose_limits:lisinopril:child",
+  "finding_types": [
+   "dose",
+   "contraindication"
+  ],
+  "ingredients": [
+   "lisinopril"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "838c2d78-d2d8-4981-9ec9-e50ef9e1a5d8",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=838c2d78-d2d8-4981-9ec9-e50ef9e1a5d8",
+    "retrieved": "2026-12-31",
+    "quote": "up to a maximum of 0.61 mg per kg (up to 40 mg) once daily"
+   },
+   {
+    "name": "openFDA",
+    "reference": "838c2d78-d2d8-4981-9ec9-e50ef9e1a5d8",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=838c2d78-d2d8-4981-9ec9-e50ef9e1a5d8",
+    "retrieved": "2026-12-31",
+    "quote": "Zestril is not recommended in pediatric patients < 6 years or in pediatric patients with glomerular filtration rate < 30 mL/min/1.73m 2"
+   }
+  ],
+  "data": {
+   "ingredient": "lisinopril",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 6,
+    "age_max_years": 18
+   },
+   "max_daily_mg_per_kg": 0.61,
+   "max_single_mg": 40,
+   "max_daily_mg": 40,
+   "limit_basis": "highest_dose_studied",
+   "renal": [
+    {
+     "crcl_max": 30,
+     "not_recommended": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "dose_limits:lithium:over-30kg",
+  "finding_types": [
+   "dose",
+   "contraindication"
+  ],
+  "ingredients": [
+   "lithium"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "b839ff4b-f62d-41ab-a823-550a756d58ec",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b839ff4b-f62d-41ab-a823-550a756d58ec",
+    "retrieved": "2026-12-31",
+    "quote": "Adult and Pediatric Patients over 30 kg Tablets or capsules 300 mg three times daily 300 mg every 3 days 0.8 to 1.2 mEq/L 600 mg two to three times daily"
+   },
+   {
+    "name": "openFDA",
+    "reference": "b839ff4b-f62d-41ab-a823-550a756d58ec",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b839ff4b-f62d-41ab-a823-550a756d58ec",
+    "retrieved": "2026-12-31",
+    "quote": "Severe Renal Impairment (CLer<30mL/min): Avoid use of lithium"
+   }
+  ],
+  "data": {
+   "ingredient": "lithium",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_single_mg": [
+    300,
+    600
+   ],
+   "usual_daily_mg": [
+    600,
+    1800
+   ],
+   "max_single_mg": 600,
+   "max_daily_mg": 1800,
+   "limit_basis": "highest_labeled_dose",
+   "renal": [
+    {
+     "crcl_max": 30,
+     "not_recommended": true
+    }
+   ],
+   "review_note": "In mg of lithium carbonate, not elemental lithium or mEq. Dosing is by blood level, which is not checked."
+  }
+ },
+ {
+  "id": "dose_limits:lithium:child-30kg",
+  "finding_types": [
+   "dose",
+   "contraindication"
+  ],
+  "ingredients": [
+   "lithium"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "b839ff4b-f62d-41ab-a823-550a756d58ec",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b839ff4b-f62d-41ab-a823-550a756d58ec",
+    "retrieved": "2026-12-31",
+    "quote": "Adult and Pediatric Patients over 30 kg Tablets or capsules 300 mg three times daily 300 mg every 3 days 0.8 to 1.2 mEq/L 600 mg two to three times daily"
+   },
+   {
+    "name": "openFDA",
+    "reference": "b839ff4b-f62d-41ab-a823-550a756d58ec",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b839ff4b-f62d-41ab-a823-550a756d58ec",
+    "retrieved": "2026-12-31",
+    "quote": "Severe Renal Impairment (CLer<30mL/min): Avoid use of lithium"
+   }
+  ],
+  "data": {
+   "ingredient": "lithium",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 7,
+    "age_max_years": 18,
+    "weight_min_kg": 30
+   },
+   "usual_daily_mg": [
+    600,
+    1800
+   ],
+   "max_single_mg": 600,
+   "max_daily_mg": 1800,
+   "limit_basis": "highest_labeled_dose",
+   "renal": [
+    {
+     "crcl_max": 30,
+     "not_recommended": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "dose_limits:lithium:child-20kg",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "lithium"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "b839ff4b-f62d-41ab-a823-550a756d58ec",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b839ff4b-f62d-41ab-a823-550a756d58ec",
+    "retrieved": "2026-12-31",
+    "quote": "Pediatric Patients 20 to 30 kg Tablets or capsules 300 mg twice daily 300 mg weekly 600 to 1500 mg in divided doses daily"
+   }
+  ],
+  "data": {
+   "ingredient": "lithium",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 7,
+    "age_max_years": 18,
+    "weight_min_kg": 20,
+    "weight_max_kg": 30
+   },
+   "usual_daily_mg": [
+    600,
+    1500
+   ],
+   "max_daily_mg": 1500,
+   "limit_basis": "highest_labeled_dose"
+  }
+ },
+ {
+  "id": "dose_limits:losartan:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "losartan"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "9949448f-c3b9-44ee-94ed-c1aca8c90f39",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9949448f-c3b9-44ee-94ed-c1aca8c90f39",
+    "retrieved": "2026-12-31",
+    "quote": "The dosage can be increased to a maximum dose of 100 mg once daily as needed to control blood pressure"
+   }
+  ],
+  "data": {
+   "ingredient": "losartan",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_single_mg": [
+    25,
+    100
+   ],
+   "usual_daily_mg": [
+    25,
+    100
+   ],
+   "max_single_mg": 100,
+   "max_daily_mg": 100,
+   "limit_basis": "labeled_maximum"
+  }
+ },
+ {
+  "id": "dose_limits:losartan:child",
+  "finding_types": [
+   "dose",
+   "contraindication"
+  ],
+  "ingredients": [
+   "losartan"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "9949448f-c3b9-44ee-94ed-c1aca8c90f39",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9949448f-c3b9-44ee-94ed-c1aca8c90f39",
+    "retrieved": "2026-12-31",
+    "quote": "Doses above 1.4 mg per kg (or in excess of 100 mg) daily have not been studied in pediatric patients"
+   },
+   {
+    "name": "openFDA",
+    "reference": "9949448f-c3b9-44ee-94ed-c1aca8c90f39",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9949448f-c3b9-44ee-94ed-c1aca8c90f39",
+    "retrieved": "2026-12-31",
+    "quote": "COZAAR is not recommended in pediatric patients less than 6 years of age or in pediatric patients with estimated glomerular filtration rate less than 30 mL/min/1.73 m 2"
+   }
+  ],
+  "data": {
+   "ingredient": "losartan",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 6,
+    "age_max_years": 18
+   },
+   "max_daily_mg_per_kg": 1.4,
+   "max_single_mg": 100,
+   "max_daily_mg": 100,
+   "limit_basis": "highest_dose_studied",
+   "renal": [
+    {
+     "crcl_max": 30,
+     "not_recommended": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "dose_limits:metformin:adult",
+  "finding_types": [
+   "dose",
+   "contraindication"
+  ],
+  "ingredients": [
+   "metformin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "4ac6d01a-af26-44e7-ae2e-3618de0080aa",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4ac6d01a-af26-44e7-ae2e-3618de0080aa",
+    "retrieved": "2026-12-31",
+    "quote": "up to a maximum dose of 2550 mg per day, given in divided doses. Doses above 2000 mg"
+   },
+   {
+    "name": "openFDA",
+    "reference": "4ac6d01a-af26-44e7-ae2e-3618de0080aa",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4ac6d01a-af26-44e7-ae2e-3618de0080aa",
+    "retrieved": "2026-12-31",
+    "quote": "Severe renal impairment (eGFR below 30 mL/min/1.73 m 2 )"
+   }
+  ],
+  "data": {
+   "ingredient": "metformin",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_daily_mg": [
+    500,
+    2550
+   ],
+   "max_daily_mg": 2550,
+   "limit_basis": "labeled_maximum",
+   "renal": [
+    {
+     "crcl_max": 30,
+     "not_recommended": true
+    }
+   ],
+   "review_note": "The label uses eGFR; CrCl is used in its place. Extended-release tablets have a lower maximum and are not covered."
+  }
+ },
+ {
+  "id": "dose_limits:metformin:child",
+  "finding_types": [
+   "dose",
+   "contraindication"
+  ],
+  "ingredients": [
+   "metformin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "4ac6d01a-af26-44e7-ae2e-3618de0080aa",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4ac6d01a-af26-44e7-ae2e-3618de0080aa",
+    "retrieved": "2026-12-31",
+    "quote": "up to a maximum of 2000 mg per day, given in divided doses twice daily. 2.3"
+   },
+   {
+    "name": "openFDA",
+    "reference": "4ac6d01a-af26-44e7-ae2e-3618de0080aa",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4ac6d01a-af26-44e7-ae2e-3618de0080aa",
+    "retrieved": "2026-12-31",
+    "quote": "for pediatric patients 10 years of age and older is 500 mg orally twice a day"
+   }
+  ],
+  "data": {
+   "ingredient": "metformin",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 10,
+    "age_max_years": 18
+   },
+   "usual_daily_mg": [
+    500,
+    2000
+   ],
+   "max_daily_mg": 2000,
+   "limit_basis": "labeled_maximum",
+   "renal": [
+    {
+     "crcl_max": 30,
+     "not_recommended": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "dose_limits:methotrexate:adult-weekly",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "methotrexate"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "9b34b1d8-d125-41a2-9f6f-3fab67b573bd",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9b34b1d8-d125-41a2-9f6f-3fab67b573bd",
+    "retrieved": "2026-12-31",
+    "quote": "The recommended starting dosage of methotrexate tablets is 7.5 mg orally once weekly with escalation to achieve optimal response. Dosages of more than 20 mg once weekly result in an increased risk of serious adverse reactions"
+   },
+   {
+    "name": "openFDA",
+    "reference": "9b34b1d8-d125-41a2-9f6f-3fab67b573bd",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9b34b1d8-d125-41a2-9f6f-3fab67b573bd",
+    "retrieved": "2026-12-31",
+    "quote": "The recommended dosage is 10 to 25 mg orally once weekly until adequate response is achieved."
+   },
+   {
+    "name": "openFDA",
+    "reference": "9b34b1d8-d125-41a2-9f6f-3fab67b573bd",
+    "section": "boxed_warning",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9b34b1d8-d125-41a2-9f6f-3fab67b573bd",
+    "retrieved": "2026-12-31",
+    "quote": "Methotrexate tablets when inadvertently administered once daily have resulted in death"
+   }
+  ],
+  "data": {
+   "ingredient": "methotrexate",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 18
+   },
+   "indication": "rheumatoid arthritis or psoriasis",
+   "usual_single_mg": [
+    7.5,
+    20
+   ],
+   "max_single_mg": 25,
+   "max_doses_per_day": 0.142858,
+   "limit_basis": "labeled_maximum",
+   "review_note": "PRIORITY REVIEW. Once weekly, stored as 1/7 dose a day, so any daily schedule is over the maximum. Cancer regimens differ (up to 75 mg weekly, or 2.5 mg several times a week) and will also be flagged; the indication must be checked by a person."
+  }
+ },
+ {
+  "id": "dose_limits:metoprolol:tartrate",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "metoprolol"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "3ecff825-34ea-4535-b935-627bf2c13d93",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3ecff825-34ea-4535-b935-627bf2c13d93",
+    "retrieved": "2026-12-31",
+    "quote": "The effective dosage range of Metoprolol tartrate tablets is 100 mg to 450 mg per day. Dosages above 450 mg per day have not been studied."
+   }
+  ],
+  "data": {
+   "ingredient": "metoprolol",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_daily_mg": [
+    100,
+    450
+   ],
+   "max_daily_mg": 450,
+   "limit_basis": "highest_dose_studied",
+   "review_note": "Immediate-release (tartrate). For angina, doses above 400 mg a day have not been studied."
+  }
+ },
+ {
+  "id": "dose_limits:metoprolol:succinate",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "metoprolol"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "58441cd3-6043-4bb8-adab-1b32a203bfb2",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=58441cd3-6043-4bb8-adab-1b32a203bfb2",
+    "retrieved": "2026-12-31",
+    "quote": "The usual initial dosage is 25 mg to 100 mg daily in a single dose."
+   },
+   {
+    "name": "openFDA",
+    "reference": "58441cd3-6043-4bb8-adab-1b32a203bfb2",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=58441cd3-6043-4bb8-adab-1b32a203bfb2",
+    "retrieved": "2026-12-31",
+    "quote": "Dosages above 400 mg per day have not been studied. Pediatric Hypertensive"
+   }
+  ],
+  "data": {
+   "ingredient": "metoprolol",
+   "route": "oral",
+   "release": "extended",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_daily_mg": [
+    12.5,
+    400
+   ],
+   "max_single_mg": 400,
+   "max_daily_mg": 400,
+   "max_doses_per_day": 1,
+   "limit_basis": "highest_dose_studied",
+   "review_note": "Extended-release (succinate), labeled once daily. Heart failure target is 200 mg."
+  }
+ },
+ {
+  "id": "dose_limits:metoprolol:succinate-child",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "metoprolol"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "58441cd3-6043-4bb8-adab-1b32a203bfb2",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=58441cd3-6043-4bb8-adab-1b32a203bfb2",
+    "retrieved": "2026-12-31",
+    "quote": "Doses above 2 mg/kg (or in excess of 200 mg) once daily have not been studied in pediatric patients"
+   }
+  ],
+  "data": {
+   "ingredient": "metoprolol",
+   "route": "oral",
+   "release": "extended",
+   "population": {
+    "age_min_years": 6,
+    "age_max_years": 18
+   },
+   "max_daily_mg_per_kg": 2,
+   "max_daily_mg": 200,
+   "max_doses_per_day": 1,
+   "limit_basis": "highest_dose_studied"
+  }
+ },
+ {
+  "id": "dose_limits:metronidazole:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "metronidazole"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "7a235c58-49af-48c2-86c9-d3a876148e6b",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7a235c58-49af-48c2-86c9-d3a876148e6b",
+    "retrieved": "2026-12-31",
+    "quote": "A maximum of 4 g should not be exceeded during a 24-hour period."
+   },
+   {
+    "name": "openFDA",
+    "reference": "7a235c58-49af-48c2-86c9-d3a876148e6b",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7a235c58-49af-48c2-86c9-d3a876148e6b",
+    "retrieved": "2026-12-31",
+    "quote": "two grams of metronidazole, given either as a single dose or in two divided doses of one gram each"
+   },
+   {
+    "name": "openFDA",
+    "reference": "7a235c58-49af-48c2-86c9-d3a876148e6b",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7a235c58-49af-48c2-86c9-d3a876148e6b",
+    "retrieved": "2026-12-31",
+    "quote": "250 mg three times daily for seven consecutive days"
+   },
+   {
+    "name": "openFDA",
+    "reference": "7a235c58-49af-48c2-86c9-d3a876148e6b",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7a235c58-49af-48c2-86c9-d3a876148e6b",
+    "retrieved": "2026-12-31",
+    "quote": "750 mg orally three times daily for 5 to 10 days"
+   }
+  ],
+  "data": {
+   "ingredient": "metronidazole",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_single_mg": [
+    250,
+    750
+   ],
+   "usual_daily_mg": [
+    750,
+    2250
+   ],
+   "min_daily_mg": 750,
+   "max_single_mg": 2000,
+   "max_daily_mg": 4000,
+   "limit_basis": "labeled_maximum",
+   "review_note": "2 g is a one-day trichomoniasis dose."
+  }
+ },
+ {
+  "id": "dose_limits:metronidazole:child",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "metronidazole"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "7a235c58-49af-48c2-86c9-d3a876148e6b",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7a235c58-49af-48c2-86c9-d3a876148e6b",
+    "retrieved": "2026-12-31",
+    "quote": "Pediatric patients: 35 to 50 mg/kg/24 hours, divided into three doses, orally for 10 days."
+   }
+  ],
+  "data": {
+   "ingredient": "metronidazole",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_max_years": 18
+   },
+   "max_daily_mg_per_kg": 50,
+   "limit_basis": "labeled_maximum",
+   "review_note": "Labeled in children for amebiasis only."
+  }
+ },
+ {
+  "id": "dose_limits:montelukast:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "montelukast"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "482dcc92-b47f-4ea6-854a-f5ac2aea7842",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=482dcc92-b47f-4ea6-854a-f5ac2aea7842",
+    "retrieved": "2026-12-31",
+    "quote": "15 years and older: one 10-mg tablet"
+   }
+  ],
+  "data": {
+   "ingredient": "montelukast",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 15
+   },
+   "usual_daily_mg": [
+    10,
+    10
+   ],
+   "max_single_mg": 10,
+   "max_daily_mg": 10,
+   "max_doses_per_day": 1,
+   "limit_basis": "labeled_maximum"
+  }
+ },
+ {
+  "id": "dose_limits:montelukast:6-14",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "montelukast"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "482dcc92-b47f-4ea6-854a-f5ac2aea7842",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=482dcc92-b47f-4ea6-854a-f5ac2aea7842",
+    "retrieved": "2026-12-31",
+    "quote": "6 to 14 years: one 5-mg chewable tablet"
+   }
+  ],
+  "data": {
+   "ingredient": "montelukast",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 6,
+    "age_max_years": 15
+   },
+   "usual_daily_mg": [
+    5,
+    5
+   ],
+   "max_single_mg": 5,
+   "max_daily_mg": 5,
+   "max_doses_per_day": 1,
+   "limit_basis": "labeled_maximum"
+  }
+ },
+ {
+  "id": "dose_limits:montelukast:6mo-5y",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "montelukast"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "482dcc92-b47f-4ea6-854a-f5ac2aea7842",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=482dcc92-b47f-4ea6-854a-f5ac2aea7842",
+    "retrieved": "2026-12-31",
+    "quote": "2 to 5 years: one 4-mg chewable tablet or one packet of 4-mg oral granules ( 2 ). 6 to 23 months: one packet of 4-mg oral granules"
+   }
+  ],
+  "data": {
+   "ingredient": "montelukast",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 0.5,
+    "age_max_years": 6
+   },
+   "usual_daily_mg": [
+    4,
+    4
+   ],
+   "max_single_mg": 4,
+   "max_daily_mg": 4,
+   "max_doses_per_day": 1,
+   "limit_basis": "labeled_maximum"
+  }
+ },
+ {
+  "id": "dose_limits:nitrofurantoin:adult",
+  "finding_types": [
+   "dose",
+   "contraindication"
+  ],
+  "ingredients": [
+   "nitrofurantoin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "8f270a9f-12a1-44d4-bc7e-873613555801",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f270a9f-12a1-44d4-bc7e-873613555801",
+    "retrieved": "2026-12-31",
+    "quote": "Adults and Pediatric Patients Over 12 Years : One 100 mg capsule every 12 hours for seven days."
+   },
+   {
+    "name": "openFDA",
+    "reference": "cfa20cfd-478f-48c6-9b59-3c425abd766a",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cfa20cfd-478f-48c6-9b59-3c425abd766a",
+    "retrieved": "2026-12-31",
+    "quote": "50 mg to 100 mg four times a day"
+   },
+   {
+    "name": "openFDA",
+    "reference": "8f270a9f-12a1-44d4-bc7e-873613555801",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f270a9f-12a1-44d4-bc7e-873613555801",
+    "retrieved": "2026-12-31",
+    "quote": "significant impairment of renal function (creatinine clearance under 60 mL per minute or clinically significant elevated serum creatinine) are contraindications"
+   }
+  ],
+  "data": {
+   "ingredient": "nitrofurantoin",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 13
+   },
+   "usual_single_mg": [
+    50,
+    100
+   ],
+   "usual_daily_mg": [
+    null,
+    400
+   ],
+   "max_single_mg": 100,
+   "max_daily_mg": 400,
+   "limit_basis": "labeled_maximum",
+   "renal": [
+    {
+     "crcl_max": 60,
+     "not_recommended": true
+    }
+   ],
+   "review_note": "PRIORITY REVIEW. Covers two products: Macrobid is 100 mg twice daily (200 mg), macrocrystals are 50 to 100 mg four times daily (400 mg). Macrobid at 400 mg a day is NOT flagged. The CrCl 60 cutoff is the label; many clinicians accept lower."
+  }
+ },
+ {
+  "id": "dose_limits:nitroglycerin:sublingual",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "nitroglycerin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "c555f8de-477f-0225-98a2-baf8945bbd63",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c555f8de-477f-0225-98a2-baf8945bbd63",
+    "retrieved": "2026-12-31",
+    "quote": "One additional tablet may be administered every 5 minutes until relief is obtained. No more than three tablets are recommended within a 15-minute period."
+   }
+  ],
+  "data": {
+   "ingredient": "nitroglycerin",
+   "route": "sublingual",
+   "release": "any",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_single_mg": [
+    0.3,
+    0.6
+   ],
+   "max_single_mg": 0.6,
+   "limit_basis": "labeled_maximum",
+   "review_note": "One tablet at a time; 0.6 mg is the largest tablet strength. No daily limit is labeled, and the 3-in-15-minutes rule is not checked."
+  }
+ },
+ {
+  "id": "dose_limits:omeprazole:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "omeprazole"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "4b1a6f05-ae3e-4f29-bc2d-8e9f51e5fe3e",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4b1a6f05-ae3e-4f29-bc2d-8e9f51e5fe3e",
+    "retrieved": "2026-12-31",
+    "quote": "Active Benign Gastric Ulcer 40 mg once daily 4 to 8 weeks"
+   },
+   {
+    "name": "openFDA",
+    "reference": "4b1a6f05-ae3e-4f29-bc2d-8e9f51e5fe3e",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4b1a6f05-ae3e-4f29-bc2d-8e9f51e5fe3e",
+    "retrieved": "2026-12-31",
+    "quote": "Dosages up to 120 mg three times daily have been administered."
+   }
+  ],
+  "data": {
+   "ingredient": "omeprazole",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_single_mg": [
+    10,
+    40
+   ],
+   "usual_daily_mg": [
+    10,
+    60
+   ],
+   "max_single_mg": 120,
+   "max_daily_mg": 360,
+   "limit_basis": "highest_labeled_dose",
+   "review_note": "The 360 mg limit is for rare hypersecretory conditions only. For ordinary reflux or ulcers rely on the above-usual flag (over 60 mg a day)."
+  }
+ },
+ {
+  "id": "dose_limits:omeprazole:child",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "omeprazole"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "4b1a6f05-ae3e-4f29-bc2d-8e9f51e5fe3e",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4b1a6f05-ae3e-4f29-bc2d-8e9f51e5fe3e",
+    "retrieved": "2026-12-31",
+    "quote": "2 to 16 years 10 to less than 20 kg: 10 mg Once daily for up to 4 weeks 20 kg and greater: 20 mg"
+   }
+  ],
+  "data": {
+   "ingredient": "omeprazole",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 2,
+    "age_max_years": 17
+   },
+   "dose_bands": [
+    {
+     "weight_min_kg": 10,
+     "weight_max_kg": 20,
+     "max_single_mg": 10
+    },
+    {
+     "weight_min_kg": 20,
+     "max_single_mg": 20
+    }
+   ],
+   "max_doses_per_day": 1,
+   "limit_basis": "labeled_maximum"
+  }
+ },
+ {
+  "id": "dose_limits:oxycodone:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "oxycodone"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "5a8157d3-ba20-4abf-b0d4-6ad141b31d63",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a8157d3-ba20-4abf-b0d4-6ad141b31d63",
+    "retrieved": "2026-12-31",
+    "quote": "Initiate treatment with ROXICODONE in a dosing range of 5 to 15 mg every 4 to 6 hours as needed for pain, and at the lowest dose necessary"
+   }
+  ],
+  "data": {
+   "ingredient": "oxycodone",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_single_mg": [
+    5,
+    15
+   ],
+   "usual_daily_mg": [
+    null,
+    90
+   ],
+   "limit_basis": "none",
+   "review_note": "PRIORITY REVIEW. The label gives a starting range but no maximum, so doses above the usual range return \"cannot check\", not \"over maximum\". 90 mg a day is derived: 15 mg x 6. Combination tablets with acetaminophen are labeled to at most 60 mg a day of oxycodone."
+  }
+ },
+ {
+  "id": "dose_limits:prednisone:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "prednisone"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "fec09050-5ac2-451b-a2b9-5a21b2def212",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fec09050-5ac2-451b-a2b9-5a21b2def212",
+    "retrieved": "2026-12-31",
+    "quote": "The initial dosage of prednisone may vary from 5 mg to 60 mg per day"
+   },
+   {
+    "name": "openFDA",
+    "reference": "fec09050-5ac2-451b-a2b9-5a21b2def212",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fec09050-5ac2-451b-a2b9-5a21b2def212",
+    "retrieved": "2026-12-31",
+    "quote": "daily doses of 200 mg of prednisolone for a week followed by 80 mg every other day for 1 month have been shown to be effective. (Dosage range is the same for prednisone and prednisolone.)"
+   }
+  ],
+  "data": {
+   "ingredient": "prednisone",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_daily_mg": [
+    5,
+    60
+   ],
+   "max_daily_mg": 200,
+   "limit_basis": "highest_labeled_dose",
+   "review_note": "200 mg is for multiple sclerosis flares."
+  }
+ },
+ {
+  "id": "dose_limits:prednisolone:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "prednisolone"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "d1f937e7-fed5-4079-bd52-5d930b34ae9f",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d1f937e7-fed5-4079-bd52-5d930b34ae9f",
+    "retrieved": "2026-12-31",
+    "quote": "may vary from 5 mL to 60 mL (5 to 60 mg prednisolone base) per day"
+   },
+   {
+    "name": "openFDA",
+    "reference": "d1f937e7-fed5-4079-bd52-5d930b34ae9f",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d1f937e7-fed5-4079-bd52-5d930b34ae9f",
+    "retrieved": "2026-12-31",
+    "quote": "daily doses of 200 mg of prednisolone for a week followed by 80 mg"
+   }
+  ],
+  "data": {
+   "ingredient": "prednisolone",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_daily_mg": [
+    5,
+    60
+   ],
+   "max_daily_mg": 200,
+   "limit_basis": "highest_labeled_dose"
+  }
+ },
+ {
+  "id": "dose_limits:prednisolone:child",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "prednisolone"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "d1f937e7-fed5-4079-bd52-5d930b34ae9f",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d1f937e7-fed5-4079-bd52-5d930b34ae9f",
+    "retrieved": "2026-12-31",
+    "quote": "The range of initial doses is 0.14 to 2 mg/kg/day in three or four divided doses"
+   }
+  ],
+  "data": {
+   "ingredient": "prednisolone",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_max_years": 18
+   },
+   "usual_daily_mg_per_kg": [
+    0.14,
+    2
+   ],
+   "max_daily_mg_per_kg": 2,
+   "max_daily_mg": 60,
+   "limit_basis": "highest_labeled_dose",
+   "review_note": "The 60 mg absolute cap is the top of the adult range, applied to children as an editorial choice: confirm."
+  }
+ },
+ {
+  "id": "dose_limits:sertraline:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "sertraline"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "fda754f6-d0f3-4dce-a17a-927d64f912f7",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fda754f6-d0f3-4dce-a17a-927d64f912f7",
+    "retrieved": "2026-12-31",
+    "quote": "up to a maximum of 200 mg per day"
+   },
+   {
+    "name": "openFDA",
+    "reference": "fda754f6-d0f3-4dce-a17a-927d64f912f7",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fda754f6-d0f3-4dce-a17a-927d64f912f7",
+    "retrieved": "2026-12-31",
+    "quote": "A dosage of 25 mg or 50 mg per day is the initial therapeutic dosage."
+   }
+  ],
+  "data": {
+   "ingredient": "sertraline",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 6
+   },
+   "usual_single_mg": [
+    25,
+    200
+   ],
+   "usual_daily_mg": [
+    25,
+    200
+   ],
+   "max_single_mg": 200,
+   "max_daily_mg": 200,
+   "limit_basis": "labeled_maximum",
+   "review_note": "Includes children from age 6, where it is labeled only for OCD. Lower maximums apply to PMDD (150 or 100 mg) and mild liver impairment (half)."
+  }
+ },
+ {
+  "id": "dose_limits:sildenafil:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "sildenafil"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "d905dc8d-917f-4ea3-a4ee-a1ecf6967d4e",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d905dc8d-917f-4ea3-a4ee-a1ecf6967d4e",
+    "retrieved": "2026-12-31",
+    "quote": "the dose may be increased to a maximum recommended dose of 100 mg or decreased to 25 mg"
+   },
+   {
+    "name": "openFDA",
+    "reference": "d905dc8d-917f-4ea3-a4ee-a1ecf6967d4e",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d905dc8d-917f-4ea3-a4ee-a1ecf6967d4e",
+    "retrieved": "2026-12-31",
+    "quote": "The maximum recommended dosing frequency is once per day."
+   }
+  ],
+  "data": {
+   "ingredient": "sildenafil",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 18
+   },
+   "indication": "erectile dysfunction",
+   "usual_single_mg": [
+    25,
+    100
+   ],
+   "max_single_mg": 100,
+   "max_daily_mg": 100,
+   "max_doses_per_day": 1,
+   "limit_basis": "labeled_maximum",
+   "review_note": "Erectile dysfunction only. The 20 mg tablet for pulmonary hypertension is taken three times a day and would be flagged for frequency."
+  }
+ },
+ {
+  "id": "dose_limits:simvastatin:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "simvastatin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "8f55d5de-5a4f-4a39-8c84-c53976dd6af9",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f55d5de-5a4f-4a39-8c84-c53976dd6af9",
+    "retrieved": "2026-12-31",
+    "quote": "The maximum recommended dosage is ZOCOR 40 mg once daily"
+   },
+   {
+    "name": "openFDA",
+    "reference": "8f55d5de-5a4f-4a39-8c84-c53976dd6af9",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f55d5de-5a4f-4a39-8c84-c53976dd6af9",
+    "retrieved": "2026-12-31",
+    "quote": "An 80 mg daily dosage of ZOCOR is restricted to patients who have been taking simvastatin 80 mg daily chronically"
+   }
+  ],
+  "data": {
+   "ingredient": "simvastatin",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_single_mg": [
+    5,
+    40
+   ],
+   "usual_daily_mg": [
+    5,
+    40
+   ],
+   "max_single_mg": 40,
+   "max_daily_mg": 40,
+   "limit_basis": "labeled_maximum",
+   "review_note": "80 mg is flagged, though the label allows it for patients already stable on it for 12 months or more. In CrCl 15 to 29 the starting dose is 5 mg; not checked."
+  }
+ },
+ {
+  "id": "dose_limits:simvastatin:child",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "simvastatin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "8f55d5de-5a4f-4a39-8c84-c53976dd6af9",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f55d5de-5a4f-4a39-8c84-c53976dd6af9",
+    "retrieved": "2026-12-31",
+    "quote": "The recommended dosage range of ZOCOR is 10 mg to 40 mg daily."
+   }
+  ],
+  "data": {
+   "ingredient": "simvastatin",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 10,
+    "age_max_years": 18
+   },
+   "usual_daily_mg": [
+    10,
+    40
+   ],
+   "max_single_mg": 40,
+   "max_daily_mg": 40,
+   "limit_basis": "labeled_maximum"
+  }
+ },
+ {
+  "id": "dose_limits:spironolactone:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "spironolactone"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "0fed2822-3a03-4b64-9857-c682fcd462bc",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0fed2822-3a03-4b64-9857-c682fcd462bc",
+    "retrieved": "2026-12-31",
+    "quote": "Administer ALDACTONE in doses of 100 to 400 mg daily in preparation for surgery."
+   },
+   {
+    "name": "openFDA",
+    "reference": "0fed2822-3a03-4b64-9857-c682fcd462bc",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0fed2822-3a03-4b64-9857-c682fcd462bc",
+    "retrieved": "2026-12-31",
+    "quote": "Doses greater than 100 mg/day generally do not provide additional reductions in blood pressure."
+   }
+  ],
+  "data": {
+   "ingredient": "spironolactone",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_daily_mg": [
+    12.5,
+    200
+   ],
+   "max_daily_mg": 400,
+   "limit_basis": "highest_labeled_dose",
+   "review_note": "400 mg is for primary hyperaldosteronism. In heart failure the label stops at 50 mg, and starts at 25 mg every other day when eGFR is 30 to 50 (stored as the 12.5 mg lower bound)."
+  }
+ },
+ {
+  "id": "dose_limits:sulfamethoxazole:adult",
+  "finding_types": [
+   "dose",
+   "contraindication"
+  ],
+  "ingredients": [
+   "sulfamethoxazole"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "f0e73842-6002-43c2-97fc-0cadc1bf6346",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f0e73842-6002-43c2-97fc-0cadc1bf6346",
+    "retrieved": "2026-12-31",
+    "quote": "is 1 sulfamethoxazole and trimethoprim double strength tablet or 2 sulfamethoxazole and trimethoprim tablets every 12 hours for 10 to 14 days"
+   },
+   {
+    "name": "openFDA",
+    "reference": "f0e73842-6002-43c2-97fc-0cadc1bf6346",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f0e73842-6002-43c2-97fc-0cadc1bf6346",
+    "retrieved": "2026-12-31",
+    "quote": "Above 30 Usual standard regimen 15 to 30 1/2 the usual regimen Below 15 Use not recommended"
+   }
+  ],
+  "data": {
+   "ingredient": "sulfamethoxazole",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_single_mg": [
+    400.0,
+    800
+   ],
+   "usual_daily_mg": [
+    800,
+    1600
+   ],
+   "max_single_mg": 800,
+   "max_daily_mg": 1600,
+   "renal": [
+    {
+     "crcl_min": 15,
+     "crcl_max": 30.0001,
+     "daily_factor": 0.5
+    },
+    {
+     "crcl_max": 15,
+     "not_recommended": true
+    }
+   ],
+   "limit_basis": "labeled_maximum",
+   "review_note": "Excludes Pneumocystis pneumonia treatment, which is labeled at 75 to 100 mg/kg/day of sulfamethoxazole (15 to 20 mg/kg/day of trimethoprim) and will be flagged as over the maximum. Amount per double-strength tablet is from RxNorm."
+  }
+ },
+ {
+  "id": "dose_limits:sulfamethoxazole:child",
+  "finding_types": [
+   "dose",
+   "contraindication"
+  ],
+  "ingredients": [
+   "sulfamethoxazole"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "f0e73842-6002-43c2-97fc-0cadc1bf6346",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f0e73842-6002-43c2-97fc-0cadc1bf6346",
+    "retrieved": "2026-12-31",
+    "quote": "40 mg/kg sulfamethoxazole and 8 mg/kg trimethoprim per 24 hours, given in two divided doses every 12 hours for 10 days"
+   },
+   {
+    "name": "openFDA",
+    "reference": "f0e73842-6002-43c2-97fc-0cadc1bf6346",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f0e73842-6002-43c2-97fc-0cadc1bf6346",
+    "retrieved": "2026-12-31",
+    "quote": "Above 30 Usual standard regimen 15 to 30 1/2 the usual regimen Below 15 Use not recommended"
+   }
+  ],
+  "data": {
+   "ingredient": "sulfamethoxazole",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 0.1667,
+    "age_max_years": 18
+   },
+   "max_daily_mg_per_kg": 40,
+   "max_daily_mg": 1600,
+   "renal": [
+    {
+     "crcl_min": 15,
+     "crcl_max": 30.0001,
+     "daily_factor": 0.5
+    },
+    {
+     "crcl_max": 15,
+     "not_recommended": true
+    }
+   ],
+   "limit_basis": "labeled_maximum",
+   "review_note": "Excludes Pneumocystis pneumonia treatment, which is labeled at 75 to 100 mg/kg/day of sulfamethoxazole (15 to 20 mg/kg/day of trimethoprim) and will be flagged as over the maximum. The absolute cap is the adult dose."
+  }
+ },
+ {
+  "id": "dose_limits:trimethoprim:adult",
+  "finding_types": [
+   "dose",
+   "contraindication"
+  ],
+  "ingredients": [
+   "trimethoprim"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "f0e73842-6002-43c2-97fc-0cadc1bf6346",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f0e73842-6002-43c2-97fc-0cadc1bf6346",
+    "retrieved": "2026-12-31",
+    "quote": "is 1 sulfamethoxazole and trimethoprim double strength tablet or 2 sulfamethoxazole and trimethoprim tablets every 12 hours for 10 to 14 days"
+   },
+   {
+    "name": "openFDA",
+    "reference": "f0e73842-6002-43c2-97fc-0cadc1bf6346",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f0e73842-6002-43c2-97fc-0cadc1bf6346",
+    "retrieved": "2026-12-31",
+    "quote": "Above 30 Usual standard regimen 15 to 30 1/2 the usual regimen Below 15 Use not recommended"
+   }
+  ],
+  "data": {
+   "ingredient": "trimethoprim",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_single_mg": [
+    80.0,
+    160
+   ],
+   "usual_daily_mg": [
+    160,
+    320
+   ],
+   "max_single_mg": 160,
+   "max_daily_mg": 320,
+   "renal": [
+    {
+     "crcl_min": 15,
+     "crcl_max": 30.0001,
+     "daily_factor": 0.5
+    },
+    {
+     "crcl_max": 15,
+     "not_recommended": true
+    }
+   ],
+   "limit_basis": "labeled_maximum",
+   "review_note": "Excludes Pneumocystis pneumonia treatment, which is labeled at 75 to 100 mg/kg/day of sulfamethoxazole (15 to 20 mg/kg/day of trimethoprim) and will be flagged as over the maximum. Amount per double-strength tablet is from RxNorm."
+  }
+ },
+ {
+  "id": "dose_limits:trimethoprim:child",
+  "finding_types": [
+   "dose",
+   "contraindication"
+  ],
+  "ingredients": [
+   "trimethoprim"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "f0e73842-6002-43c2-97fc-0cadc1bf6346",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f0e73842-6002-43c2-97fc-0cadc1bf6346",
+    "retrieved": "2026-12-31",
+    "quote": "40 mg/kg sulfamethoxazole and 8 mg/kg trimethoprim per 24 hours, given in two divided doses every 12 hours for 10 days"
+   },
+   {
+    "name": "openFDA",
+    "reference": "f0e73842-6002-43c2-97fc-0cadc1bf6346",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f0e73842-6002-43c2-97fc-0cadc1bf6346",
+    "retrieved": "2026-12-31",
+    "quote": "Above 30 Usual standard regimen 15 to 30 1/2 the usual regimen Below 15 Use not recommended"
+   }
+  ],
+  "data": {
+   "ingredient": "trimethoprim",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 0.1667,
+    "age_max_years": 18
+   },
+   "max_daily_mg_per_kg": 8,
+   "max_daily_mg": 320,
+   "renal": [
+    {
+     "crcl_min": 15,
+     "crcl_max": 30.0001,
+     "daily_factor": 0.5
+    },
+    {
+     "crcl_max": 15,
+     "not_recommended": true
+    }
+   ],
+   "limit_basis": "labeled_maximum",
+   "review_note": "Excludes Pneumocystis pneumonia treatment, which is labeled at 75 to 100 mg/kg/day of sulfamethoxazole (15 to 20 mg/kg/day of trimethoprim) and will be flagged as over the maximum. The absolute cap is the adult dose."
+  }
+ },
+ {
+  "id": "dose_limits:tramadol:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "tramadol"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "e5005d9e-91cb-4ff8-bcf2-b5ee70cf4f3f",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e5005d9e-91cb-4ff8-bcf2-b5ee70cf4f3f",
+    "retrieved": "2026-12-31",
+    "quote": "not to exceed 400 mg per day"
+   },
+   {
+    "name": "openFDA",
+    "reference": "e5005d9e-91cb-4ff8-bcf2-b5ee70cf4f3f",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e5005d9e-91cb-4ff8-bcf2-b5ee70cf4f3f",
+    "retrieved": "2026-12-31",
+    "quote": "the dosing interval of tramadol hydrochloride tablets be increased to 12 hours, with a maximum daily dose of 200 mg"
+   }
+  ],
+  "data": {
+   "ingredient": "tramadol",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 18,
+    "age_max_years": 76
+   },
+   "usual_single_mg": [
+    50,
+    100
+   ],
+   "usual_daily_mg": [
+    null,
+    400
+   ],
+   "max_single_mg": 100,
+   "max_daily_mg": 400,
+   "renal": [
+    {
+     "crcl_max": 30,
+     "max_daily_mg": 200,
+     "max_doses_per_day": 2
+    }
+   ],
+   "limit_basis": "labeled_maximum"
+  }
+ },
+ {
+  "id": "dose_limits:tramadol:over-75",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "tramadol"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "e5005d9e-91cb-4ff8-bcf2-b5ee70cf4f3f",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e5005d9e-91cb-4ff8-bcf2-b5ee70cf4f3f",
+    "retrieved": "2026-12-31",
+    "quote": "Do not exceed a total dose of 300 mg/day in patients over 75 years old."
+   },
+   {
+    "name": "openFDA",
+    "reference": "e5005d9e-91cb-4ff8-bcf2-b5ee70cf4f3f",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e5005d9e-91cb-4ff8-bcf2-b5ee70cf4f3f",
+    "retrieved": "2026-12-31",
+    "quote": "the dosing interval of tramadol hydrochloride tablets be increased to 12 hours, with a maximum daily dose of 200 mg"
+   }
+  ],
+  "data": {
+   "ingredient": "tramadol",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 76
+   },
+   "usual_single_mg": [
+    50,
+    100
+   ],
+   "usual_daily_mg": [
+    null,
+    300
+   ],
+   "max_single_mg": 100,
+   "max_daily_mg": 300,
+   "renal": [
+    {
+     "crcl_max": 30,
+     "max_daily_mg": 200,
+     "max_doses_per_day": 2
+    }
+   ],
+   "limit_basis": "labeled_maximum",
+   "review_note": "\"Over 75\" is stored as age 76 and up."
+  }
+ },
+ {
+  "id": "dose_limits:valacyclovir:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "valacyclovir"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "f8e0d8f8-cb73-4206-a484-88f5c4fbd719",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f8e0d8f8-cb73-4206-a484-88f5c4fbd719",
+    "retrieved": "2026-12-31",
+    "quote": "2 grams twice daily for 1 day taken 12 hours apart"
+   },
+   {
+    "name": "openFDA",
+    "reference": "f8e0d8f8-cb73-4206-a484-88f5c4fbd719",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f8e0d8f8-cb73-4206-a484-88f5c4fbd719",
+    "retrieved": "2026-12-31",
+    "quote": "an alternative dose is 500 mg once daily"
+   },
+   {
+    "name": "openFDA",
+    "reference": "f8e0d8f8-cb73-4206-a484-88f5c4fbd719",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f8e0d8f8-cb73-4206-a484-88f5c4fbd719",
+    "retrieved": "2026-12-31",
+    "quote": "Two 2-gram doses taken 12 hours apart Two 1-gram doses taken 12 hours apart Two 500-mg doses taken 12 hours apart 500-mg single dose"
+   },
+   {
+    "name": "openFDA",
+    "reference": "f8e0d8f8-cb73-4206-a484-88f5c4fbd719",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f8e0d8f8-cb73-4206-a484-88f5c4fbd719",
+    "retrieved": "2026-12-31",
+    "quote": "Herpes zoster 1 gram every 8 hours 1 gram every 12 hours 1 gram every 24 hours 500 mg every 24 hours"
+   }
+  ],
+  "data": {
+   "ingredient": "valacyclovir",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_single_mg": [
+    500,
+    2000
+   ],
+   "usual_daily_mg": [
+    500,
+    3000
+   ],
+   "min_daily_mg": 500,
+   "max_single_mg": 2000,
+   "max_daily_mg": 4000,
+   "limit_basis": "highest_labeled_dose",
+   "renal": [
+    {
+     "crcl_min": 30,
+     "crcl_max": 50,
+     "max_single_mg": 1000,
+     "max_daily_mg": 2000
+    },
+    {
+     "crcl_min": 10,
+     "crcl_max": 30,
+     "max_single_mg": 1000,
+     "max_daily_mg": 1000
+    },
+    {
+     "crcl_max": 10,
+     "max_single_mg": 500,
+     "max_daily_mg": 500
+    }
+   ],
+   "review_note": "4,000 mg a day is the one-day cold sore treatment. Kidney limits are the highest dose for any use at that CrCl; several uses need less."
+  }
+ },
+ {
+  "id": "dose_limits:valacyclovir:12-17",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "valacyclovir"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "f8e0d8f8-cb73-4206-a484-88f5c4fbd719",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f8e0d8f8-cb73-4206-a484-88f5c4fbd719",
+    "retrieved": "2026-12-31",
+    "quote": "pediatric patients aged greater than or equal to 12 years is 2 grams twice daily for 1 day taken 12 hours apart"
+   }
+  ],
+  "data": {
+   "ingredient": "valacyclovir",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 12,
+    "age_max_years": 18
+   },
+   "max_single_mg": 2000,
+   "max_daily_mg": 4000,
+   "limit_basis": "highest_labeled_dose",
+   "review_note": "Cold sores. Chickenpox is limited to 1 gram three times daily."
+  }
+ },
+ {
+  "id": "dose_limits:valacyclovir:2-11",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "valacyclovir"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "f8e0d8f8-cb73-4206-a484-88f5c4fbd719",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f8e0d8f8-cb73-4206-a484-88f5c4fbd719",
+    "retrieved": "2026-12-31",
+    "quote": "20 mg/kg administered 3 times daily for 5 days. The total dose should not exceed 1 gram 3 times daily."
+   }
+  ],
+  "data": {
+   "ingredient": "valacyclovir",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 2,
+    "age_max_years": 12
+   },
+   "max_single_mg_per_kg": 20,
+   "max_daily_mg_per_kg": 60,
+   "max_single_mg": 1000,
+   "max_daily_mg": 3000,
+   "limit_basis": "labeled_maximum",
+   "review_note": "Chickenpox."
+  }
+ },
+ {
+  "id": "dose_limits:warfarin:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "warfarin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0cbce382-9c88-4f58-ae0f-532a841e8f95",
+    "retrieved": "2026-12-31",
+    "quote": "Typical maintenance doses are 2 to 10 mg once daily."
+   },
+   {
+    "name": "openFDA",
+    "reference": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0cbce382-9c88-4f58-ae0f-532a841e8f95",
+    "retrieved": "2026-12-31",
+    "quote": "the initial dose of warfarin sodium tablets is usually 2 to 5 mg once daily"
+   }
+  ],
+  "data": {
+   "ingredient": "warfarin",
+   "route": "oral",
+   "release": "any",
+   "population": {
+    "age_min_years": 18
+   },
+   "usual_single_mg": [
+    2,
+    10
+   ],
+   "usual_daily_mg": [
+    2,
+    10
+   ],
+   "max_single_mg": 10,
+   "max_daily_mg": 10,
+   "limit_basis": "highest_labeled_dose",
+   "review_note": "PRIORITY REVIEW. The label gives a typical range, not a maximum; some patients need more than 10 mg. Dosing is by INR, which is not checked."
+  }
+ },
+ {
+  "id": "dose_limits:zolpidem:adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "zolpidem"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "747949c5-2c91-4909-8a07-71b6826f8e97",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=747949c5-2c91-4909-8a07-71b6826f8e97",
+    "retrieved": "2026-12-31",
+    "quote": "The total dose of AMBIEN should not exceed 10 mg once daily immediately before bedtime."
+   }
+  ],
+  "data": {
+   "ingredient": "zolpidem",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 18,
+    "age_max_years": 65
+   },
+   "usual_single_mg": [
+    5,
+    10
+   ],
+   "max_single_mg": 10,
+   "max_daily_mg": 10,
+   "max_doses_per_day": 1,
+   "limit_basis": "labeled_maximum",
+   "review_note": "The recommended starting dose for women is 5 mg; sex is not checked."
+  }
+ },
+ {
+  "id": "dose_limits:zolpidem:older-adult",
+  "finding_types": [
+   "dose"
+  ],
+  "ingredients": [
+   "zolpidem"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "747949c5-2c91-4909-8a07-71b6826f8e97",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=747949c5-2c91-4909-8a07-71b6826f8e97",
+    "retrieved": "2026-12-31",
+    "quote": "Elderly or debilitated patients may be especially sensitive to the effects of zolpidem tartrate. The recommended dose of AMBIEN in these patients is 5 mg once daily immediately before bedtime"
+   }
+  ],
+  "data": {
+   "ingredient": "zolpidem",
+   "route": "oral",
+   "release": "immediate",
+   "population": {
+    "age_min_years": 65
+   },
+   "usual_single_mg": [
+    5,
+    5
+   ],
+   "max_single_mg": 5,
+   "max_daily_mg": 5,
+   "max_doses_per_day": 1,
+   "limit_basis": "labeled_maximum",
+   "review_note": "The label says \"elderly\" and \"recommended dose\"; age 65 and treating it as a maximum are assumptions."
+  }
+ }
+]
