@@ -1,0 +1,53 @@
+{
+  "id": "case-0053",
+  "as_of": "2026-10-20",
+  "patient": {
+    "age": 53,
+    "sex": "female",
+    "weight_kg": 68,
+    "pregnant": false,
+    "crcl_ml_min": 90,
+    "conditions": [
+      "menopausal sx, intact uterus",
+      "HTN",
+      "anxiety",
+      "LMP 2024"
+    ],
+    "allergies": [
+      {
+        "substance": "shellfish",
+        "reaction": "hives"
+      }
+    ],
+    "current_medications": [
+      {
+        "drug": "estradiol 0.05 mg/24hr patch (twice weekly)",
+        "directions": "apply 1 patch twice a week"
+      },
+      {
+        "drug": "lisinopril 10 mg tablet",
+        "directions": "1 tab daily"
+      },
+      {
+        "drug": "sertraline 50 mg tab",
+        "directions": "1 tab qAM"
+      },
+      {
+        "drug": "calcium citrate + D",
+        "directions": "2 tabs daily"
+      },
+      {
+        "drug": "Metamucil",
+        "directions": "1 tbsp in water daily prn"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "progesterone micronized 200 mg cap",
+    "directions": "1 cap PO qhs days 1-12 of each month",
+    "quantity": 12,
+    "refills": 5,
+    "date_written": "2026-10-20",
+    "prescriber_specialty": "obstetrics and gynecology"
+  }
+}

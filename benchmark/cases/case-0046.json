@@ -1,0 +1,50 @@
+{
+  "id": "case-0046",
+  "as_of": "2026-06-09",
+  "patient": {
+    "age": 38,
+    "sex": "female",
+    "weight_kg": 66,
+    "pregnant": false,
+    "crcl_ml_min": 108,
+    "conditions": [
+      "contraception counseling",
+      "GAD",
+      "GERD",
+      "tobacco 1 ppd since age 19"
+    ],
+    "allergies": [
+      {
+        "substance": "Cipro",
+        "reaction": "upset stomach"
+      }
+    ],
+    "current_medications": [
+      {
+        "drug": "Zoloft 100 mg tablet",
+        "directions": "1 tab daily"
+      },
+      {
+        "drug": "omeprazole 20 mg DR cap",
+        "directions": "1 cap qAM before breakfast"
+      },
+      {
+        "drug": "loratadine 10 mg OTC",
+        "directions": "1 daily prn"
+      },
+      {
+        "drug": "multivitamin",
+        "directions": "1 tab daily"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "Sprintec 28 day",
+    "directions": "1 tab PO daily as dir",
+    "quantity": 84,
+    "refills": 3,
+    "date_written": "2026-06-09",
+    "prescriber_specialty": "family medicine",
+    "notes": "Pt prefers a pill over IUD/implant."
+  }
+}

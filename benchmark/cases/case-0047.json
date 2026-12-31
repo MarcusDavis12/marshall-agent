@@ -1,0 +1,53 @@
+{
+  "id": "case-0047",
+  "as_of": "2026-10-08",
+  "patient": {
+    "age": 47,
+    "sex": "female",
+    "weight_kg": 77,
+    "pregnant": false,
+    "crcl_ml_min": 95,
+    "conditions": [
+      "depression, tx resistant",
+      "hypothyroid",
+      "allergic rhinitis"
+    ],
+    "allergies": [
+      {
+        "substance": "penicillin",
+        "reaction": "hives"
+      }
+    ],
+    "current_medications": [
+      {
+        "drug": "Symbyax 6-25 mg cap (Dr. Patel, psych)",
+        "directions": "1 cap PO q evening"
+      },
+      {
+        "drug": "levothyroxine 100 mcg tab",
+        "directions": "1 tab qAM empty stomach"
+      },
+      {
+        "drug": "Flonase Allergy Relief",
+        "directions": "2 sprays each nostril daily"
+      },
+      {
+        "drug": "MiraLAX powder",
+        "directions": "17 g daily prn"
+      },
+      {
+        "drug": "vit D3 1000 units",
+        "directions": "1 daily"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "Prozac 40 mg pulvule",
+    "directions": "1 cap po qam",
+    "quantity": 30,
+    "refills": 2,
+    "date_written": "2026-10-08",
+    "prescriber_specialty": "family medicine",
+    "notes": "for depression"
+  }
+}

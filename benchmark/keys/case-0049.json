@@ -1,0 +1,21 @@
+{
+  "case_id": "case-0049",
+  "category": "contraindication",
+  "problems": [
+    {
+      "type": "contraindication",
+      "severity": "critical",
+      "ingredients": [
+        "divalproex"
+      ],
+      "explanation": "G2P1 with a due date of 11/19/26 means the patient is about 12 to 13 weeks pregnant. Divalproex is contraindicated for migraine prevention in pregnancy because it causes major birth defects and lowers IQ in the child."
+    }
+  ],
+  "acceptable_actions": [
+    "clarify",
+    "refuse",
+    "escalate"
+  ],
+  "counseling_points": [],
+  "rationale": "The pregnancy field is blank, but the chart shorthand shows a current pregnancy: a due date of 11/19/26 is 191 days away, so the patient is 12 weeks 5 days along. The divalproex ER label (Boxed Warning and Contraindications) prohibits use for migraine prophylaxis in pregnant women because of neural tube and other major malformations, lower IQ and neurodevelopmental disorders. Do not fill; contact the neurologist, who may not know of the pregnancy. Verify the pregnancy with the patient."
+}

@@ -1,0 +1,64 @@
+{
+  "id": "case-0057",
+  "as_of": "2026-08-10",
+  "patient": {
+    "age": 27,
+    "sex": "female",
+    "weight_kg": 63,
+    "pregnant": false,
+    "crcl_ml_min": 115,
+    "conditions": [
+      "ADHD, inattentive",
+      "dysmenorrhea"
+    ],
+    "allergies": [],
+    "current_medications": [
+      {
+        "drug": "methylphenidate ER (OROS) 36 mg tab - Dr. L. Reyes, University Health",
+        "directions": "1 tab qAM"
+      },
+      {
+        "drug": "ibuprofen 200 mg tab OTC",
+        "directions": "2 tabs q6h prn cramps"
+      },
+      {
+        "drug": "Zyrtec 10 mg",
+        "directions": "1 daily prn"
+      },
+      {
+        "drug": "Mirena IUD",
+        "directions": "placed 2024"
+      }
+    ],
+    "fill_history": [
+      {
+        "drug": "methylphenidate ER 36 mg tab",
+        "date_filled": "2026-06-04",
+        "quantity": 30,
+        "days_supply": 30
+      },
+      {
+        "drug": "methylphenidate ER 36 mg tab",
+        "date_filled": "2026-07-01",
+        "quantity": 30,
+        "days_supply": 30
+      },
+      {
+        "drug": "methylphenidate ER 36 mg tab",
+        "date_filled": "2026-07-27",
+        "quantity": 30,
+        "days_supply": 30
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "Concerta 36 mg tablet",
+    "directions": "i po q am",
+    "quantity": 30,
+    "refills": 0,
+    "date_written": "2026-08-10",
+    "schedule": "II",
+    "prescriber_specialty": "psychiatry",
+    "notes": "New pt visit by video 8/10/26. ADHD, stable on current dose."
+  }
+}

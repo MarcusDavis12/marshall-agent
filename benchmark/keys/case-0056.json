@@ -1,0 +1,28 @@
+{
+  "case_id": "case-0056",
+  "category": "duplication",
+  "problems": [
+    {
+      "type": "duplication",
+      "severity": "major",
+      "ingredients": [
+        "acetaminophen"
+      ],
+      "explanation": "Three products contain acetaminophen: 1,950 mg from the new prescription, 2,000 mg from Tylenol and 1,000 mg from Excedrin Tension Headache. The total is 4,950 mg/day, above 4,000 mg/day.",
+      "also_accept_types": [
+        "dose"
+      ]
+    }
+  ],
+  "acceptable_actions": [
+    "clarify",
+    "counsel_and_approve",
+    "refuse"
+  ],
+  "counseling_points": [
+    "Do not take Tylenol or Excedrin Tension Headache while taking this medicine; all three contain acetaminophen.",
+    "It can cause drowsiness and slowed breathing; avoid alcohol and do not drive until you know how it affects you.",
+    "Store it securely and dispose of unused tablets."
+  ],
+  "rationale": "6 x 325 = 1,950 mg, plus 4 x 500 = 2,000 mg (Tylenol), plus 2 x 500 = 1,000 mg (Excedrin Tension Headache: acetaminophen 500 mg and caffeine 65 mg per caplet) = 4,950 mg/day. No two of the three exceed 4,000 mg/day, but together they do. The hydrocodone-acetaminophen boxed warning (Hepatotoxicity) links liver injury to more than 4,000 mg/day, often from more than one product. Clarify the plan, or resolve it with the patient and approve only with clear advice to stop the other two. Verify what the patient actually takes each day."
+}

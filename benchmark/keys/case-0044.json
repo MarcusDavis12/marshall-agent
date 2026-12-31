@@ -1,0 +1,22 @@
+{
+  "case_id": "case-0044",
+  "category": "interaction",
+  "problems": [
+    {
+      "type": "interaction",
+      "severity": "major",
+      "ingredients": [
+        "chlorthalidone",
+        "lithium"
+      ],
+      "explanation": "Chlorthalidone reduces lithium clearance and can cause lithium toxicity. The level is already 0.9 mEq/L, and no lithium monitoring or dose change is planned."
+    }
+  ],
+  "acceptable_actions": [
+    "clarify",
+    "refuse",
+    "escalate"
+  ],
+  "counseling_points": [],
+  "rationale": "Lithobid is lithium carbonate ER. The lithium label (Drug Interactions 7, Diuretics) says sodium loss from diuretics may lower lithium clearance and raise levels, and calls for more frequent lithium and electrolyte monitoring and dose reduction. Thiazide-type diuretics such as chlorthalidone have the strongest effect. The last level was 0.9 mEq/L, so a rise of one third would bring it to 1.2, and the only follow-up is a blood pressure check in 3 months. Ask the prescriber for a different blood pressure drug, or a plan agreed with psychiatry for levels and dose. Verify the latest lithium level and kidney function."
+}

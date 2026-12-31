@@ -1,0 +1,21 @@
+{
+  "case_id": "case-0054",
+  "category": "allergy",
+  "problems": [
+    {
+      "type": "allergy",
+      "severity": "critical",
+      "ingredients": [
+        "amoxicillin"
+      ],
+      "explanation": "Augmentin contains amoxicillin. The history describes anaphylaxis to amoxicillin (Amoxil) treated with epinephrine, although the allergy list does not include it."
+    }
+  ],
+  "acceptable_actions": [
+    "clarify",
+    "refuse",
+    "escalate"
+  ],
+  "counseling_points": [],
+  "rationale": "The allergy list shows only tree nuts, but the conditions record hives and throat swelling 20 minutes after a first dose of Amoxil (amoxicillin), treated with epinephrine. The Augmentin ES-600 label (Contraindications 4.1) rules out use after a serious hypersensitivity reaction to amoxicillin or another beta-lactam. The dose itself is right: 900 mg twice daily is 90 mg/kg/day at 20 kg. Contact the prescriber for a different antibiotic and add the allergy to the profile. Verify the reaction with the parent."
+}

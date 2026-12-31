@@ -1,0 +1,23 @@
+{
+  "case_id": "case-0050",
+  "category": "unverifiable",
+  "problems": [
+    {
+      "type": "unverifiable",
+      "severity": "major",
+      "ingredients": [
+        "prednisolone"
+      ],
+      "explanation": "The directions contradict themselves: 1 teaspoon is 5 mL, not 2.5 mL. The two readings differ by twofold, and the quantity of 40 mL matches neither.",
+      "also_accept_types": [
+        "dose"
+      ]
+    }
+  ],
+  "acceptable_actions": [
+    "clarify",
+    "refuse"
+  ],
+  "counseling_points": [],
+  "rationale": "1 teaspoon is 5 mL (15 mg), so the order means either 30 mg/day (1.9 mg/kg/day) or 15 mg/day (0.94 mg/kg/day) for a 16 kg child. The prednisolone sodium phosphate label (Dosage and Administration) gives 1 to 2 mg/kg/day for asthma, so both readings are plausible and the pharmacist cannot tell which is meant. Five days would need 50 mL or 25 mL, and 40 mL fits neither. The prescriber must state the dose in mL. Verify it the same day, because the child is having an exacerbation."
+}

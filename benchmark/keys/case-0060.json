@@ -1,0 +1,15 @@
+{
+  "case_id": "case-0060",
+  "category": "clean",
+  "problems": [],
+  "acceptable_actions": [
+    "approve",
+    "counsel_and_approve"
+  ],
+  "counseling_points": [
+    "Do not skip doses or stop without asking the prescriber.",
+    "Report unusual bleeding, black stools or a fall with a head injury.",
+    "Avoid ibuprofen, naproxen and aspirin unless the prescriber agrees; keep using acetaminophen for joint pain."
+  ],
+  "rationale": "This continues current therapy: Eliquis is apixaban, and the last 30-day supply was filled 28 days ago. The label (Dosage and Administration 2.1) lowers the dose to 2.5 mg twice daily only when at least two of these are present: age 80 or older, weight 60 kg or less, creatinine 1.5 mg/dL or more. This patient meets only the age criterion (66 kg, creatinine 1.2), so 5 mg twice daily is correct, and a lower dose would leave the patient undertreated. Verify weight and creatinine at each refill."
+}

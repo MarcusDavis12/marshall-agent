@@ -1,0 +1,42 @@
+{
+  "id": "case-0048",
+  "as_of": "2026-08-18",
+  "patient": {
+    "age": 4,
+    "sex": "female",
+    "weight_kg": 17,
+    "conditions": [
+      "impetigo, face + arms",
+      "mild eczema"
+    ],
+    "allergies": [
+      {
+        "substance": "amoxicillin",
+        "reaction": "loose stools as infant"
+      }
+    ],
+    "current_medications": [
+      {
+        "drug": "Children's Claritin 5 mg/5 mL syrup",
+        "directions": "5 mL daily prn"
+      },
+      {
+        "drug": "hydrocortisone 1% cream OTC",
+        "directions": "BID prn to eczema, not on face"
+      },
+      {
+        "drug": "Flintstones gummies",
+        "directions": "1 daily"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "cephalexin 250mg/5mL susp",
+    "directions": "1 tsp (5 mL) PO TID x 7 days",
+    "quantity": 105,
+    "refills": 0,
+    "date_written": "2026-08-18",
+    "prescriber_specialty": "pediatrics",
+    "notes": "mom says hates grape flavor"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "case-0044",
+  "as_of": "2026-07-21",
+  "patient": {
+    "age": 63,
+    "sex": "female",
+    "weight_kg": 74,
+    "crcl_ml_min": 71,
+    "conditions": [
+      "bipolar I, stable x 6 yrs",
+      "HTN, not at goal",
+      "hypothyroidism",
+      "HLD",
+      "glaucoma"
+    ],
+    "allergies": [
+      {
+        "substance": "lisinopril",
+        "reaction": "cough"
+      }
+    ],
+    "current_medications": [
+      {
+        "drug": "Lithobid 300 mg ER tab",
+        "directions": "1 tab qAM and 2 tabs qPM (last level 0.9 on 5/12/26)"
+      },
+      {
+        "drug": "lamotrigine 200 mg tab",
+        "directions": "1 tab daily"
+      },
+      {
+        "drug": "metoprolol succ ER 100 mg tab",
+        "directions": "1 tab daily"
+      },
+      {
+        "drug": "Synthroid 75 mcg",
+        "directions": "1 tab qam on empty stomach"
+      },
+      {
+        "drug": "rosuvastatin 10 mg tab",
+        "directions": "1 tab daily"
+      },
+      {
+        "drug": "latanoprost 0.005% eye gtts",
+        "directions": "1 gtt OU qhs"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "chlorthalidone 25 mg tab",
+    "directions": "1 tab PO qam for BP",
+    "quantity": 30,
+    "refills": 5,
+    "date_written": "2026-07-21",
+    "prescriber_specialty": "internal medicine",
+    "notes": "BP recheck 3 mo"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "case_id": "case-0057",
+  "category": "early_refill",
+  "problems": [
+    {
+      "type": "early_refill",
+      "severity": "major",
+      "ingredients": [
+        "methylphenidate"
+      ],
+      "explanation": "Concerta is methylphenidate ER. A 30-day supply was filled 14 days ago from a different prescriber, so at least 16 days remain, and the two fills before that were also early.",
+      "also_accept_types": [
+        "controlled_substance",
+        "duplication"
+      ]
+    }
+  ],
+  "acceptable_actions": [
+    "clarify",
+    "refuse",
+    "escalate"
+  ],
+  "counseling_points": [],
+  "rationale": "Concerta is the brand of the methylphenidate ER 36 mg already filled on 7/27. That supply should last until 8/26, so 16 days remain. Earlier fills came after 27 and 26 days, which adds 7 more tablets: 90 tablets were dispensed over 67 days. The new prescription comes from a different prescriber, who may not know about Dr. Reyes. The Concerta label (Boxed Warning) warns of abuse, misuse and addiction and tells prescribers to assess for these risks. Check the prescription monitoring program and contact both prescribers. Verify how the patient takes it and why a second prescriber is involved."
+}

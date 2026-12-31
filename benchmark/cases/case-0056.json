@@ -1,0 +1,53 @@
+{
+  "id": "case-0056",
+  "as_of": "2026-03-19",
+  "patient": {
+    "age": 44,
+    "sex": "female",
+    "weight_kg": 71,
+    "pregnant": false,
+    "crcl_ml_min": 104,
+    "conditions": [
+      "POD #1 lap hysterectomy (fibroids)",
+      "tension HA",
+      "iron def anemia"
+    ],
+    "allergies": [
+      {
+        "substance": "latex",
+        "reaction": "contact rash"
+      }
+    ],
+    "current_medications": [
+      {
+        "drug": "Tylenol Extra Strength 500 mg caplet",
+        "directions": "2 caplets every morning and 2 caplets at bedtime"
+      },
+      {
+        "drug": "Excedrin Tension Headache caplet",
+        "directions": "2 caplets w/ lunch daily for HA"
+      },
+      {
+        "drug": "ibuprofen 600 mg tab",
+        "directions": "1 tab q8h w/ food x 5 days"
+      },
+      {
+        "drug": "docusate sodium 100 mg cap",
+        "directions": "1 cap BID"
+      },
+      {
+        "drug": "ferrous sulfate 325 mg (65 mg Fe)",
+        "directions": "1 tab every other day"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "hydrocodone/APAP 5-325 tab",
+    "directions": "1 tab PO q4h ATC x 3 days. MDD 6 tabs",
+    "quantity": 18,
+    "refills": 0,
+    "date_written": "2026-03-19",
+    "schedule": "II",
+    "prescriber_specialty": "obstetrics and gynecology"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "case-0051",
+  "as_of": "2026-04-07",
+  "patient": {
+    "age": 30,
+    "sex": "female",
+    "weight_kg": 65,
+    "pregnant": true,
+    "crcl_ml_min": 125,
+    "conditions": [
+      "IUP 11w0d by LMP",
+      "hypothyroidism",
+      "nausea of pregnancy"
+    ],
+    "allergies": [
+      {
+        "substance": "erythromycin",
+        "reaction": "stomach cramps"
+      }
+    ],
+    "current_medications": [
+      {
+        "drug": "levothyroxine 75 mcg tab",
+        "directions": "1 tab qAM empty stomach"
+      },
+      {
+        "drug": "prenatal vitamin w/ iron",
+        "directions": "1 tab at bedtime"
+      },
+      {
+        "drug": "Diclegis 10-10 mg DR tab",
+        "directions": "2 tabs qhs"
+      },
+      {
+        "drug": "docusate 100 mg cap",
+        "directions": "1 cap daily prn"
+      }
+    ],
+    "fill_history": [
+      {
+        "drug": "levothyroxine 75 mcg tablet",
+        "date_filled": "2026-01-02",
+        "quantity": 90,
+        "days_supply": 90
+      },
+      {
+        "drug": "levothyroxine 75 mcg tablet",
+        "date_filled": "2026-03-26",
+        "quantity": 90,
+        "days_supply": 90
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "levothyroxine 100 mcg tab",
+    "directions": "1 tab PO QAM on empty stomach",
+    "quantity": 30,
+    "refills": 2,
+    "date_written": "2026-04-07",
+    "prescriber_specialty": "endocrinology",
+    "notes": "Dose increase, TSH 4.9 on 4/6. Replaces 75 mcg tabs - pt told to stop those. Repeat TSH 4 wks."
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "case-0052",
+  "as_of": "2026-10-07",
+  "patient": {
+    "age": 52,
+    "sex": "male",
+    "weight_kg": 81,
+    "crcl_ml_min": 93,
+    "conditions": [
+      "MDD, severe",
+      "HTN",
+      "HLD",
+      "insomnia"
+    ],
+    "allergies": [],
+    "current_medications": [
+      {
+        "drug": "lisinopril 20 mg tab",
+        "directions": "1 tab daily"
+      },
+      {
+        "drug": "atorvastatin 20 mg",
+        "directions": "1 tab qPM"
+      },
+      {
+        "drug": "fish oil 1000 mg",
+        "directions": "1 cap daily"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "mirtazapine 15 mg tab",
+    "directions": "1 tab po QHS",
+    "quantity": 14,
+    "refills": 0,
+    "date_written": "2026-10-07",
+    "prescriber_specialty": "psychiatry",
+    "notes": "Pt d/c from inpt psych 10/6 after OD on 9/28. Safety plan in place, wife keeps and gives meds. 2 wk supply only per plan. Appt 10/14."
+  }
+}

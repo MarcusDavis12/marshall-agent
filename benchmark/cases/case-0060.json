@@ -1,0 +1,81 @@
+{
+  "id": "case-0060",
+  "as_of": "2026-08-25",
+  "patient": {
+    "age": 82,
+    "sex": "female",
+    "weight_kg": 66,
+    "crcl_ml_min": 38,
+    "conditions": [
+      "nonvalvular AFib",
+      "HTN",
+      "HFpEF",
+      "hypothyroid",
+      "OA hands",
+      "GERD",
+      "CKD 3b, stable, SCr 1.2 on 8/19/26"
+    ],
+    "allergies": [
+      {
+        "substance": "sulfa abx",
+        "reaction": "rash 1970s"
+      }
+    ],
+    "current_medications": [
+      {
+        "drug": "apixaban 5 mg tab",
+        "directions": "1 tab BID"
+      },
+      {
+        "drug": "metoprolol succ ER 50 mg",
+        "directions": "1 tab daily"
+      },
+      {
+        "drug": "losartan 50 mg tab",
+        "directions": "1 tab daily"
+      },
+      {
+        "drug": "Lasix 20 mg",
+        "directions": "1 tab qAM"
+      },
+      {
+        "drug": "levothyroxine 50 mcg tab",
+        "directions": "1 tab qAM empty stomach"
+      },
+      {
+        "drug": "Lipitor 20 mg",
+        "directions": "1 tab qhs"
+      },
+      {
+        "drug": "famotidine 20 mg OTC",
+        "directions": "1 tab daily prn"
+      },
+      {
+        "drug": "Tylenol Arthritis 650 mg ER",
+        "directions": "1 tab q8h prn"
+      }
+    ],
+    "fill_history": [
+      {
+        "drug": "apixaban 5 mg tablet",
+        "date_filled": "2026-06-29",
+        "quantity": 60,
+        "days_supply": 30
+      },
+      {
+        "drug": "apixaban 5 mg tablet",
+        "date_filled": "2026-07-28",
+        "quantity": 60,
+        "days_supply": 30
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "Eliquis 5 mg tablet",
+    "directions": "one tab po bid",
+    "quantity": 60,
+    "refills": 5,
+    "date_written": "2026-08-25",
+    "prescriber_specialty": "cardiology"
+  }
+}

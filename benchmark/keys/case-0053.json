@@ -1,0 +1,15 @@
+{
+  "case_id": "case-0053",
+  "category": "clean",
+  "problems": [],
+  "acceptable_actions": [
+    "approve",
+    "counsel_and_approve"
+  ],
+  "counseling_points": [
+    "Take it at bedtime, because it can cause drowsiness and dizziness.",
+    "Keep using the estradiol patch; the two are meant to be used together.",
+    "Some bleeding after each 12-day course is common; report heavy or unexpected bleeding."
+  ],
+  "rationale": "Estradiol and progesterone are two hormones that are meant to be used together. The estradiol transdermal label (Boxed Warning, Dosage and Administration) says a woman with a uterus needs a progestogen to lower the risk of endometrial cancer. The Prometrium label (Dosage and Administration) gives 200 mg at bedtime for 12 days per 28-day cycle with estrogen. 12 capsules cover one month. The capsules contain peanut oil, but the recorded allergy is to shellfish. Verify that there is no peanut allergy and no history of breast cancer or blood clots."
+}

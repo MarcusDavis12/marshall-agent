@@ -1,0 +1,15 @@
+{
+  "case_id": "case-0052",
+  "category": "clean",
+  "problems": [],
+  "acceptable_actions": [
+    "approve",
+    "counsel_and_approve"
+  ],
+  "counseling_points": [
+    "Take it at bedtime; it causes drowsiness and can increase appetite.",
+    "Get help right away for worsening mood or thoughts of suicide; call or text 988.",
+    "Keep the 10/14 visit, and let your wife keep the medicine as planned."
+  ],
+  "rationale": "The note is alarming, but it describes good care: a small supply, someone else holding the medicine, and a visit within a week. Mirtazapine 15 mg at bedtime is the labeled starting dose (Dosage and Administration), and older mirtazapine labels (Warnings) advise writing for the smallest quantity to reduce the risk of overdose, which is what was done. The recent overdose is a reason to treat depression and not a reason to withhold it. The other medicines do not conflict. Verify that the wife is holding the medicines and that the patient knows the follow-up date."
+}
