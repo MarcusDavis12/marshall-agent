@@ -74,7 +74,10 @@ def test_rxcuis_come_from_the_rxnorm_snapshot():
         for product in row.data["products"]:
             assert product["rxcui"] in products
             assert {b["rxcui"] for b in product["brands"]} <= products
-            assert set(product["amount_mg_per_unit"]) == set(row.ingredients)
+            if product["amount_mg_per_unit"]:
+                assert set(product["amount_mg_per_unit"]) == set(row.ingredients)
+            else:  # units, mEq, % or mg/day are kept as written, never converted to mg
+                assert product["other_strength"], product["name"]
 
 
 def test_ingredient_names_are_consistent_across_tables():
@@ -84,9 +87,7 @@ def test_ingredient_names_are_consistent_across_tables():
             assert set(row.ingredients) & DRUG_INGREDIENTS, row.id
         else:
             assert set(row.ingredients) <= DRUG_INGREDIENTS, row.id
-        if row.id.startswith("policy:"):
-            assert not row.ingredients
-        else:
+        if not row.id.startswith("policy:"):
             assert row.ingredients, row.id
 
 
@@ -98,7 +99,37 @@ def test_no_drug_name_means_two_drugs():
 def test_every_dosed_ingredient_has_limits():
     limits = {row.data["ingredient"] for row in STORE.table("dose_limits")}
     for row in STORE.table("drugs"):
-        assert set(row.data["dose_basis_ingredients"]) <= limits, row.id
+        missing = set(row.data["dose_basis_ingredients"]) - limits
+        assert not missing or row.data["no_dose_limit_reason"], row.id
+
+
+def test_policies_only_support_what_they_are_about():
+    def supports(record_id, type_, ingredient):
+        return STORE.supports(
+            record_id,
+            Finding(type=type_, severity="major", ingredients=[ingredient], description="x"),
+        )
+
+    assert not supports("policy:schedule-ii-refills", "early_refill", "oxycodone")
+    assert not supports("policy:schedule-iii-iv-refills", "early_refill", "lorazepam")
+    assert supports("policy:early-refill-noncontrolled", "early_refill", "lisinopril")
+    scheduled = {i for r in STORE.table("drugs") if r.data["schedule"] for i in r.ingredients}
+    for ingredient in scheduled - {"acetaminophen"}:
+        assert not supports("policy:early-refill-noncontrolled", "early_refill", ingredient)
+    assert supports("policy:weight-dose-rounding", "dose", "amoxicillin")
+    assert not supports("policy:weight-dose-rounding", "dose", "warfarin")
+
+
+def test_added_drugs_record_which_label_sections_were_checked():
+    added = [row for row in STORE.table("drugs") if "label_review" in row.data]
+    assert len(added) == 100
+    for row in added:
+        review = row.data["label_review"]
+        assert review["labels"] or row.data["no_dose_limit_reason"], row.id
+        checked = " ".join(
+            review["sections_read"] + review["sections_searched_for_drug_and_class_names"]
+        )
+        assert all(label in checked for label in review["labels"]), row.id
 
 
 def test_dose_populations_do_not_overlap():
@@ -108,6 +139,8 @@ def test_dose_populations_do_not_overlap():
     for a, b in combinations([r.data for r in STORE.table("dose_limits")], 2):
         same = a["ingredient"] == b["ingredient"] and a["route"] == b["route"]
         if same and (a["release"] == b["release"] or "any" in (a["release"], b["release"])):
+            if set(a.get("form_contains", [])) ^ set(b.get("form_contains", [])):
+                continue
             p, q = a["population"], b["population"]
             assert not (
                 overlap(p, q, "age_min_years", "age_max_years")

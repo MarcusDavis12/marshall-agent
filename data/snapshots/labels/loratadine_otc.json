@@ -1,0 +1,33 @@
+{
+ "brand_name": [
+  "allergy relief"
+ ],
+ "effective_time": "20260225",
+ "generic_name": [
+  "LORATADINE"
+ ],
+ "manufacturer_name": [
+  "CVS Pharmacy"
+ ],
+ "product_type": [
+  "HUMAN OTC DRUG"
+ ],
+ "retrieved": "2026-12-31",
+ "route": [
+  "ORAL"
+ ],
+ "sections": {
+  "active_ingredient": "Active ingredient (in each tablet) Loratadine 10 mg",
+  "ask_doctor": "Ask a doctor before use if you have liver or kidney disease. Your doctor should determine if you need a different dose.",
+  "do_not_use": "Do not use if you have ever had an allergic reaction to this product or any of its ingredients",
+  "dosage_and_administration": "Directions adults and children 6 years and over 1 tablet daily; not more than 1 tablet in 24 hours children under 6 years of age ask a doctor consumers with liver or kidney disease ask a doctor",
+  "indications_and_usage": "Uses temporarily relieves these symptoms due to hay fever or other upper respiratory allergies: • runny nose • itchy, watery eyes • sneezing • itching of the nose or throat",
+  "pregnancy_or_breast_feeding": "If pregnant or breast-feeding, ask a health professional before use.",
+  "stop_use": "Stop use and ask a doctor if an allergic reaction to this product occurs. Seek medical help right away.",
+  "warnings": "Warnings Do not use if you have ever had an allergic reaction to this product or any of its ingredients Ask a doctor before use if you have liver or kidney disease. Your doctor should determine if you need a different dose. When using this product do not take more than directed. Taking more than directed may cause drowsiness. Stop use and ask a doctor if an allergic reaction to this product occurs. Seek medical help right away. If pregnant or breast-feeding, ask a health professional before use. Keep out of reach of children. In case of overdose, get medical help or contact a Poison Control Center right away. (1-800-222-1222)",
+  "when_using": "When using this product do not take more than directed. Taking more than directed may cause drowsiness."
+ },
+ "set_id": "0038bc38-c205-4d8d-ab78-1abbcd76829e",
+ "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0038bc38-c205-4d8d-ab78-1abbcd76829e",
+ "version": "15"
+}

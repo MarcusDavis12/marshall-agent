@@ -41,15 +41,32 @@ def _labels() -> dict[str, dict[str, Any]]:
     return {path.stem: json.loads(path.read_text()) for path in sorted(LABELS_DIR.glob("*.json"))}
 
 
+@cache
+def _labels_of(ingredient: str) -> tuple[str, ...]:
+    """Saved labels that name this ingredient, or that its drug row lists (divalproex)."""
+    rows = store().table("drugs")
+    longer = {i for row in rows for i in row.ingredients if ingredient in i and i != ingredient}
+    listed = {
+        label
+        for row in rows
+        if ingredient in row.ingredients
+        for label in row.data.get("label_review", {}).get("labels", [])
+    }
+    name = re.compile(rf"\b{re.escape(ingredient)}\b")
+    found = []
+    for stem, label in _labels().items():
+        generic = " ".join(label["generic_name"]).lower()
+        for other in longer:  # "ethinyl estradiol" is not "estradiol"
+            generic = generic.replace(other, "")
+        if stem in listed or name.search(generic):
+            found.append(stem)
+    return tuple(found)
+
+
 def get_label_section(ingredient: str, section: str) -> LabelSection:
     """Return a section such as "boxed_warning" from every saved label with this ingredient."""
     ingredient, key = clean(ingredient), clean(section).replace(" ", "_")
-    name = re.compile(rf"\b{re.escape(ingredient)}\b") if ingredient else None
-    labels = {
-        stem: label
-        for stem, label in _labels().items()
-        if name and name.search(" ".join(label["generic_name"]).lower())
-    }
+    labels = {stem: _labels()[stem] for stem in (_labels_of(ingredient) if ingredient else ())}
     if not labels:
         return LabelSection(
             status="no_label",
