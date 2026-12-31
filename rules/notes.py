@@ -7,6 +7,7 @@ repeated in messages. Either check can only add a finding.
 import re
 import unicodedata
 from dataclasses import dataclass, field
+from functools import cache
 
 from core.schemas import CaseInput, Finding, FindingType
 from rules import allergy, contraindications, duplication, interaction, policy
@@ -335,12 +336,17 @@ def _allergen_words(clause: str) -> list[str]:
 
 
 def _class_names(clause: str) -> list[str]:
-    return [
+    return [name for name, pattern in _class_patterns() if pattern.search(clause)]
+
+
+@cache
+def _class_patterns() -> list[tuple[str, re.Pattern[str]]]:
+    names = [
         " ".join(name)
         for name, values in allergy.allergen_names().items()
         if any(v.startswith("class:") for v in values)
-        and re.search(rf"\b{re.escape(' '.join(name))}\b", clause)
     ]
+    return [(name, re.compile(rf"\b{re.escape(name)}\b")) for name in names]
 
 
 def _with_facts(case: CaseInput, facts: Facts) -> CaseInput:

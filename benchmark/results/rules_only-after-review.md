@@ -2,7 +2,7 @@
 
 > **PROVISIONAL: not fully reviewed by a pharmacist. Do not publish this score.**
 >
-> Cases and answer keys approved: 0 of 20. Clinical records approved: 0 of 292. Scoring config: not approved. Reviewed code approved: 0 of 2.
+> Cases and answer keys approved: 0 of 20. Clinical records approved: 0 of 293. Scoring config: not approved. Reviewed code approved: 0 of 2.
 
 Simulated cases with synthetic patients only. Not for clinical use.
 

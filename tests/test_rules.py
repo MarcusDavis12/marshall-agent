@@ -406,19 +406,22 @@ def test_audit_log_and_determinism(tmp_path):
     assert {f"check:{n}" for n in ("allergy", "dose", "duplication", "quantity")} <= steps
 
 
-def test_every_drug_can_be_reviewed():
-    """No crash and no unsupported evidence for any listed product and awkward patient."""
-    patients = [
+@pytest.mark.parametrize(
+    "patient",
+    [
         dict(age=0.1),
         dict(age=8, weight_kg=25, crcl_ml_min=10),
         dict(age=80, pregnant=True, conditions=["ESRD on dialysis"], meds=["warfarin", "mystery"]),
         dict(age=30, allergies=[("sulfa", None), ("aspirin", "hives"), ("penicillin", "rash")]),
-    ]
+    ],
+    ids=["newborn", "child", "older", "allergies"],
+)
+def test_every_drug_can_be_reviewed(patient):
+    """No crash and no unsupported evidence for any listed product and awkward patient."""
     for row in STORE.table("drugs"):
         for product in row.data["products"][::4]:
-            for patient in patients:
-                for sig in (BID, "Take 5 mL every 4 hours as needed", "as directed"):
-                    review(case(product["name"], sig, 30, **patient))
+            for sig in (BID, "Take 5 mL every 4 hours as needed", "as directed"):
+                review(case(product["name"], sig, 30, **patient))
 
 
 def test_policy_names_are_table_names():
