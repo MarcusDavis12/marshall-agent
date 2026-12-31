@@ -8,3 +8,6 @@ __pycache__/
 .claude/
 runs/
 hidden/
+
+# Private planning notes
+PLANNING.md
