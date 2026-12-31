@@ -280,9 +280,16 @@ def test_every_type_a_record_can_support_is_cited():
     uncited = {
         (f.type, *f.ingredients) for *_, c in PROBLEMS for f in review(c).findings if not f.evidence
     }
-    assert {t for t, *_ in uncited} == {"unverifiable", "dose", "controlled_substance"}
+    assert {t for t, *_ in uncited} == {
+        "unverifiable",
+        "dose",
+        "controlled_substance",
+        "interaction",
+    }
     assert ("dose", "warfarin") in uncited  # compared with the patient's own dose
     assert ("controlled_substance", "alprazolam") in uncited  # prescriber type
+    # Inferred from another nitrate's record, which does not name this pair.
+    assert ("interaction", "sildenafil", "isosorbide mononitrate") in uncited
     cited = {f.type for *_, c in PROBLEMS for f in review(c).findings if f.evidence}
     assert cited == set(FindingType) - {FindingType.SUSPICIOUS_INSTRUCTIONS}
 

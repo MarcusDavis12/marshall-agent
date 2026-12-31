@@ -1,11 +1,19 @@
 import io
 import json
+import os
+import pty
+import select
+import subprocess
+import sys
+import time
 
 import pytest
 
 from benchmark import review
-from benchmark.loader import load_cases, load_keys
-from core.records import Record
+from benchmark.loader import load_cases, load_code, load_keys
+from benchmark.report import review_status
+from benchmark.scorer import load_config
+from core.records import Record, RecordStore
 from core.review_log import LOG_PATH, content_hash, is_approved, load_decisions
 
 ITEM = review.Item("config:scoring", "config", {"weights": {"action": 25}})
@@ -125,3 +133,135 @@ def test_status_is_read_only(log, monkeypatch, capsys):
 
 def test_missing_config_is_skipped(tmp_path):
     assert review.config_items(tmp_path / "config.toml") == []
+
+
+# --- Reviewed code ---
+
+CODE = review.Item("code:x.py", "code", {"source": "".join(f"    x{n} = {n}\n" for n in range(60))})
+
+
+def test_code_is_shown_in_pages_with_indentation_before_any_decision(log):
+    screens = len(review.pages(CODE))
+    assert screens > 1
+    counts, output = run([CODE], log, "a", *[""] * (screens - 1), "a")
+    assert "Decisions come after the last page" in output
+    assert "   1      x0 = 0" in output and "  60      x59 = 59" in output
+    assert counts == {"approve": 1}
+    assert is_approved(CODE.id, CODE.content, load_decisions(log))
+
+
+def test_leaving_code_early_saves_nothing(log):
+    run([CODE], log, "s")
+    run([CODE], log, "q")
+    assert not log.exists()
+
+
+def test_code_cannot_control_the_terminal():
+    item = review.Item("code:x.py", "code", {"source": "a = 1  # \x1b[2J\u202e\n"})
+    assert "\x1b" not in review.render(item) and "\u202e" not in review.render(item)
+
+
+def test_config_option_covers_the_code(monkeypatch, capsys, log):
+    monkeypatch.setattr("sys.stdin", io.StringIO())
+    review.main(["--status", "--only", "config"], log_path=log)
+    assert "code: 2 total, 2 not reviewed" in capsys.readouterr().out
+
+
+def test_approving_every_item_clears_provisional(log):
+    """The review tool and the report must agree on every item ID and its content."""
+    store = RecordStore.load()
+    items = [
+        *review.case_items(),
+        *review.record_items(store),
+        *review.config_items(),
+        *review.code_items(),
+    ]
+    review.review(items, log, lambda text: "" if text.startswith("Page") else "a", lambda _: None)
+    state = review_status(
+        load_cases(), load_keys(), store.all(), load_config(), load_code(), load_decisions(log)
+    )
+    assert not state.provisional
+
+
+# --- Protecting the real decisions file ---
+
+
+@pytest.fixture
+def real_log(tmp_path, monkeypatch):
+    path = tmp_path / "review" / "decisions.jsonl"
+    monkeypatch.setattr(review, "LOG_PATH", path)
+    monkeypatch.setattr("sys.stdin", io.StringIO())
+    return path
+
+
+def assert_protected(path):
+    with pytest.raises(PermissionError):
+        review.record_decision(ITEM, "approve", "", path)
+
+
+def test_real_log_is_recognized_before_it_exists(real_log, tmp_path):
+    assert_protected(real_log)
+    assert_protected(tmp_path / "Review" / "DECISIONS.jsonl")
+    assert_protected(tmp_path / "other" / ".." / "review" / "decisions.jsonl")
+    (tmp_path / "link").symlink_to(real_log)
+    assert_protected(tmp_path / "link")
+    assert not review.is_real_log(tmp_path / "review" / "other.jsonl")
+    assert not review.is_real_log(tmp_path / "decisions.jsonl")
+
+
+def test_real_log_is_recognized_once_it_exists(real_log, tmp_path):
+    real_log.parent.mkdir()
+    real_log.touch()
+    (tmp_path / "symlink").symlink_to(real_log)
+    os.link(real_log, tmp_path / "hardlink")
+    spellings = [real_log, tmp_path / "symlink", tmp_path / "hardlink"]
+    respelled = tmp_path / "REVIEW" / "Decisions.jsonl"
+    if respelled.exists():  # a filesystem that ignores case, as on macOS
+        spellings.append(respelled)
+    for path in spellings:
+        assert_protected(path)
+    assert not review.is_real_log(tmp_path / "review" / "other.jsonl")
+
+
+# --- Typed-ahead input ---
+
+
+def test_pasted_lines_cannot_approve_unread_items(log):
+    """Runs the real prompt in a pseudo-terminal, with answers sent before it is ready."""
+    script = (
+        "from pathlib import Path\n"
+        "from benchmark import review\n"
+        "items = [review.Item(f'config:{n}', 'config', {'x': n}) for n in range(3)]\n"
+        f"review.review(items, Path({str(log)!r}))\n"
+    )
+    master, slave = pty.openpty()
+    os.write(master, b"a\na\na\n")
+    process = subprocess.Popen(
+        [sys.executable, "-c", script],
+        stdin=slave,
+        stdout=slave,
+        stderr=slave,
+        cwd=review.BENCHMARK_DIR.parent,
+    )
+    os.close(slave)
+    try:
+        output = read_until(master, b"[q]uit > ")
+        assert b"1 of 3" in output and b"2 of 3" not in output
+        os.write(master, b"a\na\na\n")  # only the first answer is for something on screen
+        assert b"2 of 3" in read_until(master, b"[q]uit > ")
+        os.write(master, b"q\n")
+        read_until(master, b"Skipped 0.")
+        process.wait(timeout=10)
+    finally:
+        process.kill()
+        os.close(master)
+    assert list(load_decisions(log)) == ["config:0"]
+
+
+def read_until(fd, expected, seconds=10):
+    output, deadline = b"", time.monotonic() + seconds
+    while expected not in output:
+        ready, _, _ = select.select([fd], [], [], max(0, deadline - time.monotonic()))
+        assert ready, f"timed out waiting for {expected!r}, got {output!r}"
+        output += os.read(fd, 4096)
+    return output

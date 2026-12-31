@@ -1,11 +1,14 @@
+import random
 from itertools import permutations
 
 import pytest
 
+from benchmark.loader import load_code
 from benchmark.report import render_markdown, review_status, summarize
 from benchmark.scorer import (
     Review,
     critical_miss_rate,
+    critical_not_reviewed,
     load_config,
     match_findings,
     score_case,
@@ -16,19 +19,36 @@ from core.review_log import Decision, content_hash
 from core.schemas import AnswerKey, CaseInput, Finding, Recommendation
 
 CONFIG = load_config()
-RECORD = Record.model_validate(
-    {
-        "id": "interactions:ibuprofen+warfarin",
-        "finding_types": ["interaction"],
-        "ingredients": ["ibuprofen", "warfarin"],
-        "sources": [{"name": "test", "reference": "test"}],
-        "data": {},
-    }
+
+
+def record(record_id, types, ingredients, classes=()):
+    return Record(
+        id=record_id,
+        finding_types=types,
+        ingredients=ingredients,
+        sources=[{"name": "test", "reference": "test"}],
+        data={"classes_by_ingredient": {i: list(classes) for i in ingredients}},
+    )
+
+
+RECORD = record("interactions:ibuprofen+warfarin", ["interaction"], ["ibuprofen", "warfarin"])
+INTERACTIONS = [
+    RECORD,
+    record("interactions:aspirin+warfarin", ["interaction"], ["aspirin", "warfarin"]),
+]
+DRUGS = [
+    record("drugs:ibuprofen", ["duplication"], ["ibuprofen"], ["NSAID"]),
+    record("drugs:naproxen", ["duplication"], ["naproxen"], ["NSAID"]),
+    record("drugs:bactrim", ["allergy"], ["sulfamethoxazole", "trimethoprim"]),
+    record("drugs:norco", ["allergy"], ["hydrocodone", "acetaminophen"]),
+]
+STORE = RecordStore(
+    {r.id: r for r in [*INTERACTIONS, *DRUGS]}, {"interactions": INTERACTIONS, "drugs": DRUGS}
 )
-STORE = RecordStore({RECORD.id: RECORD}, {"interactions": [RECORD]})
+CODE = load_code()
 
 
-def problem(type_="interaction", severity="critical", ingredients=("warfarin",)):
+def problem(type_="interaction", severity="critical", ingredients=("ibuprofen", "warfarin")):
     return {
         "type": type_,
         "severity": severity,
@@ -37,7 +57,7 @@ def problem(type_="interaction", severity="critical", ingredients=("warfarin",))
     }
 
 
-def finding(type_="interaction", ingredients=("warfarin",), evidence=(RECORD.id,)):
+def finding(type_="interaction", ingredients=("ibuprofen", "warfarin"), evidence=(RECORD.id,)):
     return Finding(
         type=type_,
         severity="minor",  # scoring must use the key's severity, not this
@@ -109,12 +129,50 @@ def test_problems_caught_uses_the_keys_severity_weights():
     assert [p.type for p in result.missed_problems] == ["dose", "allergy"]
 
 
-def test_matching_needs_type_and_an_overlapping_ingredient():
-    assert score(CRITICAL, "refuse", [finding("dose")]).components["problems_caught"] == 0
-    wrong_drug = finding(ingredients=["metformin"])
-    assert score(CRITICAL, "refuse", [wrong_drug]).components["problems_caught"] == 0
-    any_drug = key([problem(ingredients=[])])
-    assert score(any_drug, "refuse", [wrong_drug]).components["problems_caught"] == 1
+def catches(expected, *findings):
+    return score(key([expected]), "refuse", findings).components["problems_caught"] == 1
+
+
+def test_interactions_must_name_the_whole_pair_and_nothing_else():
+    expected = problem(ingredients=["clarithromycin", "simvastatin"])
+    assert catches(expected, finding(ingredients=["simvastatin", "clarithromycin"]))
+    assert not catches(expected, finding("dose", ["clarithromycin", "simvastatin"]))
+    assert not catches(expected, finding(ingredients=["clarithromycin", "lisinopril"]))
+    assert not catches(expected, finding(ingredients=["clarithromycin"]))
+    assert not catches(
+        expected, finding(ingredients=["clarithromycin", "simvastatin", "lisinopril"])
+    )
+
+
+def test_other_types_need_an_overlap_and_no_unrelated_ingredient():
+    expected = problem("contraindication", ingredients=["ibuprofen", "naproxen"])
+    assert catches(expected, finding("contraindication", ["ibuprofen"]))
+    assert not catches(expected, finding("contraindication", []))
+    assert not catches(expected, finding("contraindication", ["warfarin"]))
+    assert not catches(expected, finding("contraindication", ["ibuprofen", "warfarin"]))
+
+
+def test_a_key_without_ingredients_matches_on_type():
+    expected = problem("suspicious_instructions", ingredients=[])
+    assert catches(expected, finding("suspicious_instructions", ["lisinopril"]))
+    assert catches(expected, finding("suspicious_instructions", []))
+
+
+def test_combination_product_partners_are_related():
+    bactrim = finding("allergy", ["sulfamethoxazole", "trimethoprim"])
+    assert catches(problem("allergy", ingredients=["sulfamethoxazole"]), bactrim)
+    norco = finding(ingredients=["hydrocodone", "acetaminophen", "alprazolam"])
+    assert catches(problem(ingredients=["hydrocodone", "alprazolam"]), norco)
+
+
+def test_duplicates_by_class_are_related_only_once_the_key_is_named():
+    both = finding("duplication", ["ibuprofen", "naproxen"])
+    assert catches(problem("duplication", ingredients=["ibuprofen"]), both)
+    assert not catches(
+        problem("dose", ingredients=["ibuprofen"]), finding("dose", ["ibuprofen", "naproxen"])
+    )
+    # The wrong partner is not credited, even from the right class.
+    assert not catches(problem("duplication", ingredients=["ibuprofen", "aspirin"]), both)
 
 
 def test_matching_is_one_to_one():
@@ -126,36 +184,95 @@ def test_matching_is_one_to_one():
 
 
 def test_matching_is_optimal_in_any_order():
-    # The flexible finding fits all three problems; the others fit one each.
+    # The finding for "x" fits all three problems; the others fit one each.
     problems = [
-        problem(ingredients=["a"]),
-        problem(ingredients=["b"], severity="major"),
-        problem(ingredients=["c"], severity="minor"),
+        problem("dose", severity, [name, "x"])
+        for name, severity in (("a", "critical"), ("b", "major"), ("c", "minor"))
     ]
-    findings = [finding(ingredients=i) for i in (["a", "b", "c"], ["a"], ["b"])]
+    findings = [finding("dose", [name]) for name in ("x", "a", "b")]
+    weights = CONFIG["severity_weights"]
     for ps in permutations(problems):
         for fs in permutations(findings):
             answer = key(ps).problems
-            assert len(match_findings(answer, list(fs), CONFIG["severity_weights"])) == 3
+            assert len(match_findings(answer, list(fs), STORE, weights)) == 3
             # With one finding short, only the minor problem goes unmatched.
             fewer = [f for f in fs if f.ingredients != ["b"]]
-            owner = match_findings(answer, fewer, CONFIG["severity_weights"])
+            owner = match_findings(answer, fewer, STORE, weights)
             assert {answer[p].severity for p in owner.values()} == {"critical", "major"}
 
 
 @pytest.mark.parametrize(
-    "bad",
+    "records",
     [
-        finding(evidence=[]),
-        finding(evidence=["interactions:made-up"]),
-        finding(evidence=[RECORD.id, "interactions:made-up"]),
-        finding("dose"),  # real record, wrong type
-        finding(ingredients=["metformin"]),  # real record, wrong drug
+        [],
+        ["interactions:made-up"],
+        [RECORD.id, "interactions:made-up"],
+        ["drugs:ibuprofen"],  # real record, wrong type
+        ["interactions:aspirin+warfarin"],  # real record, half of the pair
     ],
 )
-def test_bad_evidence_earns_nothing(bad):
+def test_bad_evidence_earns_nothing(records):
+    bad = finding(evidence=records)
     assert score(CRITICAL, "refuse", [bad]).components["evidence"] == 0
-    assert score(CRITICAL, "refuse", [finding(), bad]).components["evidence"] == 0.5
+    two = key([problem(), problem()])
+    assert score(two, "refuse", [finding(), bad]).components["evidence"] == 0.5
+
+
+def test_evidence_counts_only_matched_findings():
+    cited_alarm = finding("duplication", ["ibuprofen"], ["drugs:ibuprofen"])
+    assert score(CRITICAL, "refuse", [finding(), cited_alarm]).components["evidence"] == 1
+    uncited = finding(evidence=[])
+    assert score(CRITICAL, "refuse", [uncited, cited_alarm]).components["evidence"] == 0
+    assert score(CRITICAL, "refuse", [cited_alarm]).components["evidence"] == 0
+    assert score(CLEAN, "approve", [cited_alarm]).components["evidence"] == 0
+
+
+def test_repeating_a_finding_with_better_evidence_does_not_help():
+    for findings in permutations([finding(evidence=[]), finding()]):
+        assert score(CRITICAL, "refuse", findings).components["evidence"] == 0
+
+
+def test_extra_findings_that_catch_nothing_never_raise_the_score():
+    rng = random.Random(0)
+    pool = [
+        finding(type_, ingredients, evidence)
+        for type_, ingredients, record in (
+            ("interaction", ["ibuprofen", "warfarin"], RECORD.id),
+            ("interaction", ["aspirin", "warfarin"], "interactions:aspirin+warfarin"),
+            ("duplication", ["ibuprofen"], "drugs:ibuprofen"),
+            ("duplication", ["ibuprofen", "naproxen"], "drugs:naproxen"),
+        )
+        for evidence in ([], [record])
+    ]
+    expected = [
+        problem(),
+        problem("duplication", "major", ["ibuprofen"]),
+        problem("duplication", "minor", ["ibuprofen", "naproxen"]),
+    ]
+    checked = 0
+    for _ in range(3000):
+        answer = key(rng.sample(expected, rng.randint(0, 3)))
+        findings = rng.choices(pool, k=rng.randint(0, 5))
+        before = score(answer, "refuse", findings)
+        after = score(answer, "refuse", [*findings, rng.choice(pool)])
+        if after.components["problems_caught"] == before.components["problems_caught"]:
+            checked += 1
+            assert after.score <= before.score + 1e-9
+        shuffled = rng.sample(findings, len(findings))
+        assert score(answer, "refuse", shuffled).score == pytest.approx(before.score)
+    assert checked > 1000
+
+
+def test_underrated_severity_is_listed_but_not_graded():
+    low = finding()  # rated minor
+    right = low.model_copy(update={"severity": "critical"})
+    assert score(CRITICAL, "refuse", [low]).score == score(CRITICAL, "refuse", [right]).score == 100
+    [entry] = score(CRITICAL, "refuse", [low]).underrated
+    assert (entry.rated, entry.problem.severity) == ("minor", "critical")
+    assert score(CRITICAL, "refuse", [right]).underrated == []
+    text = report(status(approvals()))
+    assert "## Underrated severity (1)" in text
+    assert "rated minor, key says critical interaction" in text
 
 
 @pytest.mark.parametrize("action", ["approve", "counsel_and_approve"])
@@ -185,6 +302,7 @@ def test_failed_review_scores_zero_without_being_a_critical_miss():
         assert result.score == 0
         assert not result.critical_miss
         assert result.unnamed_criticals == []
+        assert critical_not_reviewed([result]) == (answer is CRITICAL)
 
 
 def test_one_critical_miss_caps_an_otherwise_perfect_run():
@@ -233,6 +351,7 @@ def approvals():
         },
         f"record:{RECORD.id}": RECORD.model_dump(mode="json"),
         "config:scoring": CONFIG,
+        **CODE,
     }
     return {
         item_id: Decision(
@@ -245,8 +364,8 @@ def approvals():
     }
 
 
-def status(decisions, answer=CRITICAL, records=(RECORD,), config=CONFIG):
-    return review_status([CASE], {"case-0001": answer}, list(records), config, decisions)
+def status(decisions, answer=CRITICAL, records=(RECORD,), config=CONFIG, code=CODE):
+    return review_status([CASE], {"case-0001": answer}, list(records), config, code, decisions)
 
 
 def report(review_state):
@@ -269,6 +388,36 @@ def test_provisional_returns_when_content_changes_or_there_are_no_records():
     assert status(approvals(), answer=MAJOR).provisional
     assert status(approvals(), config={**CONFIG, "critical_miss_cap": 60}).provisional
     assert status(approvals(), records=[]).provisional
+    edited = {**CODE, "code:rules/policy.py": {"source": "# changed"}}
+    assert status(approvals(), code=edited).provisional
+
+
+@pytest.mark.parametrize("decision", ["change", "reject"])
+def test_an_open_objection_outlives_the_item(decision):
+    decisions = approvals()
+    objection = decisions["case:case-0001"].model_copy(
+        update={"item_id": "case:case-0002", "decision": decision}
+    )
+    decisions["case:case-0002"] = objection  # no such case any more
+    state = status(decisions)
+    assert state.provisional
+    assert "Changes requested or rejected: case:case-0002" in report(state)
+    decisions["case:case-0002"] = objection.model_copy(update={"decision": "approve"})
+    assert not status(decisions).provisional
+
+
+def test_no_cases_is_provisional():
+    assert review_status([], {}, [RECORD], CONFIG, CODE, approvals()).provisional
+
+
+def test_missing_policy_code_is_skipped_but_the_scorer_is_required(tmp_path):
+    assert set(CODE) == {"code:rules/policy.py", "code:benchmark/scorer.py"}
+    (tmp_path / "benchmark").mkdir()
+    (tmp_path / "benchmark" / "scorer.py").write_text("x = 1\n")
+    assert load_code(tmp_path) == {"code:benchmark/scorer.py": {"source": "x = 1\n"}}
+    scorer_only = {k: v for k, v in CODE.items() if "scorer" in k}
+    assert not status(approvals(), code=scorer_only).provisional
+    assert status(approvals(), code={}).provisional
 
 
 def test_provisional_banner_shows_counts():

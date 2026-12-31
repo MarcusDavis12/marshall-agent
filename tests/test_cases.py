@@ -41,6 +41,13 @@ def test_problems_match_category():
             assert types == [key.category]
 
 
+def test_interactions_name_the_whole_pair():
+    """The scorer needs every expected ingredient named, so a one-drug key could not be matched."""
+    for key in KEYS.values():
+        for p in key.problems:
+            assert p.type != FindingType.INTERACTION or len(set(p.ingredients)) >= 2, key.case_id
+
+
 def test_actions_fit_the_problems():
     for key in KEYS.values():
         actions = set(key.acceptable_actions)

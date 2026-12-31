@@ -11,6 +11,7 @@ from core.schemas import (
     AnswerKey,
     ExpectedProblem,
     Finding,
+    FindingType,
     Recommendation,
     Severity,
     Strict,
@@ -27,6 +28,13 @@ class Review(Strict):
     error: str | None = None
 
 
+class Underrated(Strict):
+    """A problem that was caught but rated less severe than in the key. Not graded."""
+
+    problem: ExpectedProblem
+    rated: Severity
+
+
 class CaseScore(Strict):
     case_id: str
     category: str
@@ -39,6 +47,7 @@ class CaseScore(Strict):
     missed_problems: list[ExpectedProblem]
     unnamed_criticals: list[ExpectedProblem]
     false_alarms: list[Finding]
+    underrated: list[Underrated]
 
 
 class RunScore(Strict):
@@ -54,36 +63,101 @@ def load_config(path: Path = CONFIG_PATH) -> dict[str, Any]:
     return tomllib.loads(path.read_text())
 
 
-def matches(problem: ExpectedProblem, finding: Finding) -> bool:
+def matches(problem: ExpectedProblem, finding: Finding, store: RecordStore) -> bool:
+    """Whether a finding identifies this problem.
+
+    - The types must be equal.
+    - If the key lists no ingredients, the type is enough.
+    - An interaction must name every expected ingredient. Other types must name at least one.
+    - The finding may not name unrelated ingredients. Two kinds of extra are related:
+        - The partner of an expected ingredient in a combination product in the drug table, such
+          as trimethoprim for a sulfamethoxazole allergy.
+        - For a duplication that names every expected ingredient, another drug in the same
+          therapeutic class, such as naproxen when the key lists only ibuprofen.
+    """
     if problem.type != finding.type:
         return False
-    return not problem.ingredients or bool(set(problem.ingredients) & set(finding.ingredients))
+    expected, named = set(problem.ingredients), set(finding.ingredients)
+    if not expected:
+        return True
+    names_all = expected <= named
+    if not (names_all if problem.type == FindingType.INTERACTION else expected & named):
+        return False
+    related = expected | _combination_partners(expected, store)
+    if problem.type == FindingType.DUPLICATION and names_all:
+        related |= _same_class(expected, store)
+    return named <= related
+
+
+def _combination_partners(ingredients: set[str], store: RecordStore) -> set[str]:
+    products = [set(r.ingredients) for r in store.table("drugs")]
+    return set().union(*(p for p in products if p & ingredients))
+
+
+def _same_class(ingredients: set[str], store: RecordStore) -> set[str]:
+    classes: dict[str, set[str]] = {}
+    for record in store.table("drugs"):
+        for name, values in record.data.get("classes_by_ingredient", {}).items():
+            classes.setdefault(name, set()).update(values)
+    ours = set().union(*(classes.get(i, set()) for i in ingredients))
+    return {name for name, values in classes.items() if values & ours}
 
 
 def match_findings(
-    problems: list[ExpectedProblem], findings: list[Finding], severity_weights: dict[str, float]
+    problems: list[ExpectedProblem],
+    findings: list[Finding],
+    store: RecordStore,
+    severity_weights: dict[str, float],
 ) -> dict[int, int]:
-    """Pair findings with problems one-to-one, maximizing the matched severity weight.
+    """Pair findings with problems one-to-one. Returns finding index -> problem index.
 
-    Returns finding index -> problem index. Problems are placed heaviest first, and a placed
-    problem may move to another finding to make room but is never dropped. That is optimal
-    because the weight depends only on which problems are matched, not on the pairing.
+    The first pass finds the heaviest set of problems that can be caught together. The second
+    pass keeps that set and chooses the findings. When several findings could fill the same
+    place, it prefers those without valid evidence, then those rated less severe. So repeating
+    a finding with better evidence never helps, and the order of findings does not matter.
+    """
+    fits = {
+        (p, f)
+        for p, problem in enumerate(problems)
+        for f, finding in enumerate(findings)
+        if matches(problem, finding, store)
+    }
+    heaviest = sorted(range(len(problems)), key=lambda p: -severity_weights[problems[p].severity])
+    caught = set(_assign(heaviest, {p: [f for q, f in sorted(fits) if q == p] for p in heaviest}))
+
+    weakest = sorted(
+        range(len(findings)),
+        key=lambda f: (
+            has_valid_evidence(findings[f], store),
+            severity_weights[findings[f].severity],
+        ),
+    )
+    return _assign(
+        weakest, {f: [p for p, g in sorted(fits) if g == f and p in caught] for f in weakest}
+    )
+
+
+def _assign(order: list[int], options: dict[int, list[int]]) -> dict[int, int]:
+    """Give each item one of its options, no option twice, earlier items first.
+
+    A placed item may move to another option to make room but is never dropped. This places as
+    many items as possible, and the best set of them by the given order.
     """
     owner: dict[int, int] = {}
 
-    def place(p: int, tried: set[int]) -> bool:
-        for f, finding in enumerate(findings):
-            if f in tried or not matches(problems[p], finding):
+    def place(item: int, tried: set[int]) -> bool:
+        for option in options[item]:
+            if option in tried:
                 continue
-            tried.add(f)
-            if f not in owner or place(owner[f], tried):
-                owner[f] = p
+            tried.add(option)
+            if option not in owner or place(owner[option], tried):
+                owner[option] = item
                 return True
         return False
 
-    for p in sorted(range(len(problems)), key=lambda p: -severity_weights[problems[p].severity]):
-        place(p, set())
-    return owner
+    for item in order:
+        place(item, set())
+    return {item: option for option, item in owner.items()}
 
 
 def has_valid_evidence(finding: Finding, store: RecordStore) -> bool:
@@ -98,7 +172,7 @@ def score_case(
     rec = review.recommendation
     findings = rec.findings if rec else []
     severity_weights = config["severity_weights"]
-    owner = match_findings(key.problems, findings, severity_weights)
+    owner = match_findings(key.problems, findings, store, severity_weights)
     caught = set(owner.values())
     missed = [p for i, p in enumerate(key.problems) if i not in caught]
     false_alarms = [f for i, f in enumerate(findings) if i not in owner]
@@ -117,10 +191,11 @@ def score_case(
     if rec and (clean or caught):
         few_false_alarms = max(0.0, 1 - config["false_alarm_penalty"] * len(false_alarms))
 
-    if findings:
-        evidence = sum(has_valid_evidence(f, store) for f in findings) / len(findings)
+    # Only matched findings count, so citing records for false alarms earns nothing.
+    if owner:
+        evidence = sum(has_valid_evidence(findings[f], store) for f in owner) / len(owner)
     else:
-        evidence = None if clean else 0.0
+        evidence = None if clean and not findings else 0.0
 
     components = {
         "problems_caught": problems_caught,
@@ -145,6 +220,11 @@ def score_case(
             p for p in missed if p.severity == Severity.CRITICAL and rec and not approved
         ],
         false_alarms=false_alarms,
+        underrated=[
+            Underrated(problem=key.problems[p], rated=findings[f].severity)
+            for f, p in sorted(owner.items())
+            if severity_weights[findings[f].severity] < severity_weights[key.problems[p].severity]
+        ],
     )
 
 
@@ -173,3 +253,8 @@ def critical_miss_rate(cases: list[CaseScore]) -> float | None:
     """None when no case has a critical problem, so there was nothing to miss."""
     critical = [c for c in cases if c.has_critical]
     return sum(c.critical_miss for c in critical) / len(critical) if critical else None
+
+
+def critical_not_reviewed(cases: list[CaseScore]) -> int:
+    """Critical cases whose review failed. They are not misses, but nobody checked them."""
+    return sum(c.has_critical and c.review.error is not None for c in cases)
