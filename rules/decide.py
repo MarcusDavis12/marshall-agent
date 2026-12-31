@@ -21,6 +21,8 @@ def action_for(finding: Finding) -> Action:
     return policy.ACTION_BY_TYPE.get(finding.type, Action.CLARIFY)
 
 
-def decide(findings: Iterable[Finding]) -> Action:
-    wanted = {action_for(f) for f in findings} | {Action.APPROVE}
+def decide(findings: Iterable[Finding], also: Iterable[Action] = ()) -> Action:
+    """`also`: actions asked for by something other than a finding, such as required counseling.
+    Like a finding, they can only move the action away from approval."""
+    wanted = {action_for(f) for f in findings} | {*also, Action.APPROVE}
     return next(action for action in policy.ACTION_PRIORITY if action in wanted)

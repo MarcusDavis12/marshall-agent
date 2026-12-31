@@ -52,6 +52,17 @@ CRITICAL_CONTROLLED_ACTION = Action.REFUSE
 UNVERIFIABLE_SEVERITY = MAJOR  # must be resolved before dispensing, but harm is not established
 SUSPICIOUS_SEVERITY = MAJOR  # the note itself does no harm if it is ignored
 
+# --- Required counseling ---
+
+# DECIDED BY THE PHARMACIST, 2026-12-30: these are never approved without counseling, even when
+# nothing is wrong. This is not a finding: it only turns "approve" into "counsel and approve".
+REQUIRED_COUNSELING = {
+    "methotrexate": (
+        "Take methotrexate only ONCE A WEEK, on the same day each week. Do NOT take it every day: "
+        "taking it daily by mistake can be fatal."
+    ),
+}
+
 # --- Allergy ---
 
 # Severity by how closely the drug matches the allergy, then by the recorded reaction. None means
@@ -442,7 +453,11 @@ HIGH_ALERT_DRUGS = frozenset(
     {"warfarin", "methotrexate", "lithium", "digoxin", "apixaban", "clopidogrel", "oxycodone",
      "hydrocodone", "tramadol", "alprazolam", "levothyroxine", "acetaminophen"}
 )  # fmt: skip
-CRITICAL_RATIO = 2.0  # above this many times the maximum is critical for any drug
+# DECIDED BY THE PHARMACIST, 2026-12-30: exactly twice the usual maximum counts, not only more than
+# twice. The usual maximum is the labeled maximum and also the top of the usual range.
+TWICE_THE_MAXIMUM = 2.0
+RATIO_ROUNDING = 0.002  # floating point: 1.998 counts as 2
+CRITICAL_RATIO = TWICE_THE_MAXIMUM  # from this many times the maximum, critical for any drug
 CRITICAL_RATIO_HIGH_ALERT = 1.25  # the same, for high-alert drugs
 # "Every 4 hours as needed" can slightly pass a daily limit on paper. If each dose is fine and
 # the day is no more than this ratio, it is minor: tell the patient the daily limit.
@@ -450,14 +465,26 @@ PRN_DAILY_RATIO = 1.25
 # Too many doses a day while the daily total is within limits (for example metoprolol succinate
 # twice daily). Does not apply when the label sets no daily total, as for methotrexate.
 FREQUENCY_ONLY_SEVERITY = MINOR
-# Above the usual range but not above a labeled maximum. Below these ratios it is only logged.
-ABOVE_USUAL_RATIO = 2.0
-ABOVE_USUAL_RATIO_HIGH_ALERT = 1.5
+# Above the usual range but not above a labeled maximum. Below these it is only logged.
+ABOVE_USUAL_RATIO = TWICE_THE_MAXIMUM  # from this ratio
+ABOVE_USUAL_RATIO_HIGH_ALERT = 1.5  # above this ratio
 ABOVE_USUAL_SEVERITY = MAJOR
 # High-dose amoxicillin for ear infection is ordinary, and the table allows it.
 ABOVE_USUAL_ACCEPTED = frozenset({"amoxicillin"})
-# A first step this short is treated as a loading dose, so being above the usual range is fine.
-LOADING_DAYS = 7
+# UNSOURCED, FOR PHARMACIST REVIEW. Short or single-dose courses that are high on purpose, so being
+# above the usual range is fine: (most mg a day, most days or None for any, only as the first step
+# of a longer course). The labeled maximum still applies.
+SHORT_HIGH_DOSES = {
+    "azithromycin": (2000, 1, False),  # 1 g or 2 g once
+    "metronidazole": (2000, 1, False),  # 2 g once for trichomoniasis
+    "valacyclovir": (4000, 1, False),  # 2 g twice in one day for cold sores
+    "clopidogrel": (300, 1, False),  # loading dose
+    "apixaban": (20, 7, False),  # 10 mg twice daily for the first week after a clot
+    "omeprazole": (120, 14, False),  # 40 mg three times daily for H. pylori
+    "prednisone": (200, 7, True),  # start of a burst and taper
+    "prednisolone": (200, 7, True),
+    "doxycycline": (200, None, False),  # the usual daily 200 mg taken at one time
+}
 # Oxycodone has no labeled maximum. Above the usual range is major. It is critical above the
 # first ratio for someone with no oxycodone history, or the second for someone who takes it.
 NO_MAXIMUM_CRITICAL_RATIO = 1.99
@@ -502,6 +529,10 @@ PLAUSIBLE_WEIGHT_KG = (
 )  # fmt: skip
 # Age from which adult limits stand in when the table has no row for a teenager.
 TEEN_AGE = 12
+# DECIDED BY THE PHARMACIST, 2026-12-30: never for these classes. Under this age, unless the table
+# has a row for the age, the dose is unverifiable and a pharmacist decides (escalate).
+NO_ADULT_LIMITS_CLASSES = frozenset({"opioids", "benzodiazepines"})
+ADULT_AGE = 18
 # Dosed the same, mg for mg, where the table has no child row.
 SAME_DOSE_AS = {"prednisone": "prednisolone"}
 # Extended-release products without their own limits are compared with the immediate-release

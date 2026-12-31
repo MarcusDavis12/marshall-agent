@@ -8,7 +8,7 @@ from core.schemas import Finding, FindingType, Severity
 from rules import policy
 from rules.amounts import Amounts, Step, amount_text, amounts, mg_per_unit
 from rules.context import Review, make_finding, unverifiable
-from rules.names import name_only
+from rules.names import classes_of, name_only
 from tools import DoseCheck, check_dose
 from tools.store import store
 
@@ -43,11 +43,18 @@ def check(review: Review) -> list[Finding]:
     unclear = list(dose.problems)
     unchecked: list[str] = []
     problems: list[Problem] = []
+    adults_only = _adults_only(review)
+    if adults_only:
+        unchecked.append(
+            f"no {' or '.join(adults_only)} limits are recorded for age "
+            f"{review.case.patient.age:g}, and adult limits are not used for opioids or "
+            "benzodiazepines, so a pharmacist must decide"
+        )
     for index, step in enumerate(dose.steps):
         for ingredient in rx.lookup.dose_basis_ingredients:
-            loading = (
-                len(dose.steps) > 1 and index == 0 and (step.days or 99) <= policy.LOADING_DAYS
-            )
+            if ingredient in adults_only:
+                continue
+            loading = _short_high_dose(ingredient, step, index == 0 and len(dose.steps) > 1)
             try:
                 problem = _check_step(review, ingredient, step, loading)
             except Unchecked as reason:
@@ -98,8 +105,46 @@ def check(review: Review) -> list[Finding]:
     if unclear or unchecked:
         reasons = "; ".join(dict.fromkeys([*unclear, *unchecked]))
         text = f"The dose of {rx.label} is not certain: {reasons}."
-        findings.append(unverifiable(rx.ingredients, text, *records))
+        finding = unverifiable(rx.ingredients, text, *records)
+        findings.append(finding)
+        if adults_only:
+            review.for_pharmacist.append(finding)
     return findings
+
+
+def _adults_only(review: Review) -> list[str]:
+    """Prescribed opioids and benzodiazepines with no row for this minor's age, neither a dose
+    limit nor an age contraindication, which rules/contraindications.py reports."""
+    age = review.case.patient.age
+    if age >= policy.ADULT_AGE:
+        return []
+    return [
+        name
+        for name in review.rx.ingredients
+        if classes_of(name) & policy.NO_ADULT_LIMITS_CLASSES
+        and not _table_covers(name, "age", age)
+        and not any(
+            row.data["ingredient"] == name
+            and (row.data["population"].get("age_min_years") or 0) <= age
+            and age < (row.data["population"].get("age_max_years") or policy.ADULT_AGE)
+            for row in store().table("dose_limits")
+        )
+    ]
+
+
+def _short_high_dose(name: str, step: Step, first_of_several: bool) -> bool:
+    """A single dose or short course that is meant to be above the usual range."""
+    if name not in policy.SHORT_HIGH_DOSES or name not in step.mg:
+        return False
+    most_mg, most_days, first_only = policy.SHORT_HIGH_DOSES[name]
+    days = 1 if step.one_time else step.days
+    short = most_days is None or (days is not None and days <= most_days)
+    daily = step.mg[name] * (1 if step.one_time else step.per_day or 1)
+    return short and daily <= most_mg * 1.001 and (first_of_several or not first_only)
+
+
+def _at_least(ratio: float, limit: float) -> bool:
+    return ratio >= limit - policy.RATIO_ROUNDING
 
 
 def _weight_bounds(age: float) -> tuple[float, float]:
@@ -217,7 +262,7 @@ def _check_step(review: Review, name: str, step: Step, loading: bool) -> Problem
         if child and child > 1 + policy.STATED_MG_TOLERANCE:
             return _child_overdose(name, child, _dose_text(name, result))
         return _explain_unchecked(review, name, result)
-    if child and child > policy.CRITICAL_RATIO and result.status != "over_maximum":
+    if child and _at_least(child, policy.CRITICAL_RATIO) and result.status != "over_maximum":
         return _child_overdose(name, child, _dose_text(name, result))
     if result.status == "not_recommended":
         if _table_covers(name, "renal", review.crcl):
@@ -307,9 +352,9 @@ def _check_extended_release(
 
 
 def _ratio_severity(name: str, ratio: float) -> Severity:
-    high_alert = name in policy.HIGH_ALERT_DRUGS
-    limit = policy.CRITICAL_RATIO_HIGH_ALERT if high_alert else policy.CRITICAL_RATIO
-    return policy.CRITICAL if ratio > limit else policy.MAJOR
+    high_alert = name in policy.HIGH_ALERT_DRUGS and ratio > policy.CRITICAL_RATIO_HIGH_ALERT
+    critical = high_alert or _at_least(ratio, policy.CRITICAL_RATIO)
+    return policy.CRITICAL if critical else policy.MAJOR
 
 
 def _over_maximum(review: Review, name: str, step: Step, result: DoseCheck) -> Problem | None:
@@ -404,14 +449,12 @@ def _within_range(
         if result.daily_dose_mg > policy.MACROBID_MAX_DAILY_MG:
             return Problem(policy.MAJOR, name, f"{text}, but Macrobid is given twice daily.", ids)
     if result.above_usual_range:
-        high_alert = name in policy.HIGH_ALERT_DRUGS
-        limit = policy.ABOVE_USUAL_RATIO_HIGH_ALERT if high_alert else policy.ABOVE_USUAL_RATIO
-        accepted = loading or step.one_time or _used_to(review, name, result.daily_dose_mg)
-        if (
-            result.ratio_to_usual > limit
-            and not accepted
-            and name not in policy.ABOVE_USUAL_ACCEPTED
-        ):
+        ratio = result.ratio_to_usual
+        high = _at_least(ratio, policy.ABOVE_USUAL_RATIO) or (
+            name in policy.HIGH_ALERT_DRUGS and ratio > policy.ABOVE_USUAL_RATIO_HIGH_ALERT
+        )
+        accepted = loading or _used_to(review, name, result.daily_dose_mg)
+        if high and not accepted and name not in policy.ABOVE_USUAL_ACCEPTED:
             return Problem(
                 policy.ABOVE_USUAL_SEVERITY,
                 name,
@@ -434,7 +477,7 @@ def _compare_with_current(review: Review, dose: Amounts) -> Problem | None:
         new, old = dose.daily_mg(name), _current_daily_mg(review, name)
         if not new or not old:
             continue
-        if dose.steps[0].prn and new < old:
+        if dose.steps[0].prn and new < old or _short_high_dose(name, dose.steps[0], False):
             continue
         ratio = max(new / old, old / new)
         if ratio >= policy.DOSE_JUMP_RATIO:
