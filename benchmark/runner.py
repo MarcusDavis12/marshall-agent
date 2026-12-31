@@ -91,7 +91,7 @@ def main(argv: list[str] | None = None) -> None:
     rate = results.critical_miss_rate
     label = "PROVISIONAL " if results.review_status.provisional else ""
     failures = sum(c.review.error is not None for r in results.repeats for c in r.cases)
-    print(f"{label}score: {results.score_mean:.1f} / 100")
+    print(f"{label}score: {results.score:.1f} / 100")
     print(f"critical-miss rate: {'not applicable' if rate is None else f'{rate:.1%}'}")
     if failures:
         print(f"FAILED REVIEWS: {failures}")

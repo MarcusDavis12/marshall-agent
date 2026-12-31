@@ -180,7 +180,7 @@ def test_failures_score_zero_and_are_reported(paths):
     assert "case-9999" in text
 
 
-def test_a_critical_miss_caps_only_its_own_repeat(paths):
+def test_a_critical_miss_in_one_repeat_caps_the_overall_score(paths):
     oracle = Oracle(paths["keys_dir"])
 
     def slips_once(case, call):
@@ -190,7 +190,7 @@ def test_a_critical_miss_caps_only_its_own_repeat(paths):
 
     results = run_benchmark("slips", Scripted(slips_once), 2, **paths)
     assert [r.score for r in results.repeats] == [50, 100]
-    assert (results.score_mean, results.score_min, results.score_max) == (75, 50, 100)
+    assert (results.score, results.score_min, results.score_max) == (50, 50, 100)
     assert results.score_stdev == pytest.approx(35.355, abs=0.001)
     assert results.critical_miss_rate == pytest.approx(1 / 10)
     text = (paths["runs_dir"] / "slips" / "report.md").read_text()

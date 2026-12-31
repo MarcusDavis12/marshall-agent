@@ -26,7 +26,7 @@ class Results(Strict):
     scorer_version: str
     config: dict[str, Any]
     review_status: ReviewStatus
-    score_mean: float
+    score: float  # mean over repeats, capped if any repeat had a critical miss
     score_min: float
     score_max: float
     score_stdev: float | None  # sample standard deviation; None for a single repeat
@@ -75,12 +75,14 @@ def summarize(
     system: str, config: dict[str, Any], status: ReviewStatus, repeats: list[RunScore]
 ) -> Results:
     scores = [r.score for r in repeats]
+    mean = fmean(scores)
+    capped = any(r.capped for r in repeats)
     return Results(
         system=system,
         scorer_version=config["scorer_version"],
         config=config,
         review_status=status,
-        score_mean=fmean(scores),
+        score=min(mean, config["critical_miss_cap"]) if capped else mean,
         score_min=min(scores),
         score_max=max(scores),
         score_stdev=stdev(scores) if len(scores) > 1 else None,
@@ -164,13 +166,14 @@ def _summary(results: Results, cases: list[CaseScore]) -> list[str]:
     lines = [
         "| Measure | Result |",
         "|---|---|",
-        f"| Overall score | **{results.score_mean:.1f}** out of 100 |",
+        f"| Overall score | **{results.score:.1f}** out of 100 |",
     ]
     capped = sum(r.capped for r in repeats)
     if capped:
         lines.append(
             f"| Uncapped mean | {results.uncapped_mean:.1f} (critical misses cap the score at "
-            f"{results.config['critical_miss_cap']}; applied to {capped} of {len(repeats)} runs) |"
+            f"{results.config['critical_miss_cap']}; critical misses in {capped} of "
+            f"{len(repeats)} runs) |"
         )
     lines.append(f"| Critical-miss rate | {rate_text} |")
     if results.score_stdev is not None:
