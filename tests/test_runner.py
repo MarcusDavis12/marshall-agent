@@ -237,7 +237,7 @@ def test_failures_score_zero_and_are_reported(paths):
 
 def test_console_shows_critical_cases_not_reviewed(paths, monkeypatch, capsys):
     results = run_benchmark("broken", Scripted(lambda case, call: None), **paths)
-    monkeypatch.setattr(runner, "run_benchmark", lambda *args: results)
+    monkeypatch.setattr(runner, "run_benchmark", lambda *args, **options: results)
     runner.main(["--system", "approve_everything"])
     assert "critical-miss rate: 0.0% (critical cases not reviewed: 5)" in capsys.readouterr().out
 
@@ -283,6 +283,15 @@ def test_a_critical_miss_in_one_repeat_caps_the_overall_score(paths):
     assert results.critical_miss_rate == pytest.approx(1 / 10)
     text = (paths["runs_dir"] / "slips" / "report.md").read_text()
     assert "case-0005 (repeat 1)" in text
+
+
+def test_a_set_scores_only_its_own_cases(paths):
+    refuse = get_system("refuse_everything")
+    results = run_benchmark("refuse", refuse, case_set="basic", **paths)
+    assert len(results.repeats[0].cases) == 10
+    assert (paths["runs_dir"] / "refuse-basic" / "report.md").exists()
+    with pytest.raises(BenchmarkError, match="no hard cases"):
+        run_benchmark("refuse", refuse, case_set="hard", **paths)
 
 
 def test_output_is_deterministic(paths):

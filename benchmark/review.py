@@ -19,7 +19,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from benchmark.loader import BENCHMARK_DIR, load_cases, load_code, load_keys
+from benchmark.loader import BENCHMARK_DIR, CASE_SETS, in_set, load_cases, load_code, load_keys
 from core.records import RecordStore
 from core.review_log import (
     LOG_PATH,
@@ -44,10 +44,12 @@ class Item:
 # --- Collecting items ---
 
 
-def case_items() -> list[Item]:
+def case_items(case_set: str | None = None) -> list[Item]:
     keys = load_keys()
     items = []
     for case in load_cases():
+        if not in_set(case.id, case_set):
+            continue
         if case.id not in keys:
             raise ValueError(f"{case.id} has no answer key")
         content = {
@@ -404,6 +406,7 @@ def main(argv: list[str] | None = None, *, log_path: Path = LOG_PATH) -> int:
     parser.formatter_class = argparse.RawDescriptionHelpFormatter
     parser.add_argument("--only", choices=["cases", "records", "config"])
     parser.add_argument("--table", help="review records from this clinical table only")
+    parser.add_argument("--set", choices=CASE_SETS, help="review only this set of cases")
     parser.add_argument("--status", action="store_true", help="print counts and exit")
     args = parser.parse_args(argv)
     if args.table and args.only in ("cases", "config"):
@@ -413,10 +416,13 @@ def main(argv: list[str] | None = None, *, log_path: Path = LOG_PATH) -> int:
         print("Refusing to record decisions: this needs an interactive terminal.", file=sys.stderr)
         return 2
 
-    only = "records" if args.table else args.only
+    if args.set and (args.table or args.only in ("records", "config")):
+        parser.error("--set only applies to cases")
+
+    only = "records" if args.table else "cases" if args.set else args.only
     items: list[Item] = []
     if only in (None, "cases"):
-        items += case_items()
+        items += case_items(args.set)
     if only in (None, "records"):
         store = RecordStore.load()
         if args.table and not store.table(args.table):

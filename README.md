@@ -91,9 +91,10 @@ Needs [uv](https://docs.astral.sh/uv/). Everything here runs offline.
 ```bash
 uv sync
 uv run pytest
-uv run python -m benchmark.runner --system rules_only   # or approve_everything, refuse_everything
+uv run python -m benchmark.runner --system rules_only   # add --set basic or --set hard
 uv run python -m benchmark.review --status              # what a pharmacist still has to review
-uv run python -m benchmark.review                       # review it, in a terminal
+uv run python -m benchmark.review --set basic           # review one set of cases, in a terminal
+uv run python -m benchmark.review                       # review everything
 ```
 
 Reports go to `runs/<system>/`. Recorded scores are in `benchmark/results/`.

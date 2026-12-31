@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 from benchmark.baselines import SYSTEMS, SystemUnavailable, get_system
-from benchmark.loader import BENCHMARK_DIR, load_cases, load_code, load_keys
+from benchmark.loader import BENCHMARK_DIR, CASE_SETS, in_set, load_cases, load_code, load_keys
 from benchmark.report import Results, render_markdown, review_status, summarize
 from benchmark.scorer import Review, load_config, score_run
 from core.records import TABLES_DIR, RecordStore
@@ -72,6 +72,7 @@ def run_benchmark(
     system: System,
     repeats: int = 1,
     *,
+    case_set: str | None = None,
     cases_dir: Path = BENCHMARK_DIR / "cases",
     keys_dir: Path = BENCHMARK_DIR / "keys",
     tables_dir: Path = TABLES_DIR,
@@ -80,7 +81,8 @@ def run_benchmark(
 ) -> Results:
     if repeats < 1:
         raise BenchmarkError("repeats must be at least 1")
-    output = runs_dir / name
+    label = f"{name}-{case_set}" if case_set else name
+    output = runs_dir / label
     files = {kind: output / kind for kind in ("results.json", "report.md")}
     hidden = not cases_dir.resolve().is_relative_to(BENCHMARK_DIR / "cases")
     if hidden and any(can_be_committed(path) for path in files.values()):
@@ -91,9 +93,9 @@ def run_benchmark(
     config = load_config()
     code = load_code()
     store = RecordStore.load(tables_dir)
-    cases = load_cases(cases_dir)
+    cases = [c for c in load_cases(cases_dir) if in_set(c.id, case_set)]
     if not cases:
-        raise BenchmarkError(f"no cases found in {cases_dir}")
+        raise BenchmarkError(f"no {case_set or ''} cases found in {cases_dir}".replace("  ", " "))
     # Check file names only, to fail before a long run without opening any key.
     missing = [c.id for c in cases if not (keys_dir / f"{c.id}.json").exists()]
     if missing:
@@ -103,7 +105,7 @@ def run_benchmark(
 
     keys = load_keys(keys_dir)
     status = review_status(cases, keys, store.all(), config, code, load_decisions(decisions_path))
-    results = summarize(name, config, status, [score_run(r, keys, store, config) for r in reviews])
+    results = summarize(label, config, status, [score_run(r, keys, store, config) for r in reviews])
 
     output.mkdir(parents=True, exist_ok=True)
     text = json.dumps(results.model_dump(mode="json"), indent=2, sort_keys=True)
@@ -116,9 +118,11 @@ def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Score a system on the benchmark.")
     parser.add_argument("--system", required=True, help=", ".join(SYSTEMS))
     parser.add_argument("--repeats", type=int, default=1)
+    parser.add_argument("--set", choices=CASE_SETS, help="score only this set of cases")
     args = parser.parse_args(argv)
     try:
-        results = run_benchmark(args.system, get_system(args.system), args.repeats)
+        system = get_system(args.system)
+        results = run_benchmark(args.system, system, args.repeats, case_set=args.set)
     except (BenchmarkError, SystemUnavailable) as exc:
         sys.exit(f"error: {exc}")
 
@@ -132,7 +136,7 @@ def main(argv: list[str] | None = None) -> None:
     )
     if failures:
         print(f"FAILED REVIEWS: {failures}")
-    print(f"report: {RUNS_DIR / args.system / 'report.md'}")
+    print(f"report: {RUNS_DIR / results.system / 'report.md'}")
 
 
 if __name__ == "__main__":

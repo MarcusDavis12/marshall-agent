@@ -9,6 +9,14 @@ BENCHMARK_DIR = Path(__file__).resolve().parent
 # Code that decides what counts as safe or correct, so a pharmacist reviews it like a table.
 REVIEWED_CODE = ("rules/policy.py", "benchmark/scorer.py")
 
+# Case numbers in each development set. "hard" was written blind to the rules, to give the
+# Claude agent a baseline that tidy cases could not.
+CASE_SETS = {"basic": range(1, 21), "hard": range(21, 61)}
+
+
+def in_set(case_id: str, case_set: str | None) -> bool:
+    return case_set is None or int(case_id.removeprefix("case-")) in CASE_SETS[case_set]
+
 
 def load_cases(directory: Path = BENCHMARK_DIR / "cases") -> list[CaseInput]:
     cases = [CaseInput.model_validate_json(p.read_text()) for p in sorted(directory.glob("*.json"))]

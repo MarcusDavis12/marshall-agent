@@ -267,6 +267,11 @@ def read_until(fd, expected, seconds=10):
     return output
 
 
+def test_case_items_can_be_limited_to_one_set():
+    basic = review.case_items("basic")
+    assert [i.id for i in basic] == [f"case:case-{n:04d}" for n in range(1, 21)]
+
+
 def test_a_second_accepted_type_is_shown():
     case = next(c for c in load_cases() if c.id == "case-0016")
     key = load_keys()["case-0016"]
