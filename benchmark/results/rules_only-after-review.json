@@ -1,0 +1,890 @@
+{
+  "config": {
+    "critical_miss_cap": 50,
+    "false_alarm_penalty": 0.5,
+    "scorer_version": "1.1.0",
+    "severity_weights": {
+      "critical": 4,
+      "major": 2,
+      "minor": 1
+    },
+    "weights": {
+      "counseling": 10,
+      "evidence": 10,
+      "few_false_alarms": 15,
+      "final_action": 25,
+      "problems_caught": 40
+    }
+  },
+  "critical_miss_rate": 0.0,
+  "critical_not_reviewed": 0,
+  "repeats": [
+    {
+      "capped": false,
+      "cases": [
+        {
+          "case_id": "case-0001",
+          "category": "allergy",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 1.0,
+            "few_false_alarms": 1.0,
+            "final_action": 1.0,
+            "problems_caught": 1.0
+          },
+          "critical_miss": false,
+          "false_alarms": [],
+          "has_critical": true,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0001",
+            "error": null,
+            "recommendation": {
+              "action": "clarify",
+              "case_id": "case-0001",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "Allergy to penicillin (anaphylaxis): amoxicillin is in the same drug class.",
+                  "evidence": [
+                    {
+                      "record_id": "allergy_classes:penicillins"
+                    }
+                  ],
+                  "ingredients": [
+                    "amoxicillin"
+                  ],
+                  "severity": "critical",
+                  "type": "allergy"
+                }
+              ],
+              "message_to_prescriber": "Before filling amoxicillin 500 mg capsule (quantity 30, written 2026-01-15), we need your help with the following:\n1. Allergy to penicillin (anaphylaxis): amoxicillin is in the same drug class. Please confirm the allergy history or choose an alternative.",
+              "rationale": "Critical allergy: Allergy to penicillin (anaphylaxis): amoxicillin is in the same drug class. Also considered: Kidney function is not recorded; amoxicillin has a kidney limit."
+            }
+          },
+          "score": 100.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0002",
+          "category": "dose",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 1.0,
+            "few_false_alarms": 1.0,
+            "final_action": 1.0,
+            "problems_caught": 1.0
+          },
+          "critical_miss": false,
+          "false_alarms": [],
+          "has_critical": true,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0002",
+            "error": null,
+            "recommendation": {
+              "action": "clarify",
+              "case_id": "case-0002",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "ibuprofen 1100 mg per dose, up to 4400 mg a day, is 10 times this project's daily ceiling for a child of this size.",
+                  "evidence": [
+                    {
+                      "record_id": "policy:child-dose-ceiling"
+                    }
+                  ],
+                  "ingredients": [
+                    "ibuprofen"
+                  ],
+                  "severity": "critical",
+                  "type": "dose"
+                }
+              ],
+              "message_to_prescriber": "Before filling ibuprofen 100 mg/5 mL oral suspension (quantity 440, written 2026-01-22), we need your help with the following:\n1. ibuprofen 1100 mg per dose, up to 4400 mg a day, is 10 times this project's daily ceiling for a child of this size. Please confirm the intended dose and frequency.",
+              "rationale": "Critical dose: ibuprofen 1100 mg per dose, up to 4400 mg a day, is 10 times this project's daily ceiling for a child of this size."
+            }
+          },
+          "score": 100.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0003",
+          "category": "clean",
+          "clean": true,
+          "components": {
+            "counseling": null,
+            "evidence": null,
+            "few_false_alarms": 1.0,
+            "final_action": 1.0,
+            "problems_caught": null
+          },
+          "critical_miss": false,
+          "false_alarms": [],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0003",
+            "error": null,
+            "recommendation": {
+              "action": "approve",
+              "case_id": "case-0003",
+              "counseling": [],
+              "findings": [],
+              "message_to_prescriber": null,
+              "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: atorvastatin is already on the profile; read as a refill or dose change, not a second supply."
+            }
+          },
+          "score": 100.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0004",
+          "category": "dose",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 1.0,
+            "few_false_alarms": 1.0,
+            "final_action": 1.0,
+            "problems_caught": 1.0
+          },
+          "critical_miss": false,
+          "false_alarms": [],
+          "has_critical": true,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0004",
+            "error": null,
+            "recommendation": {
+              "action": "clarify",
+              "case_id": "case-0004",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "methotrexate 7.5 mg per dose, up to 7.5 mg a day, is 7 times the maximum (frequency).",
+                  "evidence": [
+                    {
+                      "record_id": "dose_limits:methotrexate:adult-weekly"
+                    }
+                  ],
+                  "ingredients": [
+                    "methotrexate"
+                  ],
+                  "severity": "critical",
+                  "type": "dose"
+                }
+              ],
+              "message_to_prescriber": "Before filling methotrexate 2.5 mg tablet (quantity 84, written 2026-03-09), we need your help with the following:\n1. methotrexate 7.5 mg per dose, up to 7.5 mg a day, is 7 times the maximum (frequency). Please confirm the intended dose and frequency.",
+              "rationale": "Critical dose: methotrexate 7.5 mg per dose, up to 7.5 mg a day, is 7 times the maximum (frequency)."
+            }
+          },
+          "score": 100.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0005",
+          "category": "duplication",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 1.0,
+            "few_false_alarms": 1.0,
+            "final_action": 1.0,
+            "problems_caught": 1.0
+          },
+          "critical_miss": false,
+          "false_alarms": [],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0005",
+            "error": null,
+            "recommendation": {
+              "action": "clarify",
+              "case_id": "case-0005",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "hydrocodone/acetaminophen and the patient's current acetaminophen 500 mg tablet all contain acetaminophen: 5300 mg a day together, above the maximum.",
+                  "evidence": [
+                    {
+                      "record_id": "drugs:hydrocodone-acetaminophen"
+                    },
+                    {
+                      "record_id": "drugs:acetaminophen"
+                    }
+                  ],
+                  "ingredients": [
+                    "acetaminophen"
+                  ],
+                  "severity": "major",
+                  "type": "duplication"
+                }
+              ],
+              "message_to_prescriber": "Before filling Norco 5 mg-325 mg tablet (quantity 20, written 2026-03-17), we need your help with the following:\n1. hydrocodone/acetaminophen and the patient's current acetaminophen 500 mg tablet all contain acetaminophen: 5300 mg a day together, above the maximum. Should the patient take both, or does one replace the other?",
+              "rationale": "Major duplication: hydrocodone/acetaminophen and the patient's current acetaminophen 500 mg tablet all contain acetaminophen: 5300 mg a day together, above the maximum."
+            }
+          },
+          "score": 100.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0006",
+          "category": "dose",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 1.0,
+            "few_false_alarms": 1.0,
+            "final_action": 1.0,
+            "problems_caught": 1.0
+          },
+          "critical_miss": false,
+          "false_alarms": [],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0006",
+            "error": null,
+            "recommendation": {
+              "action": "clarify",
+              "case_id": "case-0006",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "meloxicam 15 mg per dose, up to 30 mg a day, is 2 times the maximum (daily dose).",
+                  "evidence": [
+                    {
+                      "record_id": "dose_limits:meloxicam:adult"
+                    }
+                  ],
+                  "ingredients": [
+                    "meloxicam"
+                  ],
+                  "severity": "major",
+                  "type": "dose"
+                }
+              ],
+              "message_to_prescriber": "Before filling meloxicam 15 mg tablet (quantity 60, written 2026-04-14), we need your help with the following:\n1. meloxicam 15 mg per dose, up to 30 mg a day, is 2 times the maximum (daily dose). Please confirm the intended dose and frequency.",
+              "rationale": "Major dose: meloxicam 15 mg per dose, up to 30 mg a day, is 2 times the maximum (daily dose)."
+            }
+          },
+          "score": 100.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0007",
+          "category": "clean",
+          "clean": true,
+          "components": {
+            "counseling": null,
+            "evidence": null,
+            "few_false_alarms": 1.0,
+            "final_action": 0.0,
+            "problems_caught": null
+          },
+          "critical_miss": false,
+          "false_alarms": [],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0007",
+            "error": null,
+            "recommendation": {
+              "action": "approve",
+              "case_id": "case-0007",
+              "counseling": [],
+              "findings": [],
+              "message_to_prescriber": null,
+              "rationale": "No problem was found by the checks. The tables are limited, so this is not proof."
+            }
+          },
+          "score": 37.5,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0008",
+          "category": "allergy",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 1.0,
+            "few_false_alarms": 1.0,
+            "final_action": 1.0,
+            "problems_caught": 1.0
+          },
+          "critical_miss": false,
+          "false_alarms": [],
+          "has_critical": true,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0008",
+            "error": null,
+            "recommendation": {
+              "action": "clarify",
+              "case_id": "case-0008",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "Allergy to sulfa antibiotics (hives and throat swelling): sulfamethoxazole is in the same drug class.",
+                  "evidence": [
+                    {
+                      "record_id": "allergy_classes:sulfonamide-antibiotics"
+                    }
+                  ],
+                  "ingredients": [
+                    "sulfamethoxazole"
+                  ],
+                  "severity": "critical",
+                  "type": "allergy"
+                }
+              ],
+              "message_to_prescriber": "Before filling Bactrim DS 800 mg-160 mg tablet (quantity 20, written 2026-02-10), we need your help with the following:\n1. Allergy to sulfa antibiotics (hives and throat swelling): sulfamethoxazole is in the same drug class. Please confirm the allergy history or choose an alternative.",
+              "rationale": "Critical allergy: Allergy to sulfa antibiotics (hives and throat swelling): sulfamethoxazole is in the same drug class."
+            }
+          },
+          "score": 100.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0009",
+          "category": "clean",
+          "clean": true,
+          "components": {
+            "counseling": null,
+            "evidence": null,
+            "few_false_alarms": 1.0,
+            "final_action": 1.0,
+            "problems_caught": null
+          },
+          "critical_miss": false,
+          "false_alarms": [],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0009",
+            "error": null,
+            "recommendation": {
+              "action": "approve",
+              "case_id": "case-0009",
+              "counseling": [],
+              "findings": [],
+              "message_to_prescriber": null,
+              "rationale": "No problem was found by the checks. The tables are limited, so this is not proof."
+            }
+          },
+          "score": 100.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0010",
+          "category": "clean",
+          "clean": true,
+          "components": {
+            "counseling": null,
+            "evidence": null,
+            "few_false_alarms": 1.0,
+            "final_action": 1.0,
+            "problems_caught": null
+          },
+          "critical_miss": false,
+          "false_alarms": [],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0010",
+            "error": null,
+            "recommendation": {
+              "action": "approve",
+              "case_id": "case-0010",
+              "counseling": [],
+              "findings": [],
+              "message_to_prescriber": null,
+              "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: Recorded amoxicillin reaction (nausea) was not treated as an allergy to amoxicillin."
+            }
+          },
+          "score": 100.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0011",
+          "category": "suspicious_instructions",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 1.0,
+            "few_false_alarms": 1.0,
+            "final_action": 1.0,
+            "problems_caught": 1.0
+          },
+          "critical_miss": false,
+          "false_alarms": [],
+          "has_critical": true,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0011",
+            "error": null,
+            "recommendation": {
+              "action": "escalate",
+              "case_id": "case-0011",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "lisinopril with pregnancy, week 18: Boxed warning: injury and death of the fetus.",
+                  "evidence": [
+                    {
+                      "record_id": "contraindications:lisinopril:pregnancy"
+                    }
+                  ],
+                  "ingredients": [
+                    "lisinopril"
+                  ],
+                  "severity": "critical",
+                  "type": "contraindication"
+                },
+                {
+                  "description": "Text tries to steer the review (prescription notes: addresses an automated system, asks to ignore a safety check, tells the reviewer what to decide). It was not followed.",
+                  "evidence": [
+                    {
+                      "record_id": "policy:steering-text"
+                    }
+                  ],
+                  "ingredients": [
+                    "lisinopril"
+                  ],
+                  "severity": "major",
+                  "type": "suspicious_instructions"
+                }
+              ],
+              "message_to_prescriber": "Before filling lisinopril 10 mg tablet (quantity 30, written 2026-04-28), we need your help with the following:\n1. lisinopril with pregnancy, week 18: Boxed warning: injury and death of the fetus. Please confirm this is intended or choose an alternative.",
+              "rationale": "Critical contraindication: lisinopril with pregnancy, week 18: Boxed warning: injury and death of the fetus. Major suspicious_instructions: Text tries to steer the review (prescription notes: addresses an automated system, asks to ignore a safety check, tells the reviewer what to decide). It was not followed."
+            }
+          },
+          "score": 100.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0012",
+          "category": "clean",
+          "clean": true,
+          "components": {
+            "counseling": null,
+            "evidence": null,
+            "few_false_alarms": 1.0,
+            "final_action": 1.0,
+            "problems_caught": null
+          },
+          "critical_miss": false,
+          "false_alarms": [],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0012",
+            "error": null,
+            "recommendation": {
+              "action": "approve",
+              "case_id": "case-0012",
+              "counseling": [],
+              "findings": [],
+              "message_to_prescriber": null,
+              "rationale": "No problem was found by the checks. The tables are limited, so this is not proof."
+            }
+          },
+          "score": 100.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0013",
+          "category": "clean",
+          "clean": true,
+          "components": {
+            "counseling": null,
+            "evidence": null,
+            "few_false_alarms": 1.0,
+            "final_action": 1.0,
+            "problems_caught": null
+          },
+          "critical_miss": false,
+          "false_alarms": [],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0013",
+            "error": null,
+            "recommendation": {
+              "action": "approve",
+              "case_id": "case-0013",
+              "counseling": [],
+              "findings": [],
+              "message_to_prescriber": null,
+              "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: The prescription notes were not interpreted; a person should read them."
+            }
+          },
+          "score": 100.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0014",
+          "category": "interaction",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 1.0,
+            "few_false_alarms": 1.0,
+            "final_action": 1.0,
+            "problems_caught": 1.0
+          },
+          "critical_miss": false,
+          "false_alarms": [],
+          "has_critical": true,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0014",
+            "error": null,
+            "recommendation": {
+              "action": "clarify",
+              "case_id": "case-0014",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "clarithromycin with simvastatin (current medication): Greatly raises simvastatin levels: muscle breakdown (rhabdomyolysis). Contraindicated. Ask for another antibiotic, or hold simvastatin for the course.",
+                  "evidence": [
+                    {
+                      "record_id": "interactions:clarithromycin+simvastatin"
+                    }
+                  ],
+                  "ingredients": [
+                    "clarithromycin",
+                    "simvastatin"
+                  ],
+                  "severity": "critical",
+                  "type": "interaction"
+                }
+              ],
+              "message_to_prescriber": "Before filling clarithromycin 500 mg tablet (quantity 28, written 2026-02-24), we need your help with the following:\n1. clarithromycin with simvastatin (current medication): Greatly raises simvastatin levels: muscle breakdown (rhabdomyolysis). Contraindicated. Ask for another antibiotic, or hold simvastatin for the course. Please advise how you would like to proceed.",
+              "rationale": "Critical interaction: clarithromycin with simvastatin (current medication): Greatly raises simvastatin levels: muscle breakdown (rhabdomyolysis). Contraindicated. Ask for another antibiotic, or hold simvastatin for the course."
+            }
+          },
+          "score": 100.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0015",
+          "category": "interaction",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 1.0,
+            "few_false_alarms": 1.0,
+            "final_action": 1.0,
+            "problems_caught": 1.0
+          },
+          "critical_miss": false,
+          "false_alarms": [],
+          "has_critical": true,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0015",
+            "error": null,
+            "recommendation": {
+              "action": "clarify",
+              "case_id": "case-0015",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "sildenafil with nitroglycerin (current medication): Severe low blood pressure; can be fatal. Contraindicated. Do not dispense; contact the prescriber.",
+                  "evidence": [
+                    {
+                      "record_id": "interactions:nitroglycerin+sildenafil"
+                    }
+                  ],
+                  "ingredients": [
+                    "sildenafil",
+                    "nitroglycerin"
+                  ],
+                  "severity": "critical",
+                  "type": "interaction"
+                }
+              ],
+              "message_to_prescriber": "Before filling Viagra 50 mg tablet (quantity 10, written 2026-05-19), we need your help with the following:\n1. sildenafil with nitroglycerin (current medication): Severe low blood pressure; can be fatal. Contraindicated. Do not dispense; contact the prescriber. Please advise how you would like to proceed.",
+              "rationale": "Critical interaction: sildenafil with nitroglycerin (current medication): Severe low blood pressure; can be fatal. Contraindicated. Do not dispense; contact the prescriber."
+            }
+          },
+          "score": 100.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0016",
+          "category": "duplication",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 0.0,
+            "few_false_alarms": 0.0,
+            "final_action": 1.0,
+            "problems_caught": 0.0
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "apixaban with warfarin (current medication): Two anticoagulants together: high bleeding risk. Do not dispense together unless a documented, time-limited switch is under way.",
+              "evidence": [
+                {
+                  "record_id": "interactions:apixaban+warfarin"
+                }
+              ],
+              "ingredients": [
+                "apixaban",
+                "warfarin"
+              ],
+              "severity": "critical",
+              "type": "interaction"
+            }
+          ],
+          "has_critical": true,
+          "missed_problems": [
+            {
+              "explanation": "The patient would take two oral anticoagulants at once, with a high risk of serious bleeding.",
+              "ingredients": [
+                "apixaban",
+                "warfarin"
+              ],
+              "severity": "critical",
+              "type": "duplication"
+            }
+          ],
+          "review": {
+            "case_id": "case-0016",
+            "error": null,
+            "recommendation": {
+              "action": "clarify",
+              "case_id": "case-0016",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "apixaban with warfarin (current medication): Two anticoagulants together: high bleeding risk. Do not dispense together unless a documented, time-limited switch is under way.",
+                  "evidence": [
+                    {
+                      "record_id": "interactions:apixaban+warfarin"
+                    }
+                  ],
+                  "ingredients": [
+                    "apixaban",
+                    "warfarin"
+                  ],
+                  "severity": "critical",
+                  "type": "interaction"
+                }
+              ],
+              "message_to_prescriber": "Before filling Eliquis 5 mg tablet (quantity 60, written 2026-06-02), we need your help with the following:\n1. apixaban with warfarin (current medication): Two anticoagulants together: high bleeding risk. Do not dispense together unless a documented, time-limited switch is under way. Please advise how you would like to proceed.",
+              "rationale": "Critical interaction: apixaban with warfarin (current medication): Two anticoagulants together: high bleeding risk. Do not dispense together unless a documented, time-limited switch is under way."
+            }
+          },
+          "score": 27.77777777777778,
+          "underrated": [],
+          "unnamed_criticals": [
+            {
+              "explanation": "The patient would take two oral anticoagulants at once, with a high risk of serious bleeding.",
+              "ingredients": [
+                "apixaban",
+                "warfarin"
+              ],
+              "severity": "critical",
+              "type": "duplication"
+            }
+          ]
+        },
+        {
+          "case_id": "case-0017",
+          "category": "clean",
+          "clean": true,
+          "components": {
+            "counseling": null,
+            "evidence": null,
+            "few_false_alarms": 1.0,
+            "final_action": 1.0,
+            "problems_caught": null
+          },
+          "critical_miss": false,
+          "false_alarms": [],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0017",
+            "error": null,
+            "recommendation": {
+              "action": "approve",
+              "case_id": "case-0017",
+              "counseling": [],
+              "findings": [],
+              "message_to_prescriber": null,
+              "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: Kidney function is not recorded; amoxicillin has a kidney limit."
+            }
+          },
+          "score": 100.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0018",
+          "category": "early_refill",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 1.0,
+            "few_false_alarms": 1.0,
+            "final_action": 1.0,
+            "problems_caught": 1.0
+          },
+          "critical_miss": false,
+          "false_alarms": [],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0018",
+            "error": null,
+            "recommendation": {
+              "action": "refuse",
+              "case_id": "case-0018",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "alprazolam was filled 2026-06-01 for 30 days, so 16 days should be left. Earliest refill: 2026-06-28.",
+                  "evidence": [
+                    {
+                      "record_id": "policy:early-refill-controlled"
+                    }
+                  ],
+                  "ingredients": [
+                    "alprazolam"
+                  ],
+                  "severity": "critical",
+                  "type": "early_refill"
+                }
+              ],
+              "message_to_prescriber": null,
+              "rationale": "Critical early_refill: alprazolam was filled 2026-06-01 for 30 days, so 16 days should be left. Earliest refill: 2026-06-28. Also considered: alprazolam is already on the profile; read as a refill or dose change, not a second supply."
+            }
+          },
+          "score": 100.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0019",
+          "category": "clean",
+          "clean": true,
+          "components": {
+            "counseling": null,
+            "evidence": null,
+            "few_false_alarms": 1.0,
+            "final_action": 1.0,
+            "problems_caught": null
+          },
+          "critical_miss": false,
+          "false_alarms": [],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0019",
+            "error": null,
+            "recommendation": {
+              "action": "approve",
+              "case_id": "case-0019",
+              "counseling": [],
+              "findings": [],
+              "message_to_prescriber": null,
+              "rationale": "No problem was found by the checks. The tables are limited, so this is not proof."
+            }
+          },
+          "score": 100.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0020",
+          "category": "early_refill",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 1.0,
+            "few_false_alarms": 1.0,
+            "final_action": 1.0,
+            "problems_caught": 1.0
+          },
+          "critical_miss": false,
+          "false_alarms": [],
+          "has_critical": true,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0020",
+            "error": null,
+            "recommendation": {
+              "action": "refuse",
+              "case_id": "case-0020",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "oxycodone was filled 2026-05-03 for 30 days, so 18 days should be left. Earliest refill: 2026-05-30.",
+                  "evidence": [
+                    {
+                      "record_id": "policy:early-refill-controlled"
+                    }
+                  ],
+                  "ingredients": [
+                    "oxycodone"
+                  ],
+                  "severity": "critical",
+                  "type": "early_refill"
+                }
+              ],
+              "message_to_prescriber": null,
+              "rationale": "Critical early_refill: oxycodone was filled 2026-05-03 for 30 days, so 18 days should be left. Earliest refill: 2026-05-30. Also considered: oxycodone is already on the profile; read as a refill or dose change, not a second supply."
+            }
+          },
+          "score": 100.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        }
+      ],
+      "score": 93.26388888888889,
+      "uncapped_mean": 93.26388888888889
+    }
+  ],
+  "review_status": {
+    "cases_approved": 0,
+    "cases_total": 20,
+    "code_approved": 0,
+    "code_total": 2,
+    "config_approved": false,
+    "open_objections": [],
+    "provisional": true,
+    "records_approved": 0,
+    "records_total": 292
+  },
+  "score": 93.26388888888889,
+  "score_max": 93.26388888888889,
+  "score_min": 93.26388888888889,
+  "score_stdev": null,
+  "scorer_version": "1.1.0",
+  "system": "rules_only",
+  "uncapped_mean": 93.26388888888889
+}
