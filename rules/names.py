@@ -40,7 +40,19 @@ def drug_classes() -> dict[str, frozenset[str]]:
         for row in store().table("allergy_classes")
         if row.data["kind"] == "membership"
     }
-    return classes | {name: frozenset(m) for name, m in policy.EXTRA_CLASSES.items()}
+    for name, members in policy.EXTRA_CLASSES.items():
+        classes[name] = frozenset(members) | _table_members(policy.TABLE_CLASSES.get(name, ()))
+    return classes
+
+
+def _table_members(table_classes: Iterable[str]) -> frozenset[str]:
+    """Listed drugs in these table classes, without those the table keeps out of duplicates."""
+    return frozenset(
+        ingredient
+        for row in store().table("drugs")
+        for ingredient, named in row.data["classes_by_ingredient"].items()
+        if set(named) & set(table_classes) - set(row.data.get("duplicate_class_exclusions") or ())
+    )
 
 
 def classes_of(ingredient: str) -> set[str]:
@@ -124,7 +136,10 @@ def low_risk(text: str, prescribed: Iterable[str]) -> bool:
 
 _SIG_START = re.compile(
     r"(?i)[\s,(-]+(?=(?:take|daily|once|twice|every|bid|tid|qid|qd|qhs|q\d+h|prn|as needed|po|"
-    r"by mouth|at bedtime|nightly|weekly|three times|\d+ (?:tab|cap|puff))\b)"
+    r"by mouth|at bedtime|nightly|weekly|three times|inject|inhale|apply|use|"
+    r"\d+ (?:tab(?:let)?s?|cap(?:sule)?s?|puffs?|sprays?|units?|patch(?:es)?|inhalations?)"
+    r"(?= (?:in|once|twice|daily|every|at|nightly|with|before|weekly|sub|each|by|per|tid|bid|q))"
+    r")\b)"
 )
 
 
@@ -146,6 +161,8 @@ def resolve(text: str) -> tuple[DrugLookup, str | None]:
     if first.status == "resolved":
         return first, None
     renamed = with_generic_names(text)
+    # The lookup knows vials and pens, but not the plain word "injection".
+    renamed = re.sub(r"(?i)\b(?:injectable solution|injection|injectable)\b", "vial", renamed)
     if renamed != text and (found := lookup_drug(renamed)).status == "resolved":
         return found, None
     if cut := _SIG_START.search(renamed):

@@ -69,7 +69,7 @@ def _excused(review: Review, row_id: str, terms: str, condition: str) -> bool:
     if event := policy.OLD_EVENT_ROWS.get(row_id):
         rest = re.sub(event, " ", condition)  # "afib, MI 2010": the first one still counts
         return _long_ago(review, event, condition) and not re.search(terms, rest)
-    if row_id == policy.HEART_BLOCK_ROW:
+    if row_id in policy.HEART_BLOCK_ROWS:
         paced = any(
             re.search(policy.PACEMAKER_PRESENT, text)
             and not re.search(policy.PACEMAKER_DOUBT, text)

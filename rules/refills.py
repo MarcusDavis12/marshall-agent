@@ -5,7 +5,7 @@ from datetime import date
 
 from core.schemas import Finding, FindingType
 from rules import policy
-from rules.amounts import amounts
+from rules.amounts import amounts, counts_units
 from rules.context import Review, make_finding, unverifiable
 from tools import calc_days_supply, calc_refill_timing
 from tools.store import policy as policy_record
@@ -73,6 +73,8 @@ def _dose_changed(review: Review, med, fill) -> bool:
         return True
     steps = amounts(review.rx).steps
     daily = steps[0].daily_units if len(steps) == 1 else None
+    if not counts_units(med) or (med.lookup.unit == "mL" and daily and fill.quantity < daily):
+        return False  # "1" is an inhaler or a bottle, not a day's supply
     return daily is not None and daily > 1.25 * fill.quantity / fill.days_supply
 
 

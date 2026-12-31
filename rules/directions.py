@@ -12,7 +12,7 @@ from typing import Literal
 from core.schemas import Strict
 from rules import policy
 
-Unit = Literal["solid", "mL", "puff"]
+Unit = Literal["solid", "mL", "puff", "spray", "patch", "injection", "units", "mEq"]
 
 
 class Phase(Strict):
@@ -92,7 +92,8 @@ HOURS = r"(?:hours?|hrs?|h)"
 MINUTES = r"(?:minutes?|mins?)"
 SOLID = (
     r"(?:(?:chewable|oral|sublingual|sl|er|xr|dr|ec|extended[- ]release|delayed[- ]release) )*"
-    r"(?:tablets?|tabs?|caplets?|capsules?|caps?|pills?|softgels?|gelcaps?|chewables?)"
+    r"(?:tablets?|tabs?|caplets?|capsules?|caps?|pills?|softgels?|gelcaps?|chewables?|inserts?"
+    r"|suppository|suppositories)"
 )
 UNITS = {
     SOLID: ("solid", 1.0),
@@ -100,6 +101,11 @@ UNITS = {
     r"(?:teaspoons?(?:fuls?)?|tsps?)": ("mL", 5.0),
     r"(?:tablespoons?(?:fuls?)?|tbsps?)": ("mL", 15.0),
     r"(?:puffs?|inhalations?)": ("puff", 1.0),
+    r"sprays?": ("spray", 1.0),
+    r"patch(?:es)?": ("patch", 1.0),
+    r"(?:(?:pre-?filled )?(?:pens?|syringes?)|auto-?injectors?|injections?)": ("injection", 1.0),
+    r"(?:(?:international )?units?|iu)": ("units", 1.0),  # insulin and vitamin D
+    r"(?:meq|milliequivalents?)": ("mEq", 1.0),
     r"same": (None, 1.0),  # our own marker for a bare number
 }
 ANY_UNIT = "|".join(UNITS)
@@ -121,11 +127,17 @@ ROUTES = {
     "inhalation": r"by inhalation|(?:in)?to (?:the )?lungs|via (?:the )?inhaler|by inhaler",
     "vaginal": r"vaginally|(?:in)?to (?:the )?vagina",
     "rectal": r"rectally|(?:in)?to (?:the )?rectum",
-    "topical": r"topically|to (?:the )?(?:affected )?(?:skin|areas?)(?: of skin)?",
-    "nasal": r"(?:in(?:to)?|to) (?:each|both|the) nostrils?|intranasally|nasally",
+    "topical": r"topically|(?:on)?to (?:the |a |your )?(?:(?:clean|dry|intact|hairless|affected"
+    r"|left|right|upper|lower|outer|painful)[, ]*(?:and )?)*"
+    r"(?:skin|areas?|arms?|chest|abdomen|buttocks?|hips?|back|shoulders?|knees?|hands?|elbows?"
+    r"|ankles?|foot|feet|wrists?|joints?)(?: of (?:the )?skin)?",
+    "nasal": r"(?:(?:in(?:to)?|to|up|per) )?(?:(?:each|both|the|every|1|left|right|per) )+nostrils?"
+    r"|(?:in(?:to)?|to) (?:the |your )?(?:nostrils|nose)|intranasally|nasally",
     "ear": r"(?:in(?:to)?|to) (?:each |both |the |affected |left |right )+ears?",
     "eye": r"(?:in(?:to)?|to) (?:each |both |the |affected |left |right )+eyes?",
-    "injection": r"subcutaneously|intramuscularly|intravenously|im|iv|subq|sc",
+    "subcutaneous": r"subcutaneous(?:ly)?|sub-?q|sub-?cut|sc|sq"
+    r"|(?:under|beneath|into) (?:the |your )?skin",
+    "injection": r"intramuscular(?:ly)?|intravenously|im|iv|(?:in)?to (?:the |a )?muscle",
 }
 
 # Phrases that do not change how much is taken or how often. Each is matched whole.
@@ -136,6 +148,9 @@ FILLERS = [
     rf"(?:at least )?{RANGE} {HOURS} before (?:or|and) {RANGE} {HOURS} after (?:meals|food|eating)",
     rf"(?:at least )?{RANGE} (?:{HOURS}|{MINUTES}) (?:before|after) (?:food|eating)",
     r"between meals|12 hours apart",
+    r"(?:diluted|dissolved|mixed) (?:in|with) (?:a glass of )?(?:water|juice|water or juice)",
+    rf"(?:(?:about |approximately )?{NUM} {MINUTES} )?after (?:the )?same meal"
+    r"(?: (?:each|every) day)?",
     r"not (?:relieved|controlled) (?:by|with) [a-z /]+?(?=[ ]*(?:,|$))",
     r"swallow(?:ed)? whole",
     r"(?:do not|don't) (?:crush|chew|split|break|cut|open)"
@@ -149,6 +164,15 @@ FILLERS = [
     r"at (?:about |around )?the same time(?: (?:each|every) (?:day|evening|morning))?",
     r"(?:and )?rinse (?:your )?mouth(?: with water)?(?: and spit)?(?: after(?: each)? use)?",
     r"while awake|around the clock|atc",
+    r"(?:and )?rotat(?:e|ing) (?:the )?(?:application |injection )?sites?(?: (?:each|every) time)?",
+    r"(?:and )?remove (?:the )?(?:old|previous|used) (?:1|patch)",
+    r"(?:in|into) (?:the |your )?(?:abdomen|thigh|stomach|belly|upper arm)"
+    r"(?:(?:,| or|, or) (?:the )?(?:abdomen|thigh|stomach|belly|upper arm))*",
+    r"(?:via|with|using|by|in) (?:the |a )?(?:handihaler|respimat|diskus)(?: device| inhaler)?",
+    r"(?:and )?(?:do not lie down|(?:remain|stay|sit or stand) upright|sit or stand)"
+    rf"(?: for)?(?: at least)?(?: {NUM} {MINUTES})?(?: after(?:wards)?(?: taking)?)?",
+    rf"(?:(?:at least )?{NUM} {MINUTES} )?before (?:the )?(?:first|1st) "
+    r"(?:food|meal|food or drink)(?: of the day)?",
     r"avoid (?:alcohol|driving|sunlight|sun exposure|grapefruit(?: juice)?)",
     r"discard (?:the )?(?:rest|remainder|unused portion)",
     r"(?:if [a-z ]*?(?:relief|pain|persists)[a-z0-9 ]*)?[ ,]*call 911[a-z0-9 ]*",
@@ -170,7 +194,7 @@ DOSE_WORDS = frozenset(
 WORD = r"[a-z][a-z'/-]*(?!\w)"
 HARMLESS = frozenset(
     "take give use inhale place dissolve chew swallow let administer patient child to the a an of "
-    "with in at on and by please only inhaled".split()
+    "with in at on and by please only inhaled inject apply spray change replace new insert".split()
 )
 
 
@@ -208,7 +232,11 @@ def _normalize(text: str) -> str:
     # "1/2 of a 5 mg tablet" -> "0.5 5 mg tablet", which names the tablet's strength.
     s = re.sub(rf"\bhalf (?=(?:of )?(?:an? |the )?{NUM} ?-?(?:{MG_UNIT})\b)", "0.5 ", s)
     s = re.sub(rf"({NUM}) of (?:an? |the |1 )?(?={NUM} ?-?(?:{MG_UNIT}) {SOLID})", r"\1 ", s)
-    s = re.sub(rf"\ban? (?={ANY_UNIT}\b)", "1 ", s)
+    s = re.sub(rf"\ban? (?=(?:{ANY_UNIT})\b)", "1 ", s)
+    s = re.sub(r"\bapply (?:the |new )*(?=patch\b)", "apply 1 ", s)
+    s = re.sub(r"\bsub[- ]?(q|cut)\b\.?", r"sub\1", s)
+    # "Inhale 2 inhalations of the contents of 1 capsule" is one capsule.
+    s = re.sub(rf"(?:{NUM} (?:oral )?inhalations of )?(?:the )?(?:powder )?contents of ", "", s)
     s = re.sub(r"[.;:](?!\d)", " , ", s)
     s = re.sub(r"[()]", " ", s)
     s = re.sub(r"\bonce\b", "1 times", s)
@@ -559,8 +587,15 @@ def _parse(raw: str) -> dict:
     prn = bool(re.search(r"\bprn\b", text.text)) or event
 
     found = {name for name, pattern in ROUTES.items() if text.pull(pattern)}
-    if re.search(r"\binhale\b|\binhalations?\b|\bpuffs?\b", text.text):
+    both_nostrils = re.search(r"\bnostril", _normalize(raw)) and not re.search(
+        r"\b(?:in|into|to) (?:1|(?:the )?(?:left|right)) nostril\b", _normalize(raw)
+    )
+    if re.search(r"\binhale\b|\binhalations?\b|\bpuffs?\b", text.text) and "nasal" not in found:
         found.add("inhalation")
+    if re.search(r"\binject\b", text.text) and "injection" not in found:
+        found.add("subcutaneous")
+    if re.search(r"\bpatch", text.text):
+        found = found - {"topical"} | {"transdermal"}
     if len(found - {"oral"} if "inhalation" in found else found) > 1:
         raise _NotParsed("the directions give more than one route")
     route = next(iter(found - {"oral"}), None) or next(iter(found), None)
@@ -583,6 +618,15 @@ def _parse(raw: str) -> dict:
     steps = re.split(r"\bthen\b|\bfollowed by\b", text.text)
     for step in steps:
         as_needed_step = "prn" in step.split()
+        later = re.fullmatch(
+            rf"\s*(?:take )?({NUM}) ({SOLID}) {RANGE} {HOURS} (?:later|after(?: the)? first dose)"
+            r"[\s,]*(?:for 1 dose|1 times)?[\s,]*",
+            step,
+        )
+        if later and len(phases) == 1 and phases[0].units and phases[0].unit == "solid":
+            if phases[0].doses_per_day is None or phases[0].one_time:  # a gout flare: 2, then 1
+                phases = [_one_more(phases[0], float(later[1]))]
+                continue
         step = _Text(step)
         _pull_reasons(step)
         if len(steps) > 1 and step.leftover() in ("", "stop"):
@@ -604,7 +648,33 @@ def _parse(raw: str) -> dict:
         phases += parsed
     if not phases:
         raise _NotParsed("no dose amount is written")
+    if both_nostrils:
+        if caps.units:
+            raise _NotParsed("the limit does not say whether it is for one nostril or both")
+        phases = [_doubled(p) for p in phases]
     return dict(phases=phases, route=route, prn=prn, max_daily_mg=caps.mg)
+
+
+def _one_more(first: Phase, units: float) -> Phase:
+    """The first dose and a second one hours later, on one day."""
+    return Phase(
+        units=max(first.units, units),
+        units_min=min(first.units, units),
+        unit=first.unit,
+        stated_mg=first.stated_mg,
+        tablet_mg=first.tablet_mg,
+        doses_per_day=2,
+        doses_per_day_min=1,
+        daily_units=first.units + units,
+        days=1.0,
+    )
+
+
+def _doubled(phase: Phase) -> Phase:
+    """ "2 sprays in each nostril" is four sprays."""
+    fields = ("units", "units_min", "daily_units")
+    twice = {f: 2 * v if (v := getattr(phase, f)) else v for f in fields}
+    return phase.model_copy(update=twice)
 
 
 def _in_sequence(parts: list[str], parsed: list[Phase]) -> bool:

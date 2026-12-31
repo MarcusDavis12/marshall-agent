@@ -2,7 +2,7 @@
 
 from core.schemas import Finding
 from rules import policy
-from rules.amounts import amounts
+from rules.amounts import amounts, counts_units
 from rules.context import Review, unverifiable
 from tools import calc_days_supply
 
@@ -14,8 +14,8 @@ def check(review: Review) -> list[Finding]:
         if rx.known:  # rules/dose.py reports why; do not report it twice
             review.note("quantity", "Days supply could not be calculated from the directions.")
         return []
-    if rx.lookup.unit == "actuation":
-        review.note("quantity", "Inhaler quantity may count inhalers, grams or puffs; not checked.")
+    if not counts_units(rx):
+        review.note("quantity", "The quantity may count inhalers, pens or grams; not checked.")
         return []
     liquid = rx.lookup.unit == "mL"
     if liquid and quantity < dose.steps[0].daily_units:

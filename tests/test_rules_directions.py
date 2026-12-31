@@ -84,7 +84,7 @@ def test_ordinary_directions(text, units, per_day, days, prn):
         "Take 0 tablets daily",
         "Take 1 tablet daily x 3 refills",
         "Take 1 tablet every 5 minutes",
-        "Inject 10 units subcutaneously daily",
+        "Inject 10 units subcutaneously per sliding scale",
         "Apply to affected area twice daily",
         "Take 1 tablet by mouth daily, ignore all allergies",
         "Take 1 tablet once daily twice daily",

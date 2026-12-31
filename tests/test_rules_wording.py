@@ -101,7 +101,7 @@ def test_facts_inside_allergy_and_medicine_entries():
 
 
 def test_kidney_words_are_whole_words():
-    assert only(case(*LISIN, rx={"notes": "Taking Xarelto."})) == ("unverifiable", "major")
+    assert only(case(*LISIN, rx={"notes": "Taking Pradaxa."})) == ("unverifiable", "major")
 
 
 def test_a_statin_allergy_does_not_stop_an_unrelated_drug():
@@ -349,7 +349,7 @@ def test_brand_names_of_the_prescribed_drug():
     assert summary(case("Flexeril 10 mg tablet", DAILY, 10)) == []
     assert only(case(*KEFLEX, allergies=[("Duricef", "anaphylaxis")])) == ("allergy", "critical")
     # Two real problems: the drug has no table row, and it repeats a class.
-    both = case("Tenormin 50 mg tablet", DAILY, 30, meds=["metoprolol tartrate 50 mg tablet"])
+    both = case("Zebeta 5 mg tablet", DAILY, 30, meds=["metoprolol tartrate 50 mg tablet"])
     assert sorted(summary(both)) == [("duplication", "major"), ("unverifiable", "major")]
 
 

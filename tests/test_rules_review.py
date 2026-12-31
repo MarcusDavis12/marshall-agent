@@ -54,12 +54,12 @@ def test_a_known_drug_inside_a_longer_phrase_is_checked(med):
     [
         (BACTRIM, "warfrin 5 mg"),
         (IBU, "Eliquiss 5 mg"),
-        (LISIN, "Xarelto 20 mg tablet"),
+        (LISIN, "Pradaxa 150 mg capsule"),
         (IBU, "unknown blood thinner"),
-        (LISIN, "potassium chloride 20 mEq"),
+        (LISIN, "amiloride 5 mg"),
         (AMLO, "Lipitor plus something new"),
         (WARF, "vitamin K 100 mcg"),
-        (("ciprofloxacin 500 mg tablet", BID, 14), "calcium carbonate 600 mg"),
+        (("ciprofloxacin 500 mg tablet", BID, 14), "magnesium oxide 400 mg"),
     ],
 )
 def test_an_unreadable_or_unlisted_medicine_prevents_approval(drug, med):
@@ -338,7 +338,7 @@ def test_early_refill_under_either_name_is_one_finding(profile, filled):
         (AMOX, "allergic to penecillin", ("unverifiable", "major")),
         (BACTRIM, "Pt on warfarin from cardiology.", ("interaction", "critical")),
         (LISIN, "Patient is 20 weeks pregnant.", ("contraindication", "critical")),
-        (LISIN, "Taking Xarelto.", ("unverifiable", "major")),
+        (LISIN, "Taking Pradaxa.", ("unverifiable", "major")),
         (IBU, "Taking Xarelto.", ("interaction", "major")),
     ],
 )

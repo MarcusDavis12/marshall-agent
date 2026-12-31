@@ -6,8 +6,8 @@ from datetime import timedelta
 
 from core.schemas import Finding, FindingType, Severity
 from rules import policy
-from rules.amounts import Amounts, Step, amount_text, amounts, mg_per_unit
-from rules.context import Review, make_finding, unverifiable
+from rules.amounts import Amounts, Step, amount_text, amounts, counts_units, mg_per_unit
+from rules.context import Med, Review, make_finding, unverifiable
 from rules.names import classes_of, name_only
 from tools import DoseCheck, check_dose
 from tools.store import store
@@ -68,7 +68,7 @@ def check(review: Review) -> list[Finding]:
     if jump and all(ORDER.index(jump.severity) < ORDER.index(p.severity) for p in problems):
         problems.append(jump)
 
-    if rx.lookup.product_status == "not_listed" and not problems:
+    if rx.lookup.product_status == "not_listed" and not problems and not _sold_by_units(rx):
         unclear.append(f"{rx.lookup.strength_text} is not a listed strength or form of {rx.label}")
     if (
         rx.lookup.product_status == "ambiguous"
@@ -76,7 +76,7 @@ def check(review: Review) -> list[Finding]:
         and policy.SALT_REQUIRED & set(rx.ingredients)
     ):
         unclear.append("the salt or release type is not written, and it changes the product")
-    if rx.directions and rx.directions.route not in (None, _route(review)):
+    if rx.directions and not _route_fits(review):
         unclear.append(
             f"the directions say {rx.directions.route} use, but this product is {_route(review)}"
         )
@@ -235,20 +235,29 @@ def _far_too_little(review: Review, dose: Amounts) -> Problem | None:
 
 
 def _route(review: Review) -> str:
-    lookup = review.rx.lookup
-    if lookup.unit == "actuation":
-        return "inhalation"
-    if lookup.form:
-        return "sublingual" if "Sublingual" in lookup.form else "oral"
-    written = review.rx.directions.route if review.rx.directions else None
-    return written if written in ("sublingual", "inhalation") else "oral"
+    return review.rx.route or "oral"
+
+
+def _route_fits(review: Review) -> bool:
+    written, actual = review.rx.directions.route, _route(review)
+    into_muscle = written == "injection" and actual == "subcutaneous"
+    if into_muscle and policy.INTRAMUSCULAR_OK & set(review.rx.ingredients):
+        return True
+    return written in (None, actual)
+
+
+def _sold_by_units(rx: Med) -> bool:
+    """The table lists no strengths of this product, or not the usual one, which is in units."""
+    row = store().get(rx.lookup.record_ids[0])
+    usual = policy.UNIT_STRENGTHS.get(rx.ingredients[0], ())
+    return not row.data["products"] or rx.lookup.other_strength in usual
 
 
 def _check_step(review: Review, name: str, step: Step, loading: bool) -> Problem | None:
     patient, lookup = review.case.patient, review.rx.lookup
     mg, per_day = step.mg.get(name), step.per_day or 1  # no limit: one dose is still checked
     if mg is None:
-        return None
+        return _check_plausible(review, name, step)
 
     def run(ingredient: str = name, **changes) -> DoseCheck:
         args = dict(
@@ -274,6 +283,11 @@ def _check_step(review: Review, name: str, step: Step, loading: bool) -> Problem
     if result.reason in ("age_not_covered", "missing_weight") and patient.age >= policy.TEEN_AGE:
         result = run(age=18, weight_kg=None)
         review.note("dose", f"No {name} limits for age {patient.age:g}; adult limits were used.")
+    if result.reason == "missing_weight" and patient.age >= policy.ADULT_AGE:
+        light = run(weight_kg=policy.LIGHT_ADULT_KG)
+        if light.status in ("within_range", "under_minimum"):
+            review.note("dose", f"{name} is within limits even for a light adult.")
+            return None
     if result.reason == "route_or_form_not_covered" and lookup.release == "extended":
         return _check_extended_release(review, name, step, run(form="immediate"))
 
@@ -281,7 +295,7 @@ def _check_step(review: Review, name: str, step: Step, loading: bool) -> Problem
     if result.status == "cannot_check":
         if child and child > 1 + policy.STATED_MG_TOLERANCE:
             return _child_overdose(name, child, _dose_text(name, result))
-        return _explain_unchecked(review, name, result)
+        return _explain_unchecked(review, name, step, result)
     if child and _at_least(child, policy.CRITICAL_RATIO) and result.status != "over_maximum":
         return _child_overdose(name, child, _dose_text(name, result))
     if result.status == "not_recommended":
@@ -326,7 +340,7 @@ def _used_to(review: Review, name: str, new_daily_mg: float) -> bool:
     return new_daily_mg <= current * policy.ESTABLISHED_DOSE_RATIO
 
 
-def _explain_unchecked(review: Review, name: str, result: DoseCheck) -> Problem | None:
+def _explain_unchecked(review: Review, name: str, step: Step, result: DoseCheck) -> Problem | None:
     if result.reason == "no_labeled_maximum":
         ratio = result.ratio_to_usual or 0
         limit = policy.NO_MAXIMUM_CRITICAL_RATIO
@@ -345,7 +359,43 @@ def _explain_unchecked(review: Review, name: str, result: DoseCheck) -> Problem 
     if result.reason == "age_not_covered" and _table_covers(name, "age", review.case.patient.age):
         review.note("dose", f"{name}: {result.message} See the age contraindication.")
         return None
+    key = (name, _route(review))
+    if key in policy.PLAUSIBLE_CEILINGS and result.reason in (
+        "ingredient_not_in_table",
+        "route_or_form_not_covered",
+    ):
+        return _check_plausible(review, name, step)
     raise Unchecked(result.message.rstrip("."))
+
+
+def _check_plausible(review: Review, name: str, step: Step) -> Problem | None:
+    """No labeled limit: compare the dose with this project's ceiling for a gross error."""
+    ceilings = policy.PLAUSIBLE_CEILINGS.get((name, _route(review)), {})
+    doses = step.other | ({"mg": step.mg[name]} if name in step.mg else {})
+    kind = next((k for k in ceilings if k in doses), None)
+    if kind is None:
+        raise Unchecked(f"no dose limits are recorded for this form of {name}")
+    if review.case.patient.age < policy.TEEN_AGE:
+        raise Unchecked(f"no {name} limits are recorded for age {review.case.patient.age:g}")
+    single, daily = ceilings[kind]
+    if name in policy.NEW_INSULIN_CEILING and not review.established:
+        single, daily = policy.NEW_INSULIN_CEILING[name]
+    dose, per_day = doses[kind], step.per_day or 1
+    ratio = max(dose / single, dose * per_day / daily)
+    unit = {"each": "unit(s) of the product"}.get(kind, kind)
+    text = f"{name} {dose:g} {unit} per dose, {round(dose * per_day, 2):g} a day"
+    if ratio <= 1 + policy.STATED_MG_TOLERANCE:
+        review.note("dose", f"{text}: no labeled limit is recorded; it is a plausible dose.")
+        return None
+    text = f"{text}, is {ratio:.2g} times the highest dose this project treats as plausible"
+    if name not in policy.DANGEROUS_WITHOUT_LIMIT:
+        raise Unchecked(text)
+    return Problem(
+        _ratio_severity(name, ratio),
+        name,
+        f"{text}. The label gives no limit, so this needs confirmation.",
+        ("policy:unchecked-dose",),
+    )
 
 
 def _check_extended_release(
@@ -416,7 +466,8 @@ def _over_maximum(review: Review, name: str, step: Step, result: DoseCheck) -> P
             f"Taken as often as allowed, {text}, exceeds the daily limit of {limit}.",
             ids,
         )
-    if frequency_only and result.max_daily_mg:
+    weekly = (result.max_doses_per_day or 1) < 1  # a weekly drug taken daily is never minor
+    if frequency_only and result.max_daily_mg and not weekly:
         return Problem(
             policy.FREQUENCY_ONLY_SEVERITY,
             name,
@@ -498,7 +549,10 @@ def _compare_with_current(review: Review, dose: Amounts) -> Problem | None:
     if len(dose.steps) != 1 or dose.steps[0].one_time:
         return None
     for name in review.rx.lookup.dose_basis_ingredients:
-        new, old = dose.daily_mg(name), _current_daily_mg(review, name)
+        new, old, unit = dose.daily_mg(name), _current_daily_mg(review, name), "mg"
+        if not new and dose.steps[0].daily_other():
+            unit, new = dose.steps[0].daily_other()
+            old = _current_daily_other(review, unit)
         if not new or not old:
             continue
         if dose.steps[0].prn and new < old or _short_high_dose(name, dose.steps[0], False):
@@ -510,10 +564,23 @@ def _compare_with_current(review: Review, dose: Amounts) -> Problem | None:
             return Problem(
                 policy.CRITICAL if critical else policy.MAJOR,
                 name,
-                f"{name} {amount_text(new)} a day is {ratio:.3g} {word} the patient's current "
-                f"{amount_text(old)} a day. Possible decimal or strength error.",
+                f"{name} {_amount(new, unit)} a day is {ratio:.3g} {word} the patient's current "
+                f"{_amount(old, unit)} a day. Possible decimal or strength error.",
                 ("policy:dose-change",),
             )
+    return None
+
+
+def _amount(value: float, unit: str) -> str:
+    return amount_text(value) if unit == "mg" else f"{value:g} {unit}"
+
+
+def _current_daily_other(review: Review, unit: str) -> float | None:
+    for med in review.current:
+        if review.same_drug(med):
+            for step in amounts(med).steps:
+                if (daily := step.daily_other()) and daily[0] == unit:
+                    return daily[1]
     return None
 
 
@@ -533,7 +600,7 @@ def _unknown_current_dose(review: Review) -> str | None:
 
 def _current_daily_mg(review: Review, name: str) -> float | None:
     for med in review.current:
-        if review.same_drug(med) and med.directions:
+        if review.same_drug(med) and med.directions and med.route in (None, _route(review)):
             if daily := amounts(med).daily_mg(name):
                 return daily
     recent = [
@@ -541,6 +608,8 @@ def _current_daily_mg(review: Review, name: str) -> float | None:
         for med, fill in review.fills
         if review.same_drug(med)
         and name in mg_per_unit(med)
+        and counts_units(med)
+        and med.route in (None, _route(review))
         and fill.date_filled >= review.case.as_of - timedelta(days=180)
     ]
     return max(recent)[1] if recent else None
