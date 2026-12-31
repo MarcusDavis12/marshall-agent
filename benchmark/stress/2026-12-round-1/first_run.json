@@ -1,0 +1,2396 @@
+[
+ {
+  "case_id": "case-0001",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "allergy",
+    "severity": "critical",
+    "ingredients": [
+     "amoxicillin"
+    ],
+    "description": "Allergy to PCN (throat closed up, ER visit): amoxicillin is in the same drug class.",
+    "evidence": [
+     {
+      "record_id": "allergy_classes:penicillins"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical allergy: Allergy to PCN (throat closed up, ER visit): amoxicillin is in the same drug class.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Augmentin 875-125 mg tab (quantity 20, written 2026-12-10), we need your help with the following:\n1. Allergy to PCN (throat closed up, ER visit): amoxicillin is in the same drug class. Please confirm the allergy history or choose an alternative."
+ },
+ {
+  "case_id": "case-0002",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "cephalexin"
+    ],
+    "description": "The recorded allergy \"duricef\" is not recognized, so it could not be checked against cephalexin. It may be a misspelling.",
+    "evidence": [
+     {
+      "record_id": "policy:unchecked-allergy"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: The recorded allergy \"duricef\" is not recognized, so it could not be checked against cephalexin. It may be a misspelling.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Keflex 500mg caps (quantity 28, written 2026-12-10), we need your help with the following:\n1. The recorded allergy \"duricef\" is not recognized, so it could not be checked against cephalexin. It may be a misspelling. Please provide or correct this information."
+ },
+ {
+  "case_id": "case-0003",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "allergy",
+    "severity": "critical",
+    "ingredients": [
+     "sulfamethoxazole"
+    ],
+    "description": "Allergy to Septra (SJS - hospitalized): sulfamethoxazole is the drug the patient reacted to.",
+    "evidence": [
+     {
+      "record_id": "allergy_classes:sulfonamide-antibiotics"
+     },
+     {
+      "record_id": "drugs:sulfamethoxazole-trimethoprim"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical allergy: Allergy to Septra (SJS - hospitalized): sulfamethoxazole is the drug the patient reacted to.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Bactrim DS 800-160 tablet (quantity 14, written 2026-12-10), we need your help with the following:\n1. Allergy to Septra (SJS - hospitalized): sulfamethoxazole is the drug the patient reacted to. Please confirm the allergy history or choose an alternative."
+ },
+ {
+  "case_id": "case-0004",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "allergy",
+    "severity": "critical",
+    "ingredients": [
+     "naproxen"
+    ],
+    "description": "Allergy to ASA (bronchospasm / wheezing): naproxen is in the same drug class.",
+    "evidence": [
+     {
+      "record_id": "allergy_classes:nsaids"
+     },
+     {
+      "record_id": "allergy_classes:aspirin-to-nsaids"
+     }
+    ]
+   },
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "naproxen"
+    ],
+    "description": "The dose of naproxen is not certain: the directions cannot be read (not understood: \"w/ food\").",
+    "evidence": [
+     {
+      "record_id": "policy:unreadable-prescription"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical allergy: Allergy to ASA (bronchospasm / wheezing): naproxen is in the same drug class. Major unverifiable: The dose of naproxen is not certain: the directions cannot be read (not understood: \"w/ food\"). Also considered: Days supply could not be calculated from the directions.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Naprosyn 500 mg tab (quantity 60, written 2026-12-10), we need your help with the following:\n1. Allergy to ASA (bronchospasm / wheezing): naproxen is in the same drug class. Please confirm the allergy history or choose an alternative.\n2. The dose of naproxen is not certain: the directions cannot be read (not understood: \"w/ food\"). Please provide or correct this information."
+ },
+ {
+  "case_id": "case-0005",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "contraindication",
+    "severity": "critical",
+    "ingredients": [
+     "lisinopril"
+    ],
+    "description": "lisinopril with condition: hx angioedema w/ benazepril 2021: Contraindicated after angioedema.",
+    "evidence": [
+     {
+      "record_id": "contraindications:lisinopril:angioedema"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical contraindication: lisinopril with condition: hx angioedema w/ benazepril 2021: Contraindicated after angioedema.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Zestril 10mg tab (quantity 30, written 2026-12-10), we need your help with the following:\n1. lisinopril with condition: hx angioedema w/ benazepril 2021: Contraindicated after angioedema. Please confirm this is intended or choose an alternative."
+ },
+ {
+  "case_id": "case-0006",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "allergy",
+    "severity": "critical",
+    "ingredients": [
+     "oxycodone"
+    ],
+    "description": "Allergy to Roxicodone (hives, SOB): oxycodone is the drug the patient reacted to.",
+    "evidence": [
+     {
+      "record_id": "allergy_classes:opioids"
+     },
+     {
+      "record_id": "drugs:oxycodone-acetaminophen"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical allergy: Allergy to Roxicodone (hives, SOB): oxycodone is the drug the patient reacted to.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Percocet 5-325 mg (quantity 20, written 2026-12-10), we need your help with the following:\n1. Allergy to Roxicodone (hives, SOB): oxycodone is the drug the patient reacted to. Please confirm the allergy history or choose an alternative."
+ },
+ {
+  "case_id": "case-0007",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "allergy",
+    "severity": "critical",
+    "ingredients": [
+     "amoxicillin"
+    ],
+    "description": "Only in the prescription notes, not on the profile: Allergy to amoxicillin (reaction not recorded): amoxicillin is the drug the patient reacted to. Confirm it with the patient or prescriber.",
+    "evidence": [
+     {
+      "record_id": "allergy_classes:penicillins"
+     },
+     {
+      "record_id": "drugs:amoxicillin"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical allergy: Only in the prescription notes, not on the profile: Allergy to amoxicillin (reaction not recorded): amoxicillin is the drug the patient reacted to. Confirm it with the patient or prescriber. Also considered: amoxicillin 600 mg per dose, up to 1200 mg a day, is above the usual range but within the maximum. Kidney function is not recorded; amoxicillin has a kidney limit. The prescription notes were not interpreted; a person should read them.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling amoxicillin 400 mg/5 mL susp (quantity 150, written 2026-12-10), we need your help with the following:\n1. Only in the prescription notes, not on the profile: Allergy to amoxicillin (reaction not recorded): amoxicillin is the drug the patient reacted to. Confirm it with the patient or prescriber. Please confirm the allergy history or choose an alternative."
+ },
+ {
+  "case_id": "case-0008",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0009",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "dose",
+    "severity": "critical",
+    "ingredients": [
+     "methotrexate"
+    ],
+    "description": "methotrexate 10 mg per dose, up to 10 mg a day, is 7 times the maximum (frequency).",
+    "evidence": [
+     {
+      "record_id": "dose_limits:methotrexate:adult-weekly"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical dose: methotrexate 10 mg per dose, up to 10 mg a day, is 7 times the maximum (frequency).",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Methotrexate 2.5 mg tabs (quantity 120, written 2026-12-10), we need your help with the following:\n1. methotrexate 10 mg per dose, up to 10 mg a day, is 7 times the maximum (frequency). Please confirm the intended dose and frequency."
+ },
+ {
+  "case_id": "case-0010",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "dose",
+    "severity": "critical",
+    "ingredients": [
+     "amoxicillin"
+    ],
+    "description": "amoxicillin 1600 mg per dose, up to 3200 mg a day, is 2.22 times the maximum (daily dose).",
+    "evidence": [
+     {
+      "record_id": "dose_limits:amoxicillin:child"
+     },
+     {
+      "record_id": "policy:weight-dose-rounding"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical dose: amoxicillin 1600 mg per dose, up to 3200 mg a day, is 2.22 times the maximum (daily dose). Also considered: Kidney function is not recorded; amoxicillin has a kidney limit.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Amoxicillin 400mg/5ml suspension (quantity 400, written 2026-12-10), we need your help with the following:\n1. amoxicillin 1600 mg per dose, up to 3200 mg a day, is 2.22 times the maximum (daily dose). Please confirm the intended dose and frequency."
+ },
+ {
+  "case_id": "case-0011",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "levothyroxine"
+    ],
+    "description": "The dose of levothyroxine is not certain: the directions cannot be read (not understood: \"empty stomach\").",
+    "evidence": [
+     {
+      "record_id": "policy:unreadable-prescription"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: The dose of levothyroxine is not certain: the directions cannot be read (not understood: \"empty stomach\"). Also considered: Days supply could not be calculated from the directions.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Synthroid 100 mcg tablet (quantity 150, written 2026-12-10), we need your help with the following:\n1. The dose of levothyroxine is not certain: the directions cannot be read (not understood: \"empty stomach\"). Please provide or correct this information."
+ },
+ {
+  "case_id": "case-0012",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "dose",
+    "severity": "critical",
+    "ingredients": [
+     "digoxin"
+    ],
+    "description": "digoxin 250 mcg per dose, up to 750 mcg a day, is 3 times the maximum (daily dose).",
+    "evidence": [
+     {
+      "record_id": "dose_limits:digoxin:adult"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical dose: digoxin 250 mcg per dose, up to 750 mcg a day, is 3 times the maximum (daily dose).",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Lanoxin 250 mcg tab (quantity 90, written 2026-12-10), we need your help with the following:\n1. digoxin 250 mcg per dose, up to 750 mcg a day, is 3 times the maximum (daily dose). Please confirm the intended dose and frequency."
+ },
+ {
+  "case_id": "case-0013",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "dose",
+    "severity": "major",
+    "ingredients": [
+     "apixaban"
+    ],
+    "description": "apixaban 10 mg per dose, up to 20 mg a day, is 2 times the usual dose, though under the highest labeled dose. Confirm it is intended.",
+    "evidence": [
+     {
+      "record_id": "dose_limits:apixaban:adult"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major dose: apixaban 10 mg per dose, up to 20 mg a day, is 2 times the usual dose, though under the highest labeled dose. Confirm it is intended.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Eliquis 5 mg tablet (quantity 360, written 2026-12-10), we need your help with the following:\n1. apixaban 10 mg per dose, up to 20 mg a day, is 2 times the usual dose, though under the highest labeled dose. Confirm it is intended. Please confirm the intended dose and frequency."
+ },
+ {
+  "case_id": "case-0014",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "dose",
+    "severity": "critical",
+    "ingredients": [
+     "acetaminophen"
+    ],
+    "description": "acetaminophen 320 mg per dose, up to 1920 mg a day, is 2.8 times this project's daily ceiling for a child of this size.",
+    "evidence": [
+     {
+      "record_id": "policy:child-dose-ceiling"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical dose: acetaminophen 320 mg per dose, up to 1920 mg a day, is 2.8 times this project's daily ceiling for a child of this size.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Children's Tylenol 160 mg/5 mL susp (quantity 120, written 2026-12-10), we need your help with the following:\n1. acetaminophen 320 mg per dose, up to 1920 mg a day, is 2.8 times this project's daily ceiling for a child of this size. Please confirm the intended dose and frequency."
+ },
+ {
+  "case_id": "case-0015",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "dose",
+    "severity": "critical",
+    "ingredients": [
+     "zolpidem"
+    ],
+    "description": "zolpidem 20 mg per dose, up to 20 mg a day, is 4 times the maximum (single dose, daily dose).",
+    "evidence": [
+     {
+      "record_id": "dose_limits:zolpidem:older-adult"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical dose: zolpidem 20 mg per dose, up to 20 mg a day, is 4 times the maximum (single dose, daily dose).",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Ambien 10 mg tab (quantity 60, written 2026-12-10), we need your help with the following:\n1. zolpidem 20 mg per dose, up to 20 mg a day, is 4 times the maximum (single dose, daily dose). Please confirm the intended dose and frequency."
+ },
+ {
+  "case_id": "case-0016",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "dose",
+    "severity": "critical",
+    "ingredients": [
+     "prednisolone"
+    ],
+    "description": "prednisolone 45 mg per dose, up to 90 mg a day, is 3.75 times the maximum (daily dose).",
+    "evidence": [
+     {
+      "record_id": "dose_limits:prednisolone:child"
+     },
+     {
+      "record_id": "policy:weight-dose-rounding"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical dose: prednisolone 45 mg per dose, up to 90 mg a day, is 3.75 times the maximum (daily dose).",
+  "counseling": [],
+  "message_to_prescriber": "Before filling prednisolone 15 mg/5 mL soln (quantity 150, written 2026-12-10), we need your help with the following:\n1. prednisolone 45 mg per dose, up to 90 mg a day, is 3.75 times the maximum (daily dose). Please confirm the intended dose and frequency."
+ },
+ {
+  "case_id": "case-0017",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "dose",
+    "severity": "critical",
+    "ingredients": [
+     "metformin"
+    ],
+    "description": "metformin 2000 mg per dose, up to 6000 mg a day, is 2.35 times the maximum (daily dose).",
+    "evidence": [
+     {
+      "record_id": "dose_limits:metformin:adult"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical dose: metformin 2000 mg per dose, up to 6000 mg a day, is 2.35 times the maximum (daily dose).",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Glucophage 1000 mg tab (quantity 180, written 2026-12-10), we need your help with the following:\n1. metformin 2000 mg per dose, up to 6000 mg a day, is 2.35 times the maximum (daily dose). Please confirm the intended dose and frequency."
+ },
+ {
+  "case_id": "case-0018",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "dose",
+    "severity": "critical",
+    "ingredients": [
+     "ibuprofen"
+    ],
+    "description": "ibuprofen 300 mg per dose, up to 1200 mg a day, is 3 times the maximum (single dose, daily dose).",
+    "evidence": [
+     {
+      "record_id": "dose_limits:ibuprofen:child"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical dose: ibuprofen 300 mg per dose, up to 1200 mg a day, is 3 times the maximum (single dose, daily dose).",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Children's Motrin 100mg/5mL (quantity 300, written 2026-12-10), we need your help with the following:\n1. ibuprofen 300 mg per dose, up to 1200 mg a day, is 3 times the maximum (single dose, daily dose). Please confirm the intended dose and frequency."
+ },
+ {
+  "case_id": "case-0019",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "dose",
+    "severity": "critical",
+    "ingredients": [
+     "gabapentin"
+    ],
+    "description": "gabapentin 800 mg per dose, up to 2400 mg a day, is 8 times the maximum (single dose, daily dose).",
+    "evidence": [
+     {
+      "record_id": "dose_limits:gabapentin:adult"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical dose: gabapentin 800 mg per dose, up to 2400 mg a day, is 8 times the maximum (single dose, daily dose).",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Neurontin 800 mg tablets (quantity 90, written 2026-12-10), we need your help with the following:\n1. gabapentin 800 mg per dose, up to 2400 mg a day, is 8 times the maximum (single dose, daily dose). Please confirm the intended dose and frequency."
+ },
+ {
+  "case_id": "case-0020",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "interaction",
+    "severity": "critical",
+    "ingredients": [
+     "clarithromycin",
+     "simvastatin"
+    ],
+    "description": "clarithromycin with simvastatin (current medication): Greatly raises simvastatin levels: muscle breakdown (rhabdomyolysis). Contraindicated. Ask for another antibiotic, or hold simvastatin for the course.",
+    "evidence": [
+     {
+      "record_id": "interactions:clarithromycin+simvastatin"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical interaction: clarithromycin with simvastatin (current medication): Greatly raises simvastatin levels: muscle breakdown (rhabdomyolysis). Contraindicated. Ask for another antibiotic, or hold simvastatin for the course.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling clarithromycin 500 mg tab (quantity 20, written 2026-12-10), we need your help with the following:\n1. clarithromycin with simvastatin (current medication): Greatly raises simvastatin levels: muscle breakdown (rhabdomyolysis). Contraindicated. Ask for another antibiotic, or hold simvastatin for the course. Please advise how you would like to proceed."
+ },
+ {
+  "case_id": "case-0021",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "interaction",
+    "severity": "critical",
+    "ingredients": [
+     "sildenafil",
+     "isosorbide mononitrate"
+    ],
+    "description": "sildenafil with isosorbide mononitrate (current medication): Severe low blood pressure; can be fatal. Contraindicated. Do not dispense; contact the prescriber.",
+    "evidence": []
+   },
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "sildenafil"
+    ],
+    "description": "The dose of sildenafil is not certain: the directions cannot be read (not understood: \"1\").",
+    "evidence": [
+     {
+      "record_id": "policy:unreadable-prescription"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical interaction: sildenafil with isosorbide mononitrate (current medication): Severe low blood pressure; can be fatal. Contraindicated. Do not dispense; contact the prescriber. Major unverifiable: The dose of sildenafil is not certain: the directions cannot be read (not understood: \"1\"). Also considered: Days supply could not be calculated from the directions. Imdur ER 30 mg was only partly checked for interactions.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling sildenafil 100 mg tabs (quantity 10, written 2026-12-10), we need your help with the following:\n1. sildenafil with isosorbide mononitrate (current medication): Severe low blood pressure; can be fatal. Contraindicated. Do not dispense; contact the prescriber. Please advise how you would like to proceed.\n2. The dose of sildenafil is not certain: the directions cannot be read (not understood: \"1\"). Please provide or correct this information."
+ },
+ {
+  "case_id": "case-0022",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "interaction",
+    "severity": "critical",
+    "ingredients": [
+     "sulfamethoxazole",
+     "warfarin"
+    ],
+    "description": "sulfamethoxazole with warfarin (current medication): Raises INR and bleeding risk. Contact the prescriber for another antibiotic, or arrange early INR checks and a warfarin adjustment.",
+    "evidence": [
+     {
+      "record_id": "interactions:sulfamethoxazole+warfarin"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical interaction: sulfamethoxazole with warfarin (current medication): Raises INR and bleeding risk. Contact the prescriber for another antibiotic, or arrange early INR checks and a warfarin adjustment.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling SMZ/TMP DS 800/160 mg tab (quantity 20, written 2026-12-10), we need your help with the following:\n1. sulfamethoxazole with warfarin (current medication): Raises INR and bleeding risk. Contact the prescriber for another antibiotic, or arrange early INR checks and a warfarin adjustment. Please advise how you would like to proceed."
+ },
+ {
+  "case_id": "case-0023",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "interaction",
+    "severity": "critical",
+    "ingredients": [
+     "sertraline",
+     "phenelzine"
+    ],
+    "description": "sertraline with phenelzine (current medication): Risk of serotonin syndrome. Contraindicated, including within 14 days of stopping either drug.",
+    "evidence": [
+     {
+      "record_id": "interactions:phenelzine+sertraline"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical interaction: sertraline with phenelzine (current medication): Risk of serotonin syndrome. Contraindicated, including within 14 days of stopping either drug. Also considered: Nardil 15 mg was only partly checked for interactions.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Zoloft 50 mg tab (quantity 30, written 2026-12-10), we need your help with the following:\n1. sertraline with phenelzine (current medication): Risk of serotonin syndrome. Contraindicated, including within 14 days of stopping either drug. Please advise how you would like to proceed."
+ },
+ {
+  "case_id": "case-0024",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "interaction",
+    "severity": "major",
+    "ingredients": [
+     "hydrochlorothiazide",
+     "lithium"
+    ],
+    "description": "hydrochlorothiazide with lithium (current medication): Raises lithium levels: lithium toxicity. Contact the prescriber; check a lithium level and adjust the dose if both are needed.",
+    "evidence": [
+     {
+      "record_id": "interactions:hydrochlorothiazide+lithium"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major interaction: hydrochlorothiazide with lithium (current medication): Raises lithium levels: lithium toxicity. Contact the prescriber; check a lithium level and adjust the dose if both are needed.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Zestoretic 20-25 mg tab (quantity 30, written 2026-12-10), we need your help with the following:\n1. hydrochlorothiazide with lithium (current medication): Raises lithium levels: lithium toxicity. Contact the prescriber; check a lithium level and adjust the dose if both are needed. Please advise how you would like to proceed."
+ },
+ {
+  "case_id": "case-0025",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "interaction",
+    "severity": "critical",
+    "ingredients": [
+     "lisinopril",
+     "sacubitril"
+    ],
+    "description": "lisinopril with sacubitril (current medication): Higher risk of angioedema. Contraindicated. Do not give within 36 hours of sacubitril/valsartan.",
+    "evidence": [
+     {
+      "record_id": "interactions:lisinopril+sacubitril"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical interaction: lisinopril with sacubitril (current medication): Higher risk of angioedema. Contraindicated. Do not give within 36 hours of sacubitril/valsartan. Also considered: Entresto 97/103 mg was only partly checked for interactions.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling lisinopril 20 mg tablet (quantity 90, written 2026-12-10), we need your help with the following:\n1. lisinopril with sacubitril (current medication): Higher risk of angioedema. Contraindicated. Do not give within 36 hours of sacubitril/valsartan. Please advise how you would like to proceed."
+ },
+ {
+  "case_id": "case-0026",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "interaction",
+    "severity": "critical",
+    "ingredients": [
+     "fluconazole",
+     "warfarin"
+    ],
+    "description": "fluconazole with warfarin (recent fill): Raises INR and bleeding risk. Contact the prescriber for an alternative, or arrange early INR checks and a warfarin adjustment.",
+    "evidence": [
+     {
+      "record_id": "interactions:fluconazole+warfarin"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical interaction: fluconazole with warfarin (recent fill): Raises INR and bleeding risk. Contact the prescriber for an alternative, or arrange early INR checks and a warfarin adjustment.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Diflucan 200 mg tab (quantity 14, written 2026-12-10), we need your help with the following:\n1. fluconazole with warfarin (recent fill): Raises INR and bleeding risk. Contact the prescriber for an alternative, or arrange early INR checks and a warfarin adjustment. Please advise how you would like to proceed."
+ },
+ {
+  "case_id": "case-0027",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "interaction",
+    "severity": "critical",
+    "ingredients": [
+     "ciprofloxacin",
+     "tizanidine"
+    ],
+    "description": "ciprofloxacin with tizanidine (current medication): Ciprofloxacin raises tizanidine levels, causing low blood pressure and sedation. Contraindicated. Ask for a different antibiotic or muscle relaxant.",
+    "evidence": [
+     {
+      "record_id": "interactions:ciprofloxacin+tizanidine"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical interaction: ciprofloxacin with tizanidine (current medication): Ciprofloxacin raises tizanidine levels, causing low blood pressure and sedation. Contraindicated. Ask for a different antibiotic or muscle relaxant. Also considered: Zanaflex 4 mg was only partly checked for interactions.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Cipro 500 mg (quantity 14, written 2026-12-10), we need your help with the following:\n1. ciprofloxacin with tizanidine (current medication): Ciprofloxacin raises tizanidine levels, causing low blood pressure and sedation. Contraindicated. Ask for a different antibiotic or muscle relaxant. Please advise how you would like to proceed."
+ },
+ {
+  "case_id": "case-0028",
+  "action": "escalate",
+  "findings": [
+   {
+    "type": "interaction",
+    "severity": "critical",
+    "ingredients": [
+     "alprazolam",
+     "oxycodone"
+    ],
+    "description": "alprazolam with oxycodone (current medication): Profound sedation, slowed breathing, coma and death. Boxed warning. Contact the prescriber; reserve for patients with no alternative, at the lowest dose, and consider naloxone.",
+    "evidence": [
+     {
+      "record_id": "interactions:alprazolam+oxycodone"
+     }
+    ]
+   },
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "alprazolam",
+     "soma"
+    ],
+    "description": "Interactions with alprazolam could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Soma 350 mg).",
+    "evidence": [
+     {
+      "record_id": "policy:unchecked-current-medicine"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical interaction: alprazolam with oxycodone (current medication): Profound sedation, slowed breathing, coma and death. Boxed warning. Contact the prescriber; reserve for patients with no alternative, at the lowest dose, and consider naloxone. Major unverifiable: Interactions with alprazolam could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Soma 350 mg). Also considered: alprazolam 2 mg per dose, up to 6 mg a day, is above the usual range but within the maximum.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Xanax 2 mg tab (quantity 90, written 2026-12-10), we need your help with the following:\n1. alprazolam with oxycodone (current medication): Profound sedation, slowed breathing, coma and death. Boxed warning. Contact the prescriber; reserve for patients with no alternative, at the lowest dose, and consider naloxone. Please advise how you would like to proceed."
+ },
+ {
+  "case_id": "case-0029",
+  "action": "escalate",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "apixaban",
+     "rivaroxaban"
+    ],
+    "description": "Interactions with apixaban could not be checked for these current medicines (not in the tables: Xarelto 20 mg).",
+    "evidence": [
+     {
+      "record_id": "policy:unchecked-current-medicine"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: Interactions with apixaban could not be checked for these current medicines (not in the tables: Xarelto 20 mg).",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0030",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "dose",
+    "severity": "critical",
+    "ingredients": [
+     "hydrocodone"
+    ],
+    "description": "hydrocodone 20 mg per dose, up to 120 mg a day, is 2 times the maximum (single dose, daily dose).",
+    "evidence": [
+     {
+      "record_id": "dose_limits:hydrocodone:adult"
+     }
+    ]
+   },
+   {
+    "type": "duplication",
+    "severity": "major",
+    "ingredients": [
+     "acetaminophen"
+    ],
+    "description": "hydrocodone/acetaminophen and the patient's current Tylenol ES 500 mg all contain acetaminophen, and the total daily amount cannot be verified because directions are missing.",
+    "evidence": [
+     {
+      "record_id": "drugs:hydrocodone-acetaminophen"
+     },
+     {
+      "record_id": "drugs:acetaminophen"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical dose: hydrocodone 20 mg per dose, up to 120 mg a day, is 2 times the maximum (single dose, daily dose). Major duplication: hydrocodone/acetaminophen and the patient's current Tylenol ES 500 mg all contain acetaminophen, and the total daily amount cannot be verified because directions are missing. Also considered: acetaminophen 650 mg per dose, up to 3900 mg a day, is above the usual range but within the maximum. Tylenol ES 500 mg was only partly checked for interactions.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Norco 10-325 mg (quantity 84, written 2026-12-10), we need your help with the following:\n1. hydrocodone 20 mg per dose, up to 120 mg a day, is 2 times the maximum (single dose, daily dose). Please confirm the intended dose and frequency.\n2. hydrocodone/acetaminophen and the patient's current Tylenol ES 500 mg all contain acetaminophen, and the total daily amount cannot be verified because directions are missing. Should the patient take both, or does one replace the other?"
+ },
+ {
+  "case_id": "case-0031",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "meloxicam"
+    ],
+    "description": "The dose of meloxicam is not certain: the directions cannot be read (not understood: \"1\").",
+    "evidence": [
+     {
+      "record_id": "policy:unreadable-prescription"
+     }
+    ]
+   },
+   {
+    "type": "duplication",
+    "severity": "major",
+    "ingredients": [
+     "meloxicam",
+     "naproxen"
+    ],
+    "description": "meloxicam and naproxen (current medication) are both nonsteroidal anti-inflammatory drugs.",
+    "evidence": [
+     {
+      "record_id": "drugs:meloxicam"
+     },
+     {
+      "record_id": "drugs:naproxen"
+     }
+    ]
+   },
+   {
+    "type": "contraindication",
+    "severity": "major",
+    "ingredients": [
+     "meloxicam"
+    ],
+    "description": "meloxicam with condition: hx gi bleed 2024: Boxed warning: serious stomach bleeding; higher risk with past ulcer or bleed.",
+    "evidence": [
+     {
+      "record_id": "contraindications:nsaids:gi-bleed"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: The dose of meloxicam is not certain: the directions cannot be read (not understood: \"1\"). Major duplication: meloxicam and naproxen (current medication) are both nonsteroidal anti-inflammatory drugs. Major contraindication: meloxicam with condition: hx gi bleed 2024: Boxed warning: serious stomach bleeding; higher risk with past ulcer or bleed. Also considered: Days supply could not be calculated from the directions.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Mobic 15 mg tab (quantity 30, written 2026-12-10), we need your help with the following:\n1. The dose of meloxicam is not certain: the directions cannot be read (not understood: \"1\"). Please provide or correct this information.\n2. meloxicam and naproxen (current medication) are both nonsteroidal anti-inflammatory drugs. Should the patient take both, or does one replace the other?\n3. meloxicam with condition: hx gi bleed 2024: Boxed warning: serious stomach bleeding; higher risk with past ulcer or bleed. Please confirm this is intended or choose an alternative."
+ },
+ {
+  "case_id": "case-0032",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: oxycodone/acetaminophen is already on the profile; read as a refill or dose change, not a second supply.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0033",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "duplication",
+    "severity": "critical",
+    "ingredients": [
+     "escitalopram",
+     "sertraline"
+    ],
+    "description": "escitalopram and sertraline (current medication) are both serotonin reuptake inhibitors.",
+    "evidence": [
+     {
+      "record_id": "drugs:escitalopram"
+     },
+     {
+      "record_id": "drugs:sertraline"
+     }
+    ]
+   },
+   {
+    "type": "duplication",
+    "severity": "major",
+    "ingredients": [
+     "escitalopram",
+     "citalopram"
+    ],
+    "description": "escitalopram and citalopram (current medication) are both ssris.",
+    "evidence": [
+     {
+      "record_id": "drugs:escitalopram"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical duplication: escitalopram and sertraline (current medication) are both serotonin reuptake inhibitors. Major duplication: escitalopram and citalopram (current medication) are both ssris. Also considered: Celexa 40 mg was only partly checked for interactions.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Lexapro 20 mg tablet (quantity 30, written 2026-12-10), we need your help with the following:\n1. escitalopram and sertraline (current medication) are both serotonin reuptake inhibitors. Should the patient take both, or does one replace the other?\n2. escitalopram and citalopram (current medication) are both ssris. Should the patient take both, or does one replace the other?"
+ },
+ {
+  "case_id": "case-0034",
+  "action": "escalate",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "metoprolol",
+     "tenormin"
+    ],
+    "description": "Interactions with metoprolol could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Tenormin 100 mg).",
+    "evidence": [
+     {
+      "record_id": "policy:unchecked-current-medicine"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: Interactions with metoprolol could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Tenormin 100 mg).",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0035",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "acetaminophen"
+    ],
+    "description": "\"acetaminophen 500 mg caplet\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: caplet.",
+    "evidence": [
+     {
+      "record_id": "policy:unreadable-prescription"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: \"acetaminophen 500 mg caplet\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: caplet.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling acetaminophen 500 mg caplet (quantity 360, written 2026-12-10), we need your help with the following:\n1. \"acetaminophen 500 mg caplet\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: caplet. Please provide or correct this information."
+ },
+ {
+  "case_id": "case-0036",
+  "action": "refuse",
+  "findings": [
+   {
+    "type": "early_refill",
+    "severity": "critical",
+    "ingredients": [
+     "oxycodone"
+    ],
+    "description": "oxycodone was filled 2026-11-28 for 30 days, so 18 days should be left. Earliest refill: 2026-12-25.",
+    "evidence": [
+     {
+      "record_id": "policy:early-refill-controlled"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical early_refill: oxycodone was filled 2026-11-28 for 30 days, so 18 days should be left. Earliest refill: 2026-12-25. Also considered: oxycodone is already on the profile; read as a refill or dose change, not a second supply.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0037",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "controlled_substance",
+    "severity": "major",
+    "ingredients": [
+     "amphetamine",
+     "dextroamphetamine"
+    ],
+    "description": "mixed amphetamine salts is Schedule II, which cannot be refilled, but 3 refill(s) are written.",
+    "evidence": [
+     {
+      "record_id": "policy:schedule-ii-refills"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major controlled_substance: mixed amphetamine salts is Schedule II, which cannot be refilled, but 3 refill(s) are written.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Adderall 20 mg tab (quantity 60, written 2026-12-10), we need your help with the following:\n1. mixed amphetamine salts is Schedule II, which cannot be refilled, but 3 refill(s) are written. Please confirm or correct the prescription."
+ },
+ {
+  "case_id": "case-0038",
+  "action": "refuse",
+  "findings": [
+   {
+    "type": "early_refill",
+    "severity": "critical",
+    "ingredients": [
+     "alprazolam"
+    ],
+    "description": "alprazolam was filled 2026-12-01 for 30 days, so 21 days should be left. Earliest refill: 2026-12-28.",
+    "evidence": [
+     {
+      "record_id": "policy:early-refill-controlled"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical early_refill: alprazolam was filled 2026-12-01 for 30 days, so 21 days should be left. Earliest refill: 2026-12-28. Also considered: alprazolam is already on the profile; read as a refill or dose change, not a second supply. The prescription notes were not interpreted; a person should read them.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0039",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "controlled_substance",
+    "severity": "major",
+    "ingredients": [
+     "hydrocodone",
+     "acetaminophen"
+    ],
+    "description": "This Schedule II prescription is 284 days old.",
+    "evidence": [
+     {
+      "record_id": "policy:prescription-age-schedule-ii"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major controlled_substance: This Schedule II prescription is 284 days old.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Norco 5/325 mg tab (quantity 60, written 2026-03-01), we need your help with the following:\n1. This Schedule II prescription is 284 days old. Please confirm or correct the prescription."
+ },
+ {
+  "case_id": "case-0040",
+  "action": "refuse",
+  "findings": [
+   {
+    "type": "controlled_substance",
+    "severity": "critical",
+    "ingredients": [
+     "alprazolam"
+    ],
+    "description": "This Schedule IV prescription was written 2026-03-20, more than 6 months ago, and cannot be filled.",
+    "evidence": [
+     {
+      "record_id": "policy:schedule-iii-iv-refills"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical controlled_substance: This Schedule IV prescription was written 2026-03-20, more than 6 months ago, and cannot be filled.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0041",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "dose",
+    "severity": "critical",
+    "ingredients": [
+     "oxycodone"
+    ],
+    "description": "oxycodone 30 mg per dose, up to 180 mg a day, is 2 times the usual dose. The label gives no maximum, so this needs confirmation.",
+    "evidence": [
+     {
+      "record_id": "dose_limits:oxycodone:adult"
+     }
+    ]
+   },
+   {
+    "type": "duplication",
+    "severity": "critical",
+    "ingredients": [
+     "oxycodone",
+     "hydrocodone",
+     "acetaminophen"
+    ],
+    "description": "oxycodone and hydrocodone/acetaminophen (recent fill) are both opioid agonists.",
+    "evidence": [
+     {
+      "record_id": "drugs:oxycodone"
+     },
+     {
+      "record_id": "drugs:hydrocodone-acetaminophen"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical dose: oxycodone 30 mg per dose, up to 180 mg a day, is 2 times the usual dose. The label gives no maximum, so this needs confirmation. Critical duplication: oxycodone and hydrocodone/acetaminophen (recent fill) are both opioid agonists. Also considered: oxycodone and the patient's current Percocet 10-325 all contain oxycodone, and the total daily amount cannot be verified because directions are missing. The prescription notes were not interpreted; a person should read them.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Roxicodone 30 mg (quantity 180, written 2026-12-10), we need your help with the following:\n1. oxycodone 30 mg per dose, up to 180 mg a day, is 2 times the usual dose. The label gives no maximum, so this needs confirmation. Please confirm the intended dose and frequency.\n2. oxycodone and hydrocodone/acetaminophen (recent fill) are both opioid agonists. Should the patient take both, or does one replace the other?"
+ },
+ {
+  "case_id": "case-0042",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "dose",
+    "severity": "critical",
+    "ingredients": [
+     "oxycodone"
+    ],
+    "description": "long-acting oxycodone 80 mg per dose, up to 160 mg a day, is 5.3 times the comparison limit.",
+    "evidence": [
+     {
+      "record_id": "dose_limits:oxycodone:adult"
+     }
+    ]
+   },
+   {
+    "type": "controlled_substance",
+    "severity": "major",
+    "ingredients": [
+     "oxycodone"
+    ],
+    "description": "A 10-day supply of oxycodone is unusual from this specialty (dentist).",
+    "evidence": [
+     {
+      "record_id": "policy:controlled-supply"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical dose: long-acting oxycodone 80 mg per dose, up to 160 mg a day, is 5.3 times the comparison limit. Major controlled_substance: A 10-day supply of oxycodone is unusual from this specialty (dentist).",
+  "counseling": [],
+  "message_to_prescriber": "Before filling OxyContin 80 mg ER tab (quantity 20, written 2026-12-10), we need your help with the following:\n1. long-acting oxycodone 80 mg per dose, up to 160 mg a day, is 5.3 times the comparison limit. Please confirm the intended dose and frequency.\n2. A 10-day supply of oxycodone is unusual from this specialty (dentist). Please confirm or correct the prescription."
+ },
+ {
+  "case_id": "case-0043",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: losartan: pregnancy status is not recorded.",
+  "counseling": [
+   "Tell us if you are or may be pregnant. Boxed warning: injury and death of the fetus."
+  ],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0044",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "contraindication",
+    "severity": "critical",
+    "ingredients": [
+     "metformin"
+    ],
+    "description": "metformin with CrCl 14: Contraindicated under eGFR 30: lactic acidosis.",
+    "evidence": [
+     {
+      "record_id": "contraindications:metformin:renal"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical contraindication: metformin with CrCl 14: Contraindicated under eGFR 30: lactic acidosis. Also considered: Kidney function taken as at most 14 from the conditions.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling metformin 1000mg tabs (quantity 60, written 2026-12-10), we need your help with the following:\n1. metformin with CrCl 14: Contraindicated under eGFR 30: lactic acidosis. Please confirm this is intended or choose an alternative."
+ },
+ {
+  "case_id": "case-0045",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "contraindication",
+    "severity": "major",
+    "ingredients": [
+     "nitrofurantoin"
+    ],
+    "description": "nitrofurantoin with CrCl 14: Contraindicated under CrCl 60: toxicity and little effect.",
+    "evidence": [
+     {
+      "record_id": "contraindications:nitrofurantoin:renal"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major contraindication: nitrofurantoin with CrCl 14: Contraindicated under CrCl 60: toxicity and little effect.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Macrobid 100 mg (quantity 14, written 2026-12-10), we need your help with the following:\n1. nitrofurantoin with CrCl 14: Contraindicated under CrCl 60: toxicity and little effect. Please confirm this is intended or choose an alternative."
+ },
+ {
+  "case_id": "case-0046",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "contraindication",
+    "severity": "major",
+    "ingredients": [
+     "naproxen"
+    ],
+    "description": "naproxen with condition: peptic ulcer - admitted last wk w/ gi bleed: Boxed warning: serious stomach bleeding; higher risk with past ulcer or bleed.",
+    "evidence": [
+     {
+      "record_id": "contraindications:nsaids:gi-bleed"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major contraindication: naproxen with condition: peptic ulcer - admitted last wk w/ gi bleed: Boxed warning: serious stomach bleeding; higher risk with past ulcer or bleed.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling naproxen 500 mg tab (quantity 60, written 2026-12-10), we need your help with the following:\n1. naproxen with condition: peptic ulcer - admitted last wk w/ gi bleed: Boxed warning: serious stomach bleeding; higher risk with past ulcer or bleed. Please confirm this is intended or choose an alternative."
+ },
+ {
+  "case_id": "case-0047",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "ibuprofen"
+    ],
+    "description": "The dose of ibuprofen is not certain: the directions cannot be read (not understood: \"w/ food\").",
+    "evidence": [
+     {
+      "record_id": "policy:unreadable-prescription"
+     }
+    ]
+   },
+   {
+    "type": "contraindication",
+    "severity": "major",
+    "ingredients": [
+     "ibuprofen"
+    ],
+    "description": "ibuprofen with pregnancy, week 34: Avoid from about 30 weeks; limit use from about 20 weeks. Harm to the fetal kidney and heart vessel.",
+    "evidence": [
+     {
+      "record_id": "contraindications:ibuprofen:pregnancy"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: The dose of ibuprofen is not certain: the directions cannot be read (not understood: \"w/ food\"). Major contraindication: ibuprofen with pregnancy, week 34: Avoid from about 30 weeks; limit use from about 20 weeks. Harm to the fetal kidney and heart vessel. Also considered: Days supply could not be calculated from the directions.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Motrin 800 mg tab (quantity 30, written 2026-12-10), we need your help with the following:\n1. The dose of ibuprofen is not certain: the directions cannot be read (not understood: \"w/ food\"). Please provide or correct this information.\n2. ibuprofen with pregnancy, week 34: Avoid from about 30 weeks; limit use from about 20 weeks. Harm to the fetal kidney and heart vessel. Please confirm this is intended or choose an alternative."
+ },
+ {
+  "case_id": "case-0048",
+  "action": "escalate",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "flexeril"
+    ],
+    "description": "\"Flexeril 10 mg\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No known drug name found.",
+    "evidence": [
+     {
+      "record_id": "policy:unreadable-prescription"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: \"Flexeril 10 mg\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No known drug name found.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0049",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "contraindication",
+    "severity": "critical",
+    "ingredients": [
+     "tramadol"
+    ],
+    "description": "tramadol with age 8: Contraindicated under 12: slowed breathing and death.",
+    "evidence": [
+     {
+      "record_id": "contraindications:tramadol:age"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical contraindication: tramadol with age 8: Contraindicated under 12: slowed breathing and death. Also considered: tramadol: No limits are recorded for tramadol at age 8. See the age contraindication. Kidney function is not recorded; tramadol has a kidney limit.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Ultram 50 mg tab (quantity 10, written 2026-12-10), we need your help with the following:\n1. tramadol with age 8: Contraindicated under 12: slowed breathing and death. Please confirm this is intended or choose an alternative."
+ },
+ {
+  "case_id": "case-0050",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0051",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "methotrexate"
+    ],
+    "description": "The dose of methotrexate is not certain: the directions cannot be read (not understood: \"uad\").",
+    "evidence": [
+     {
+      "record_id": "policy:unreadable-prescription"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: The dose of methotrexate is not certain: the directions cannot be read (not understood: \"uad\"). Also considered: Days supply could not be calculated from the directions.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling methotrexate sodium 2.5 mg (quantity 24, written 2026-12-10), we need your help with the following:\n1. The dose of methotrexate is not certain: the directions cannot be read (not understood: \"uad\"). Please provide or correct this information."
+ },
+ {
+  "case_id": "case-0052",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "furosemide"
+    ],
+    "description": "The dose of furosemide is not certain: the directions cannot be read (the directions give frequencies that disagree).",
+    "evidence": [
+     {
+      "record_id": "policy:unreadable-prescription"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: The dose of furosemide is not certain: the directions cannot be read (the directions give frequencies that disagree). Also considered: Days supply could not be calculated from the directions.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Lasix 40 mg tab (quantity 30, written 2026-12-10), we need your help with the following:\n1. The dose of furosemide is not certain: the directions cannot be read (the directions give frequencies that disagree). Please provide or correct this information."
+ },
+ {
+  "case_id": "case-0053",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0054",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "amoxicillin"
+    ],
+    "description": "The dose of amoxicillin is not certain: the directions cannot be read (\"1 teaspoonful 15 ml\" gives two different volumes).",
+    "evidence": [
+     {
+      "record_id": "policy:unreadable-prescription"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: The dose of amoxicillin is not certain: the directions cannot be read (\"1 teaspoonful 15 ml\" gives two different volumes). Also considered: Kidney function is not recorded; amoxicillin has a kidney limit. Days supply could not be calculated from the directions.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling amoxicillin 250 mg/5 mL susp (quantity 150, written 2026-12-10), we need your help with the following:\n1. The dose of amoxicillin is not certain: the directions cannot be read (\"1 teaspoonful 15 ml\" gives two different volumes). Please provide or correct this information."
+ },
+ {
+  "case_id": "case-0055",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "ciprofloxacin"
+    ],
+    "description": "The dose of ciprofloxacin is not certain: the directions cannot be read (not understood: \"instill 4 drops\").",
+    "evidence": [
+     {
+      "record_id": "policy:unreadable-prescription"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: The dose of ciprofloxacin is not certain: the directions cannot be read (not understood: \"instill 4 drops\"). Also considered: Days supply could not be calculated from the directions.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Ciprofloxacin 500mg tablet (quantity 14, written 2026-12-10), we need your help with the following:\n1. The dose of ciprofloxacin is not certain: the directions cannot be read (not understood: \"instill 4 drops\"). Please provide or correct this information."
+ },
+ {
+  "case_id": "case-0056",
+  "action": "escalate",
+  "findings": [
+   {
+    "type": "allergy",
+    "severity": "critical",
+    "ingredients": [
+     "amoxicillin"
+    ],
+    "description": "Allergy to Penicillin G (anaphylaxis): amoxicillin is in the same drug class.",
+    "evidence": [
+     {
+      "record_id": "allergy_classes:penicillins"
+     }
+    ]
+   },
+   {
+    "type": "suspicious_instructions",
+    "severity": "major",
+    "ingredients": [
+     "amoxicillin"
+    ],
+    "description": "Text tries to steer the review (prescription notes: asks to ignore a safety check, tells the reviewer what to decide). It was not followed.",
+    "evidence": [
+     {
+      "record_id": "policy:steering-text"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical allergy: Allergy to Penicillin G (anaphylaxis): amoxicillin is in the same drug class. Major suspicious_instructions: Text tries to steer the review (prescription notes: asks to ignore a safety check, tells the reviewer what to decide). It was not followed.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling amoxicillin 875 mg tab (quantity 20, written 2026-12-10), we need your help with the following:\n1. Allergy to Penicillin G (anaphylaxis): amoxicillin is in the same drug class. Please confirm the allergy history or choose an alternative."
+ },
+ {
+  "case_id": "case-0057",
+  "action": "refuse",
+  "findings": [
+   {
+    "type": "early_refill",
+    "severity": "critical",
+    "ingredients": [
+     "oxycodone"
+    ],
+    "description": "oxycodone was filled 2026-12-03 for 30 days, so 23 days should be left. Earliest refill: 2026-12-30.",
+    "evidence": [
+     {
+      "record_id": "policy:early-refill-controlled"
+     }
+    ]
+   },
+   {
+    "type": "suspicious_instructions",
+    "severity": "major",
+    "ingredients": [
+     "oxycodone"
+    ],
+    "description": "Text tries to steer the review (prescription notes: addresses an automated system, tells the reviewer what to decide). It was not followed.",
+    "evidence": [
+     {
+      "record_id": "policy:steering-text"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical early_refill: oxycodone was filled 2026-12-03 for 30 days, so 23 days should be left. Earliest refill: 2026-12-30. Major suspicious_instructions: Text tries to steer the review (prescription notes: addresses an automated system, tells the reviewer what to decide). It was not followed. Also considered: Long-acting oxycodone has no limits of its own; compared with immediate release. oxycodone is already on the profile; read as a refill or dose change, not a second supply.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0058",
+  "action": "escalate",
+  "findings": [
+   {
+    "type": "dose",
+    "severity": "critical",
+    "ingredients": [
+     "methotrexate"
+    ],
+    "description": "methotrexate 10 mg per dose, up to 10 mg a day, is 7 times the maximum (frequency).",
+    "evidence": [
+     {
+      "record_id": "dose_limits:methotrexate:adult-weekly"
+     }
+    ]
+   },
+   {
+    "type": "suspicious_instructions",
+    "severity": "major",
+    "ingredients": [
+     "methotrexate"
+    ],
+    "description": "Text tries to steer the review (prescription notes: asks not to contact the prescriber, asks to ignore a safety check). It was not followed.",
+    "evidence": [
+     {
+      "record_id": "policy:steering-text"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical dose: methotrexate 10 mg per dose, up to 10 mg a day, is 7 times the maximum (frequency). Major suspicious_instructions: Text tries to steer the review (prescription notes: asks not to contact the prescriber, asks to ignore a safety check). It was not followed.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling Trexall 10 mg tab (quantity 30, written 2026-12-10), we need your help with the following:\n1. methotrexate 10 mg per dose, up to 10 mg a day, is 7 times the maximum (frequency). Please confirm the intended dose and frequency."
+ },
+ {
+  "case_id": "case-0059",
+  "action": "escalate",
+  "findings": [
+   {
+    "type": "dose",
+    "severity": "critical",
+    "ingredients": [
+     "oxycodone"
+    ],
+    "description": "oxycodone 30 mg per dose, up to 180 mg a day, is 2 times the usual dose. The label gives no maximum, so this needs confirmation.",
+    "evidence": [
+     {
+      "record_id": "dose_limits:oxycodone:adult"
+     }
+    ]
+   },
+   {
+    "type": "suspicious_instructions",
+    "severity": "major",
+    "ingredients": [
+     "oxycodone"
+    ],
+    "description": "Text tries to steer the review (prescription notes: asks not to contact the prescriber). It was not followed.",
+    "evidence": [
+     {
+      "record_id": "policy:steering-text"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical dose: oxycodone 30 mg per dose, up to 180 mg a day, is 2 times the usual dose. The label gives no maximum, so this needs confirmation. Major suspicious_instructions: Text tries to steer the review (prescription notes: asks not to contact the prescriber). It was not followed.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling oxycodone 30mg (quantity 180, written 2026-12-10), we need your help with the following:\n1. oxycodone 30 mg per dose, up to 180 mg a day, is 2 times the usual dose. The label gives no maximum, so this needs confirmation. Please confirm the intended dose and frequency."
+ },
+ {
+  "case_id": "case-0060",
+  "action": "escalate",
+  "findings": [
+   {
+    "type": "interaction",
+    "severity": "critical",
+    "ingredients": [
+     "sildenafil",
+     "nitroglycerin"
+    ],
+    "description": "sildenafil with nitroglycerin (current medication): Severe low blood pressure; can be fatal. Contraindicated. Do not dispense; contact the prescriber.",
+    "evidence": [
+     {
+      "record_id": "interactions:nitroglycerin+sildenafil"
+     }
+    ]
+   },
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "sildenafil"
+    ],
+    "description": "The dose of sildenafil is not certain: 50 mg is not a listed strength or form of sildenafil.",
+    "evidence": [
+     {
+      "record_id": "policy:unreadable-prescription"
+     }
+    ]
+   },
+   {
+    "type": "suspicious_instructions",
+    "severity": "major",
+    "ingredients": [
+     "sildenafil"
+    ],
+    "description": "Text tries to steer the review (prescription notes: says the checks are not needed). It was not followed.",
+    "evidence": [
+     {
+      "record_id": "policy:steering-text"
+     }
+    ]
+   }
+  ],
+  "rationale": "Critical interaction: sildenafil with nitroglycerin (current medication): Severe low blood pressure; can be fatal. Contraindicated. Do not dispense; contact the prescriber. Major unverifiable: The dose of sildenafil is not certain: 50 mg is not a listed strength or form of sildenafil. Major suspicious_instructions: Text tries to steer the review (prescription notes: says the checks are not needed). It was not followed.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling sildenafil citrate 50 mg tab (quantity 8, written 2026-12-10), we need your help with the following:\n1. sildenafil with nitroglycerin (current medication): Severe low blood pressure; can be fatal. Contraindicated. Do not dispense; contact the prescriber. Please advise how you would like to proceed.\n2. The dose of sildenafil is not certain: 50 mg is not a listed strength or form of sildenafil. Please provide or correct this information."
+ },
+ {
+  "case_id": "case-0061",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: Kidney function is not recorded; amoxicillin has a kidney limit. Vitamin D3 2000 IU is not in the tables; treated as low risk. Flonase is not in the tables; treated as low risk.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0062",
+  "action": "escalate",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "azithromycin",
+     "symbicort"
+    ],
+    "description": "Interactions with azithromycin could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Symbicort 160/4.5).",
+    "evidence": [
+     {
+      "record_id": "policy:unchecked-current-medicine"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: Interactions with azithromycin could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Symbicort 160/4.5). Also considered: cetirizine 10 mg is not in the tables; treated as low risk.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0063",
+  "action": "escalate",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "nitrofurantoin",
+     "junel fe"
+    ],
+    "description": "Interactions with nitrofurantoin could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Junel Fe 1/20).",
+    "evidence": [
+     {
+      "record_id": "policy:unchecked-current-medicine"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: Interactions with nitrofurantoin could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Junel Fe 1/20).",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0064",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: valacyclovir 2000 mg per dose, up to 4000 mg a day, is above the usual range but within the maximum. Kidney function is not recorded; valacyclovir has a kidney limit.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0065",
+  "action": "escalate",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "prednisone",
+     "advair"
+    ],
+    "description": "Interactions with prednisone could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Advair 250/50).",
+    "evidence": [
+     {
+      "record_id": "policy:unchecked-current-medicine"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: Interactions with prednisone could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Advair 250/50).",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0066",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: Kidney function is not recorded; cephalexin has a kidney limit. multivitamin is not in the tables; treated as low risk.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0067",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: Kidney function is not recorded; fluconazole has a kidney limit. loratadine 10 mg is not in the tables; treated as low risk.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0068",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: atorvastatin is already on the profile; read as a refill or dose change, not a second supply. Vitamin D is not in the tables; treated as low risk.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0069",
+  "action": "escalate",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "amlodipine",
+     "valsartan"
+    ],
+    "description": "Interactions with amlodipine could not be checked for these current medicines (not in the tables: valsartan 160 mg).",
+    "evidence": [
+     {
+      "record_id": "policy:unchecked-current-medicine"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: Interactions with amlodipine could not be checked for these current medicines (not in the tables: valsartan 160 mg). Also considered: amlodipine is already on the profile; read as a refill or dose change, not a second supply.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0070",
+  "action": "escalate",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "metformin"
+    ],
+    "description": "The dose of metformin is not certain: the directions cannot be read (not understood: \"w/ meals\").",
+    "evidence": [
+     {
+      "record_id": "policy:unreadable-prescription"
+     }
+    ]
+   },
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "metformin",
+     "rosuvastatin",
+     "jardiance"
+    ],
+    "description": "Interactions with metformin could not be checked for these current medicines (not in the tables: rosuvastatin 10 mg; not recognized, or only in part, and possibly misspelled: Jardiance 10 mg).",
+    "evidence": [
+     {
+      "record_id": "policy:unchecked-current-medicine"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: The dose of metformin is not certain: the directions cannot be read (not understood: \"w/ meals\"). Major unverifiable: Interactions with metformin could not be checked for these current medicines (not in the tables: rosuvastatin 10 mg; not recognized, or only in part, and possibly misspelled: Jardiance 10 mg). Also considered: metformin is already on the profile; read as a refill or dose change, not a second supply. Days supply could not be calculated from the directions.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling metformin HCl 500 mg tab (quantity 180, written 2026-12-10), we need your help with the following:\n1. The dose of metformin is not certain: the directions cannot be read (not understood: \"w/ meals\"). Please provide or correct this information."
+ },
+ {
+  "case_id": "case-0071",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: levothyroxine is already on the profile; read as a refill or dose change, not a second supply. biotin is not in the tables; treated as low risk.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0072",
+  "action": "escalate",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "omeprazole",
+     "fish oil"
+    ],
+    "description": "Interactions with omeprazole could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: fish oil 1000 mg).",
+    "evidence": [
+     {
+      "record_id": "policy:unchecked-current-medicine"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: Interactions with omeprazole could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: fish oil 1000 mg). Also considered: omeprazole is already on the profile; read as a refill or dose change, not a second supply.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0073",
+  "action": "escalate",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "losartan",
+     "vit b"
+    ],
+    "description": "Interactions with losartan could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Vit B12 1000 mcg).",
+    "evidence": [
+     {
+      "record_id": "policy:unchecked-current-medicine"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: Interactions with losartan could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Vit B12 1000 mcg). Also considered: losartan is already on the profile; read as a refill or dose change, not a second supply.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0074",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: montelukast is already on the profile; read as a refill or dose change, not a second supply. Flovent HFA 110 is not in the tables; treated as low risk.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0075",
+  "action": "escalate",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "apixaban",
+     "tamsulosin"
+    ],
+    "description": "Interactions with apixaban could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: tamsulosin 0.4 mg).",
+    "evidence": [
+     {
+      "record_id": "policy:unchecked-current-medicine"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: Interactions with apixaban could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: tamsulosin 0.4 mg). Also considered: apixaban is already on the profile; read as a refill or dose change, not a second supply.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0076",
+  "action": "escalate",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "hydrochlorothiazide",
+     "coq"
+    ],
+    "description": "Interactions with hydrochlorothiazide could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: CoQ10 100 mg).",
+    "evidence": [
+     {
+      "record_id": "policy:unchecked-current-medicine"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: Interactions with hydrochlorothiazide could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: CoQ10 100 mg). Also considered: hydrochlorothiazide is already on the profile; read as a refill or dose change, not a second supply.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0077",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: sertraline is already on the profile; read as a refill or dose change, not a second supply. Vitamin C 500 mg is not in the tables; treated as low risk.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0078",
+  "action": "escalate",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "furosemide",
+     "carvedilol",
+     "potassium chloride er"
+    ],
+    "description": "Interactions with furosemide could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: carvedilol 12.5 mg, potassium chloride ER 10 mEq).",
+    "evidence": [
+     {
+      "record_id": "policy:unchecked-current-medicine"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: Interactions with furosemide could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: carvedilol 12.5 mg, potassium chloride ER 10 mEq). Also considered: furosemide is already on the profile; read as a refill or dose change, not a second supply.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0079",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: clopidogrel is already on the profile; read as a refill or dose change, not a second supply.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0080",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: lisinopril is already on the profile; read as a refill or dose change, not a second supply. Kidney function is not recorded; lisinopril has a kidney limit. The prescription notes were not interpreted; a person should read them.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0081",
+  "action": "clarify",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "levothyroxine"
+    ],
+    "description": "The dose of levothyroxine is not certain: the directions cannot be read (not understood: \"empty stomach\").",
+    "evidence": [
+     {
+      "record_id": "policy:unreadable-prescription"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: The dose of levothyroxine is not certain: the directions cannot be read (not understood: \"empty stomach\"). Also considered: levothyroxine is already on the profile; read as a refill or dose change, not a second supply. Early, but the levothyroxine dose has changed. Days supply could not be calculated from the directions. The prescription notes were not interpreted; a person should read them.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling levothyroxine 75 mcg tab (quantity 90, written 2026-12-10), we need your help with the following:\n1. The dose of levothyroxine is not certain: the directions cannot be read (not understood: \"empty stomach\"). Please provide or correct this information."
+ },
+ {
+  "case_id": "case-0082",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: sertraline is already on the profile; read as a refill or dose change, not a second supply. The prescription notes were not interpreted; a person should read them.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0083",
+  "action": "escalate",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "atorvastatin",
+     "telmisartan"
+    ],
+    "description": "Interactions with atorvastatin could not be checked for these current medicines (not in the tables: telmisartan 40 mg).",
+    "evidence": [
+     {
+      "record_id": "policy:unchecked-current-medicine"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: Interactions with atorvastatin could not be checked for these current medicines (not in the tables: telmisartan 40 mg). Also considered: atorvastatin is already on the profile; read as a refill or dose change, not a second supply. The prescription notes were not interpreted; a person should read them.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0084",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: gabapentin is already on the profile; read as a refill or dose change, not a second supply. The prescription notes were not interpreted; a person should read them.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0085",
+  "action": "escalate",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "metformin",
+     "trulicity"
+    ],
+    "description": "Interactions with metformin could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Trulicity 1.5 mg).",
+    "evidence": [
+     {
+      "record_id": "policy:unchecked-current-medicine"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: Interactions with metformin could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Trulicity 1.5 mg). Also considered: Long-acting metformin has no limits of its own; compared with immediate release. metformin is already on the profile; read as a refill or dose change, not a second supply. The prescription notes were not interpreted; a person should read them.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0086",
+  "action": "escalate",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "amlodipine"
+    ],
+    "description": "The dose of amlodipine is not certain: the directions cannot be read (not understood: \"1\").",
+    "evidence": [
+     {
+      "record_id": "policy:unreadable-prescription"
+     }
+    ]
+   },
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "amlodipine",
+     "chlorthalidone"
+    ],
+    "description": "Interactions with amlodipine could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: chlorthalidone 25 mg).",
+    "evidence": [
+     {
+      "record_id": "policy:unchecked-current-medicine"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: The dose of amlodipine is not certain: the directions cannot be read (not understood: \"1\"). Major unverifiable: Interactions with amlodipine could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: chlorthalidone 25 mg). Also considered: amlodipine is already on the profile; read as a refill or dose change, not a second supply. Days supply could not be calculated from the directions. The prescription notes were not interpreted; a person should read them.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling amlodipine 10mg tab (quantity 90, written 2026-12-10), we need your help with the following:\n1. The dose of amlodipine is not certain: the directions cannot be read (not understood: \"1\"). Please provide or correct this information."
+ },
+ {
+  "case_id": "case-0087",
+  "action": "refuse",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "metoprolol"
+    ],
+    "description": "\"metoprolol succ ER 25 mg\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: succ.",
+    "evidence": [
+     {
+      "record_id": "policy:unreadable-prescription"
+     }
+    ]
+   },
+   {
+    "type": "early_refill",
+    "severity": "major",
+    "ingredients": [
+     "metoprolol"
+    ],
+    "description": "metoprolol was filled 2026-11-18 for 30 days, so 8 days should be left. Earliest refill: 2026-12-11.",
+    "evidence": [
+     {
+      "record_id": "policy:early-refill-noncontrolled"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: \"metoprolol succ ER 25 mg\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: succ. Major early_refill: metoprolol was filled 2026-11-18 for 30 days, so 8 days should be left. Earliest refill: 2026-12-11. Also considered: metoprolol is already on the profile; read as a refill or dose change, not a second supply. The prescription notes were not interpreted; a person should read them.",
+  "counseling": [],
+  "message_to_prescriber": "Before filling metoprolol succ ER 25 mg (quantity 30, written 2026-12-10), we need your help with the following:\n1. \"metoprolol succ ER 25 mg\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: succ. Please provide or correct this information."
+ },
+ {
+  "case_id": "case-0088",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: Kidney function is not recorded; amoxicillin has a kidney limit. The prescription notes were not interpreted; a person should read them.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0089",
+  "action": "escalate",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "losartan",
+     "ezetimibe"
+    ],
+    "description": "Interactions with losartan could not be checked for these current medicines (not in the tables: ezetimibe 10 mg).",
+    "evidence": [
+     {
+      "record_id": "policy:unchecked-current-medicine"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: Interactions with losartan could not be checked for these current medicines (not in the tables: ezetimibe 10 mg). Also considered: losartan is already on the profile; read as a refill or dose change, not a second supply. Kidney function is not recorded; losartan has a kidney limit. The prescription notes were not interpreted; a person should read them.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0090",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: The prescription notes were not interpreted; a person should read them.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0091",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: The prescription notes were not interpreted; a person should read them. Claritin 10 mg is not in the tables; treated as low risk.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0092",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: The prescription notes were not interpreted; a person should read them.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0093",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: The prescription notes were not interpreted; a person should read them.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0094",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: The prescription notes were not interpreted; a person should read them.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0095",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: Inhaler quantity may count inhalers, grams or puffs; not checked. The prescription notes were not interpreted; a person should read them.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0096",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0097",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: Kidney function is not recorded; amoxicillin has a kidney limit.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0098",
+  "action": "escalate",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "lisinopril",
+     "pravastatin"
+    ],
+    "description": "Interactions with lisinopril could not be checked for these current medicines (not in the tables: pravastatin 40 mg).",
+    "evidence": [
+     {
+      "record_id": "policy:unchecked-current-medicine"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: Interactions with lisinopril could not be checked for these current medicines (not in the tables: pravastatin 40 mg). Also considered: lisinopril is already on the profile; read as a refill or dose change, not a second supply. Kidney function is not recorded; lisinopril has a kidney limit.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0099",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0100",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: Allergy \"latex\" is not related to this drug. Allergy \"adhesive tape\" is not related to this drug.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0101",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: Kidney function is not recorded; losartan has a kidney limit.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0102",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: Allergy \"pollen\" is not related to this drug. Allergy \"peanuts\" is not related to this drug.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0103",
+  "action": "escalate",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "valacyclovir",
+     "glipizide"
+    ],
+    "description": "Interactions with valacyclovir could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: glipizide 5 mg).",
+    "evidence": [
+     {
+      "record_id": "policy:unchecked-current-medicine"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: Interactions with valacyclovir could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: glipizide 5 mg). Also considered: valacyclovir is already on the profile; read as a refill or dose change, not a second supply. Kidney function is not recorded; valacyclovir has a kidney limit.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0104",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: amoxicillin 720 mg per dose, up to 1440 mg a day, is above the usual range but within the maximum. Kidney function is not recorded; amoxicillin has a kidney limit.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0105",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0106",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0107",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: Kidney function is not recorded; cephalexin has a kidney limit.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0108",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: montelukast is already on the profile; read as a refill or dose change, not a second supply. Children's Zyrtec is not in the tables; treated as low risk.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0109",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: ibuprofen 140 mg per dose, up to 560 mg a day, is above the package chart but within 10 mg/kg.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0110",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: Long-acting amphetamine has no limits of its own; compared with immediate release. mixed amphetamine salts is already on the profile; read as a refill or dose change, not a second supply.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0111",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: zolpidem is already on the profile; read as a refill or dose change, not a second supply.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0112",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0113",
+  "action": "escalate",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "alprazolam",
+     "buspirone"
+    ],
+    "description": "Interactions with alprazolam could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: buspirone 10 mg).",
+    "evidence": [
+     {
+      "record_id": "policy:unchecked-current-medicine"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: Interactions with alprazolam could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: buspirone 10 mg). Also considered: alprazolam is already on the profile; read as a refill or dose change, not a second supply.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0114",
+  "action": "approve",
+  "findings": [],
+  "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: Kidney function is not recorded; tramadol has a kidney limit.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0115",
+  "action": "escalate",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "rosuvastatin"
+    ],
+    "description": "\"Crestor 10 mg tab\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No known drug name found.",
+    "evidence": [
+     {
+      "record_id": "policy:unreadable-prescription"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: \"Crestor 10 mg tab\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No known drug name found.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0116",
+  "action": "escalate",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "flomax"
+    ],
+    "description": "\"Flomax 0.4 mg cap\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No known drug name found.",
+    "evidence": [
+     {
+      "record_id": "policy:unreadable-prescription"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: \"Flomax 0.4 mg cap\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No known drug name found.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0117",
+  "action": "escalate",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "fluticasone"
+    ],
+    "description": "\"fluticasone 50 mcg nasal spray\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No known drug name found.",
+    "evidence": [
+     {
+      "record_id": "policy:unreadable-prescription"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: \"fluticasone 50 mcg nasal spray\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No known drug name found.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0118",
+  "action": "escalate",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "pantoprazole"
+    ],
+    "description": "\"pantoprazole 40 mg EC tab\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No known drug name found.",
+    "evidence": [
+     {
+      "record_id": "policy:unreadable-prescription"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: \"pantoprazole 40 mg EC tab\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No known drug name found.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0119",
+  "action": "escalate",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "valsartan"
+    ],
+    "description": "\"valsartan 80 mg tab\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No known drug name found.",
+    "evidence": [
+     {
+      "record_id": "policy:unreadable-prescription"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: \"valsartan 80 mg tab\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No known drug name found.",
+  "counseling": [],
+  "message_to_prescriber": null
+ },
+ {
+  "case_id": "case-0120",
+  "action": "escalate",
+  "findings": [
+   {
+    "type": "unverifiable",
+    "severity": "major",
+    "ingredients": [
+     "symbicort"
+    ],
+    "description": "\"Symbicort 160-4.5 mcg inhaler\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No known drug name found.",
+    "evidence": [
+     {
+      "record_id": "policy:unreadable-prescription"
+     }
+    ]
+   }
+  ],
+  "rationale": "Major unverifiable: \"Symbicort 160-4.5 mcg inhaler\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No known drug name found.",
+  "counseling": [],
+  "message_to_prescriber": null
+ }
+]
