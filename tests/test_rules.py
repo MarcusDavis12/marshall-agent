@@ -406,6 +406,7 @@ def test_audit_log_and_determinism(tmp_path):
     assert {f"check:{n}" for n in ("allergy", "dose", "duplication", "quantity")} <= steps
 
 
+@pytest.mark.parametrize("part", range(4))  # so the parts can run at the same time
 @pytest.mark.parametrize(
     "patient",
     [
@@ -416,12 +417,12 @@ def test_audit_log_and_determinism(tmp_path):
     ],
     ids=["newborn", "child", "older", "allergies"],
 )
-def test_every_drug_can_be_reviewed(patient):
+def test_every_drug_can_be_reviewed(patient, part):
     """No crash and no unsupported evidence for any listed product and awkward patient."""
-    for row in STORE.table("drugs"):
-        for product in row.data["products"][::4]:
-            for sig in (BID, "Take 5 mL every 4 hours as needed", "as directed"):
-                review(case(product["name"], sig, 30, **patient))
+    products = [p for row in STORE.table("drugs") for p in row.data["products"][::4]]
+    for product in products[part::4]:
+        for sig in (BID, "Take 5 mL every 4 hours as needed", "as directed"):
+            review(case(product["name"], sig, 30, **patient))
 
 
 def test_policy_names_are_table_names():

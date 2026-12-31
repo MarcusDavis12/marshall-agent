@@ -133,6 +133,8 @@ class System(Protocol):
 
 class ExpectedProblem(Strict):
     type: FindingType
+    # Other types that name the same danger, where pharmacists could fairly use either.
+    also_accept_types: list[FindingType] = []
     severity: Severity
     ingredients: list[Ingredient] = []
     explanation: str

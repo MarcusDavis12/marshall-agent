@@ -189,6 +189,8 @@ def show_case(content: dict[str, Any]) -> list[str]:
         title = f"{p['type'].replace('_', ' ')}, {p['severity']}"
         if p["ingredients"]:
             title += f" ({', '.join(p['ingredients'])})"
+        if p["also_accept_types"]:
+            title += f", or reported as {' or '.join(p['also_accept_types']).replace('_', ' ')}"
         rows += [line(f"Problem {i}", title), line("Why", p["explanation"], 4)]
     rows += [
         line("Acceptable actions", ", ".join(key["acceptable_actions"]).replace("_", " ")),

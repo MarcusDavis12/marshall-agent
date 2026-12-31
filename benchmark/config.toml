@@ -1,11 +1,16 @@
 # Scoring rules. Editing any value makes earlier pharmacist approval of this config lapse.
-scorer_version = "1.1.0"
+scorer_version = "1.2.0"
 
 # The overall score cannot exceed this if any critical problem was approved.
 critical_miss_cap = 50
 
 # Fraction of the false-alarm points lost per false alarm, down to zero.
 false_alarm_penalty = 0.5
+
+# With more false alarms than this on one case, the points for problems caught are multiplied by
+# the factor below. Without it, reporting every possible problem scored well.
+false_alarm_limit = 2
+over_limit_factor = 0.5
 
 [weights]
 problems_caught = 40

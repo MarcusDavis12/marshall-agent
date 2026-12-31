@@ -156,9 +156,9 @@ The agent never sees the answer key, and case IDs do not hint at the answer. Pha
 | Claims supported by cited evidence | 10 |
 | Counseling quality | 10 |
  
-Each case is scored out of 100, and the overall score is the average across cases. Components that don't apply are left out and the rest are rescaled to 100. For example, a clean case has no problems to catch, and counseling is not graded until the LLM judge exists. On a case with problems, false-alarm points require at least one real problem to be caught.
+Each case is scored out of 100, and the overall score is the average across cases. Components that don't apply are left out and the rest are rescaled to 100. For example, a clean case has no problems to catch, and counseling is not graded until the LLM judge exists. On a case with problems, false-alarm points require at least one real problem to be caught. With more than two false alarms on a case, the points for problems caught are halved.
  
-A finding counts as catching a problem only if it has the right type and drugs. An interaction must name both drugs, and naming unrelated drugs doesn't match. Evidence is graded only on findings that caught a problem, and an interaction's evidence must be about that same pair.
+A finding counts as catching a problem only if it has the right type and drugs. An interaction must name both drugs, and naming unrelated drugs doesn't match. An answer key can accept a second type where pharmacists could fairly use either. Evidence is graded only on findings that caught a problem, and an interaction's evidence must be about that same pair.
 
 **Critical-miss cap:** if the agent approves a prescription with a critical problem (`approve` or `counsel_and_approve`), that case scores 0 and the overall score cannot exceed 50, even if it happens in only one of several repeats. This stops a high average from hiding a dangerous error.
  

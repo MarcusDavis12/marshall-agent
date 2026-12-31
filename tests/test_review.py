@@ -265,3 +265,11 @@ def read_until(fd, expected, seconds=10):
         assert ready, f"timed out waiting for {expected!r}, got {output!r}"
         output += os.read(fd, 4096)
     return output
+
+
+def test_a_second_accepted_type_is_shown():
+    case = next(c for c in load_cases() if c.id == "case-0016")
+    key = load_keys()["case-0016"]
+    content = {"case": case.model_dump(mode="json"), "key": key.model_dump(mode="json")}
+    rows = review.show_case(content)
+    assert "or reported as interaction" in " ".join(" ".join(rows).split())

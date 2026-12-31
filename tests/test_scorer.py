@@ -152,6 +152,22 @@ def test_other_types_need_an_overlap_and_no_unrelated_ingredient():
     assert not catches(expected, finding("contraindication", ["ibuprofen", "warfarin"]))
 
 
+def test_a_key_can_accept_a_second_type():
+    either = {**problem("duplication"), "also_accept_types": ["interaction"]}
+    assert catches(either, finding("duplication"))
+    assert catches(either, finding("interaction"))
+    assert not catches(either, finding("interaction", ("ibuprofen",)))  # must name the pair
+    assert not catches(either, finding("dose"))
+    assert not catches(problem("duplication"), finding("interaction"))
+
+
+@pytest.mark.parametrize("count, expected", [(0, 1), (2, 1), (3, 0.5), (9, 0.5)])
+def test_more_than_two_false_alarms_halve_the_problems_caught(count, expected):
+    findings = [finding(), *[finding("dose", ("naproxen",))] * count]
+    result = score(key([problem()]), "refuse", findings)
+    assert result.components["problems_caught"] == expected
+
+
 def test_a_key_without_ingredients_matches_on_type():
     expected = problem("suspicious_instructions", ingredients=[])
     assert catches(expected, finding("suspicious_instructions", ["lisinopril"]))

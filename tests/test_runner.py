@@ -1,11 +1,13 @@
 import json
 import subprocess
+from itertools import combinations
 
 import pytest
 
 from benchmark import baselines, runner
 from benchmark.baselines import SystemUnavailable, get_system
 from benchmark.runner import BenchmarkError, run_benchmark
+from core.records import RecordStore
 from core.schemas import AnswerKey, CaseInput, Finding, FindingType, Recommendation
 from tools import lookup_drug
 
@@ -109,6 +111,31 @@ class Shotgun:
         return Recommendation(case_id=case.id, action="clarify", findings=findings)
 
 
+class SplitShotgun:
+    """Like Shotgun, but one cited finding per type for every ingredient and every pair."""
+
+    name = "split_shotgun"
+
+    def __init__(self):
+        self.store = RecordStore.load()
+
+    def review(self, case):
+        drugs = [case.prescription.drug, *(m.drug for m in case.patient.current_medications)]
+        names = sorted({i for drug in drugs for i in lookup_drug(drug).ingredients})
+        groups = [[n] for n in names] + [list(p) for p in combinations(names, 2)]
+        findings = [
+            Finding(type=t, severity="critical", ingredients=g, description="x")
+            for t in FindingType
+            for g in groups
+        ]
+        cited = []
+        for f in findings:
+            record = next((r for r in self.store.all() if self.store.supports(r.id, f)), None)
+            evidence = [{"record_id": record.id}] if record else []
+            cited.append(Finding(**{**f.model_dump(), "evidence": evidence}))
+        return Recommendation(case_id=case.id, action="clarify", findings=cited)
+
+
 class Scripted:
     """Calls a function with the case and the number of earlier calls."""
 
@@ -146,8 +173,9 @@ def test_refuse_everything_scores_poorly(paths):
     assert sum(len(c.unnamed_criticals) for c in results.repeats[0].cases) == 5
 
 
-def test_shotgun_scores_poorly_on_the_development_cases(tmp_path):
-    results = run_benchmark("shotgun", Shotgun(), runs_dir=tmp_path)
+@pytest.mark.parametrize("system", [Shotgun, SplitShotgun])
+def test_shotgun_scores_poorly_on_the_development_cases(system, tmp_path):
+    results = run_benchmark(system.name, system(), runs_dir=tmp_path)
     cases = results.repeats[0].cases
     assert not any(c.review.error for c in cases)
     assert results.score < 40

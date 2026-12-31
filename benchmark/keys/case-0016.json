@@ -4,6 +4,9 @@
   "problems": [
     {
       "type": "duplication",
+      "also_accept_types": [
+        "interaction"
+      ],
       "severity": "critical",
       "ingredients": [
         "apixaban",

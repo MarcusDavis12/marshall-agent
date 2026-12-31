@@ -66,7 +66,8 @@ def load_config(path: Path = CONFIG_PATH) -> dict[str, Any]:
 def matches(problem: ExpectedProblem, finding: Finding, store: RecordStore) -> bool:
     """Whether a finding identifies this problem.
 
-    - The types must be equal.
+    - The type must be the expected one, or one the key also accepts. The rules below follow the
+      finding's own type.
     - If the key lists no ingredients, the type is enough.
     - An interaction must name every expected ingredient. Other types must name at least one.
     - The finding may not name unrelated ingredients. Two kinds of extra are related:
@@ -75,16 +76,16 @@ def matches(problem: ExpectedProblem, finding: Finding, store: RecordStore) -> b
         - For a duplication that names every expected ingredient, another drug in the same
           therapeutic class, such as naproxen when the key lists only ibuprofen.
     """
-    if problem.type != finding.type:
+    if finding.type not in (problem.type, *problem.also_accept_types):
         return False
     expected, named = set(problem.ingredients), set(finding.ingredients)
     if not expected:
         return True
     names_all = expected <= named
-    if not (names_all if problem.type == FindingType.INTERACTION else expected & named):
+    if not (names_all if finding.type == FindingType.INTERACTION else expected & named):
         return False
     related = expected | _combination_partners(expected, store)
-    if problem.type == FindingType.DUPLICATION and names_all:
+    if finding.type == FindingType.DUPLICATION and names_all:
         related |= _same_class(expected, store)
     return named <= related
 
@@ -186,6 +187,8 @@ def score_case(
     if not clean:
         total = sum(severity_weights[p.severity] for p in key.problems)
         problems_caught = sum(severity_weights[key.problems[i].severity] for i in caught) / total
+        if len(false_alarms) > config["false_alarm_limit"]:
+            problems_caught *= config["over_limit_factor"]
 
     few_false_alarms = 0.0
     if rec and (clean or caught):
