@@ -491,6 +491,9 @@ SHORT_HIGH_DOSES = {
 ACCEPTED_WITH_NORMAL_KIDNEYS = {"gabapentin": (1200, 3600, 60)}
 # DECIDED BY THE PHARMACIST, 2026-12-30: a sudden increase of gabapentin to DOSE_JUMP_RATIO times
 # the current daily dose or more is still questioned, whatever the kidney function.
+# DECIDED BY THE PHARMACIST, 2026-12-30: if one of these is on the profile and its current daily
+# dose cannot be worked out, a large change would be missed, so it must be confirmed first.
+CURRENT_DOSE_REQUIRED = frozenset({"gabapentin"})
 # DECIDED BY THE PHARMACIST, 2026-12-30: escitalopram 20 mg at 65 or older, twice the usual top for
 # that age, is stopped for a new start or an increase, but not for a patient stable on it. The
 # general rule (ABOVE_USUAL_RATIO and ESTABLISHED_DOSE_RATIO) already does this.
