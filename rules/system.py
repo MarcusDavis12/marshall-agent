@@ -57,14 +57,19 @@ class RulesOnlySystem:
             findings += found
         findings = _drop_repeats(findings)
         findings.sort(key=lambda f: ORDER.index(f.severity))
-        action = decide(findings)
+        review.require_counseling()
+        also = [Action.ESCALATE] if review.for_pharmacist else []
+        if review.counseling_required:
+            also.append(Action.COUNSEL_AND_APPROVE)
+        action = decide(findings, also)
+        for_prescriber = [f for f in findings if f not in review.for_pharmacist]
         recommendation = Recommendation(
             case_id=case.id,
             action=action,
             findings=findings,
             rationale=_rationale(findings, review.notes),
             counseling=review.counseling,
-            message_to_prescriber=_message(case, action, findings),
+            message_to_prescriber=_message(case, action, for_prescriber),
         )
         review.audit.record(
             case.id, "recommendation", result=recommendation.model_dump(mode="json")

@@ -62,6 +62,8 @@ class Review:
     audit: AuditLog = field(default_factory=AuditLog)
     notes: list[str] = field(default_factory=list)  # for the rationale: known, but not findings
     counseling: list[str] = field(default_factory=list)
+    counseling_required: bool = False  # never a plain approval, even with no finding
+    for_pharmacist: list[Finding] = field(default_factory=list)  # findings that must escalate
     stopped_for: set[str] = field(default_factory=set)  # medicines a serious finding is about
     dose_flagged: bool = False  # the prescribed dose itself is already a finding
 
@@ -86,6 +88,14 @@ class Review:
     def counsel(self, text: str) -> None:
         if text not in self.counseling:
             self.counseling.append(text)
+
+    def require_counseling(self) -> None:
+        """Counseling that some drugs always need, with or without a problem."""
+        for name in self.rx.ingredients:
+            if text := policy.REQUIRED_COUNSELING.get(name):
+                self.counsel(text)
+                self.counseling_required = True
+                self.note("counseling", f"{name} is never approved without counseling.")
 
     @cached_property
     def rx(self) -> Med:

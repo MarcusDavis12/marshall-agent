@@ -146,7 +146,9 @@ CLEAN = {
 @pytest.mark.parametrize("name", CLEAN)
 def test_ordinary_prescription_is_approved(name):
     result = review(CLEAN[name])
-    assert result.findings == [] and result.action == Action.APPROVE
+    counseled = name == "weekly methotrexate"  # always counseled, see policy.REQUIRED_COUNSELING
+    expected = Action.COUNSEL_AND_APPROVE if counseled else Action.APPROVE
+    assert result.findings == [] and result.action == expected
     assert result.message_to_prescriber is None
 
 
