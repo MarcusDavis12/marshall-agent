@@ -97,7 +97,7 @@ def _check_one(review: Review, allergy: Allergy) -> Finding | None:
         found = _judge(review, allergy, match)
     else:
         found = _same_family(review, allergy, drugs)
-    if found is None and (reading.leftover or not (drugs or groups)):
+    if found is None and (reading.leftover or not (drugs or named)):
         return _unknown_allergy(review, allergy, reading.leftover)
     return found
 
@@ -143,7 +143,7 @@ def _same_family(review: Review, allergy: Allergy, drugs: set[str]) -> Finding |
     """A reaction to a close relative (simvastatin, then atorvastatin). No record says whether
     it carries over, so a reaction that is not just a side effect needs a person."""
     for name in review.rx.ingredients:
-        shared = classes_of(name) & set(policy.EXTRA_CLASSES)
+        shared = classes_of(name) & policy.ALLERGY_FAMILIES
         if not any(classes_of(d) & shared for d in drugs):
             continue
         if review.established or _reaction_grade(allergy.reaction) == "intolerance":

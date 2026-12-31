@@ -49,6 +49,9 @@ def classes_of(ingredient: str) -> set[str]:
 
 def tokens(text: str) -> tuple[str, ...]:
     text = text.lower().replace("’", "").replace("'", "")
+    text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", text)
+    text = re.sub(r"\bvit(?:s|amins?)?\b\.?[ -]*(?=[a-e]\d{0,2}\b)", "vitamin ", text)
+    text = re.sub(r"(?<=\bvitamin [bd])[- ](?=\d{1,2}\b)", "", text)
     return tuple(re.findall(r"#?\w+(?:\.\d+)?", text))
 
 
@@ -92,6 +95,12 @@ def read(text: str, names: Names, harmless: frozenset[str] = _HARMLESS) -> Readi
             is_number = re.fullmatch(r"#\d", words[i]) is None and _AMOUNT.fullmatch(words[i])
             if not is_number:
                 leftover.append(words[i])
+        elif (
+            words[i] in ("dr", "doctor")
+            and i + 1 < len(words)
+            and words[i + 1 : i + 2] not in names
+        ):
+            i += 1  # "Dr. Smith" is a prescriber, not a second medicine
         i += size or 1
     return Reading(frozenset(found), " ".join(leftover))
 

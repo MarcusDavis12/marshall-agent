@@ -44,6 +44,11 @@ SALT_WORDS = frozenset(
     "hcl hydrochloride sodium potassium calcium besylate oxalate sulfate bisulfate phosphate "
     "trihydrate dihydrate monohydrate".split()
 )
+# Read only straight after the drug name, because the salt decides which metoprolol it is.
+SALT_ABBREVIATIONS = {
+    r"(?<=\bmetoprolol )succ?\b\.?": "succinate",
+    r"(?<=\bmetoprolol )tart?\b\.?": "tartrate",
+}
 FILLER_WORDS = frozenset(
     ("oral", "by", "mouth", "po", "usp", "for", "powder", "extra", "regular", "strength")
     + ("low", "dose", "children's", "childrens", "infants'", "infants", "film", "coated")
@@ -187,6 +192,8 @@ def lookup_drug(text: str) -> DrugLookup:
         return DrugLookup(text=text, status="unresolved", message=message)
 
     source = re.sub(r"(?<=\d),(?=\d{3}\b)", "", text.lower())
+    for pattern, salt in SALT_ABBREVIATIONS.items():
+        source = re.sub(pattern, salt, source)
     source = re.sub(rf"(?:{NUMBER})\s*(?:{UNIT})?\s*\(\s*({NUMBER})\s*base\s*\)", r"\1", source)
     source = re.sub(r"\b\d+[ -]?(?:hr|hour)\b", " ", source)
     strengths = list(STRENGTH.finditer(source))

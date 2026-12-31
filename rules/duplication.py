@@ -1,13 +1,14 @@
 """Duplicate therapy: the same ingredient twice, or two drugs of one class."""
 
+import re
 from collections.abc import Iterable
 
 from core.schemas import Finding, FindingType, Severity
 from rules import policy
-from rules.amounts import amounts
+from rules.amounts import amounts, mg_per_unit
 from rules.context import Med, Review, is_known, make_finding
 from rules.names import classes_of
-from tools import check_dose, check_interactions
+from tools import calc_refill_timing, check_dose, check_interactions
 from tools.drugs import RELEASE_WORDS
 
 
@@ -62,6 +63,8 @@ def _same_drug(review: Review, med: Med) -> Finding | None:
     """Usually the refill or dose change of a medicine the patient already takes, under either
     its brand or generic name. Taking it too early is for rules/refills.py to report."""
     rx = review.rx
+    if why := _second_supply(review, med):
+        return _finding(review, [med], policy.DUPLICATION_SEVERITY, list(rx.ingredients), why)
     if _long_with_short(rx, med, rx.ingredients):
         review.note("duplication", f"Long- and short-acting {rx.label} are often combined.")
         return None
@@ -75,6 +78,54 @@ def _same_drug(review: Review, med: Med) -> Finding | None:
         f"The patient already takes {rx.label} in a different release form. Confirm this "
         "replaces it.",
     )
+
+
+def _second_supply(review: Review, med: Med) -> str | None:
+    """Why this controlled drug may be taken on top of the one on the profile, or None if it can
+    be read as its refill or replacement. Notes are untrusted, so they are not used here."""
+    rx = review.rx
+    if not (rx.lookup.schedule or review.case.prescription.schedule):
+        return None
+    text = f"{med.text} {med.directions.text if med.directions else ''}".lower()
+    both = f"The patient already takes {rx.label} ({med.text})"
+    specialty = (review.case.prescription.prescriber_specialty or "").lower()
+    named = [field for words, field in policy.PRESCRIBER_FIELDS.items() if re.search(words, text)]
+    same_field = any(re.search(field, specialty) for field in named)
+    if named and specialty and not same_field:
+        return f"{both} from a different type of prescriber. Confirm that both know about it."
+    if med.lookup.stated_mg == rx.lookup.stated_mg:
+        return None
+    if re.search(policy.OTHER_PRESCRIBER, text) and not same_field:
+        return f"{both} from another prescriber or clinic. Confirm that this replaces it."
+    fills = [f for m, f in review.fills if m.ingredients == med.ingredients]
+    used_up = [
+        calc_refill_timing(f.date_filled, f.days_supply, review.case.as_of, True).status
+        for f in fills
+    ]
+    if fills and all(status == "allowed" for status in used_up):
+        return None  # the old supply is finished, which fits a change of strength
+    if review.dose_flagged or _long_with_short(rx, med, rx.ingredients):
+        return None
+    for name in rx.lookup.dose_basis_ingredients:
+        ours = amounts(rx).daily_mg(name)
+        theirs = amounts(med).daily_mg(name)
+        if ours and theirs is None:  # no directions: assume it is taken as often as the new one
+            unit, new = mg_per_unit(med).get(name), mg_per_unit(rx).get(name)
+            theirs = ours * unit / new if unit and new else None
+        if not ours or not theirs:
+            continue
+        patient = review.case.patient
+        result = review.call(
+            check_dose, name, (ours + theirs) / 24, 24, patient.age, patient.weight_kg
+        )
+        too_much = result.ratio_to_max and result.ratio_to_max > 1
+        if too_much and "daily_dose" in result.exceeded or (result.ratio_to_usual or 0) > 1:
+            return (
+                f"{both} in another strength, and nothing on the profile shows that it was "
+                f"stopped. Both together are {ours + theirs:g} mg of {name} a day, above the "
+                "usual dose."
+            )
+    return None
 
 
 def _releases_differ(a: Med, b: Med) -> bool:
@@ -104,6 +155,7 @@ def class_duplicate(review: Review, med: Med) -> str | None:
     else:
         ours = {g for i in rx.ingredients for g in classes_of(i)}
         names = {g for i in med.ingredients for g in classes_of(i)} & ours
+        names -= policy.DUPLICATION_OK_CLASSES
     if names and _low_dose_aspirin(rx, med):
         review.note("duplication", "Low-dose aspirin was not counted as a second NSAID.")
         return None
@@ -119,10 +171,12 @@ def _low_dose_aspirin(rx: Med, med: Med) -> bool:
 
 
 def _class_severity(rx: Med, med: Med) -> Severity:
-    """Two opioids or two SSRIs are also a critical pair in the interaction table."""
+    """Critical if the pair or the class is, as for two opioids."""
     pairs = check_interactions(list(rx.ingredients), list(med.ingredients)).interactions
-    opioids = all(any("opioids" in classes_of(i) for i in m.ingredients) for m in (rx, med))
-    if opioids or any(hit.severity == policy.CRITICAL for hit in pairs):
+    ours, theirs = ({g for i in m.ingredients for g in classes_of(i)} for m in (rx, med))
+    if ours & theirs & policy.CRITICAL_DUPLICATE_CLASSES or any(
+        hit.severity == policy.CRITICAL for hit in pairs
+    ):
         return policy.CRITICAL
     return policy.DUPLICATION_SEVERITY
 
@@ -131,7 +185,11 @@ def _replaced(review: Review) -> Med | None:
     """The current product that this prescription continues: the same drug, preferably in the
     same strength. An over-the-counter strength is not assumed to be replaced by another one."""
     rx = review.rx
-    same = [m for m in review.current if m.ingredients and review.same_drug(m)]
+    same = [
+        m
+        for m in review.current
+        if m.ingredients and review.same_drug(m) and m.text not in review.stopped_for
+    ]
     strength = rx.lookup.stated_mg
 
     def added(med: Med) -> bool:

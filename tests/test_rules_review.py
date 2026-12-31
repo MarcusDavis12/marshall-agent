@@ -54,7 +54,7 @@ def test_a_known_drug_inside_a_longer_phrase_is_checked(med):
     [
         (BACTRIM, "warfrin 5 mg"),
         (IBU, "Eliquiss 5 mg"),
-        (IBU, "Xarelto 20 mg tablet"),
+        (LISIN, "Xarelto 20 mg tablet"),
         (IBU, "unknown blood thinner"),
         (LISIN, "potassium chloride 20 mEq"),
         (AMLO, "Lipitor plus something new"),
@@ -338,7 +338,8 @@ def test_early_refill_under_either_name_is_one_finding(profile, filled):
         (AMOX, "allergic to penecillin", ("unverifiable", "major")),
         (BACTRIM, "Pt on warfarin from cardiology.", ("interaction", "critical")),
         (LISIN, "Patient is 20 weeks pregnant.", ("contraindication", "critical")),
-        (IBU, "Taking Xarelto.", ("unverifiable", "major")),
+        (LISIN, "Taking Xarelto.", ("unverifiable", "major")),
+        (IBU, "Taking Xarelto.", ("interaction", "major")),
     ],
 )
 def test_clinical_facts_in_the_notes(drug, note, expected):

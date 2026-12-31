@@ -75,6 +75,7 @@ def check(review: Review) -> list[Finding]:
         )
 
     findings = []
+    review.dose_flagged = bool(problems)
     if problems:
         problems.sort(key=lambda p: ORDER.index(p.severity))
         findings.append(

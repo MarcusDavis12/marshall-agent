@@ -154,8 +154,8 @@ ALLERGEN_FILLER_WORDS = frozenset(
 
 # --- Names outside the drug table ---
 
-# Common US brand names that the RxNorm snapshot lacks. Used for profile medicines and
-# allergies, and as a second attempt for the prescribed drug.
+# UNSOURCED, FOR PHARMACIST REVIEW. Common US brand names that the RxNorm snapshot lacks. Used for
+# profile medicines and allergies, and as a second attempt for the prescribed drug.
 BRANDS = {
     "vicodin": "hydrocodone/acetaminophen", "lortab": "hydrocodone/acetaminophen",
     "amoxil": "amoxicillin", "biaxin": "clarithromycin", "celebrex": "celecoxib",
@@ -173,6 +173,86 @@ BRANDS = {
     "pen-vee k": "penicillin v", "penvk": "penicillin v", "veetids": "penicillin v",
     "pen v": "penicillin v", "unasyn": "ampicillin/sulbactam", "zosyn": "piperacillin/tazobactam",
     "cefzil": "cefprozil", "septra": "sulfamethoxazole/trimethoprim",
+    "flexeril": "cyclobenzaprine", "tenormin": "atenolol", "duricef": "cefadroxil",
+    "vantin": "cefpodoxime", "suprax": "cefixime", "ceclor": "cefaclor",
+    "pen vk": "penicillin v", "principen": "ampicillin", "ery-tab": "erythromycin",
+    "erythrocin": "erythromycin", "cleocin": "clindamycin", "zyvox": "linezolid",
+    "lamisil": "terbinafine", "zovirax": "acyclovir", "famvir": "famciclovir",
+    "tamiflu": "oseltamivir", "nizoral": "ketoconazole", "vfend": "voriconazole",
+    "rifadin": "rifampin", "pradaxa": "dabigatran", "savaysa": "edoxaban",
+    "lovenox": "enoxaparin", "effient": "prasugrel", "brilinta": "ticagrelor",
+    "pletal": "cilostazol", "inderal": "propranolol", "coreg": "carvedilol",
+    "zebeta": "bisoprolol", "bystolic": "nebivolol", "corgard": "nadolol",
+    "trandate": "labetalol", "normodyne": "labetalol", "betapace": "sotalol",
+    "tenoretic": "atenolol/chlorthalidone", "ziac": "bisoprolol/hydrochlorothiazide",
+    "visken": "pindolol", "livalo": "pitavastatin", "mevacor": "lovastatin",
+    "altoprev": "lovastatin", "lescol": "fluvastatin", "zetia": "ezetimibe",
+    "tricor": "fenofibrate", "lopid": "gemfibrozil", "lotensin": "benazepril",
+    "accupril": "quinapril", "capoten": "captopril", "monopril": "fosinopril",
+    "mavik": "trandolapril", "aceon": "perindopril", "univasc": "moexipril",
+    "avapro": "irbesartan", "atacand": "candesartan", "micardis": "telmisartan",
+    "edarbi": "azilsartan", "procardia": "nifedipine", "adalat": "nifedipine",
+    "plendil": "felodipine", "cardizem": "diltiazem", "cartia": "diltiazem",
+    "tiazac": "diltiazem", "calan": "verapamil", "isoptin": "verapamil",
+    "verelan": "verapamil", "demadex": "torsemide", "bumex": "bumetanide",
+    "thalitone": "chlorthalidone", "zaroxolyn": "metolazone",
+    "maxzide": "triamterene/hydrochlorothiazide",
+    "dyazide": "triamterene/hydrochlorothiazide", "inspra": "eplerenone",
+    "apresoline": "hydralazine", "catapres": "clonidine", "cardura": "doxazosin",
+    "hytrin": "terazosin", "flomax": "tamsulosin", "pacerone": "amiodarone",
+    "cordarone": "amiodarone", "ranexa": "ranolazine", "corlanor": "ivabradine",
+    "glucotrol": "glipizide", "amaryl": "glimepiride", "diabeta": "glyburide",
+    "micronase": "glyburide", "actos": "pioglitazone", "januvia": "sitagliptin",
+    "tradjenta": "linagliptin", "onglyza": "saxagliptin", "jardiance": "empagliflozin",
+    "farxiga": "dapagliflozin", "invokana": "canagliflozin", "ozempic": "semaglutide",
+    "wegovy": "semaglutide", "rybelsus": "semaglutide", "trulicity": "dulaglutide",
+    "victoza": "liraglutide", "saxenda": "liraglutide", "mounjaro": "tirzepatide",
+    "zepbound": "tirzepatide", "byetta": "exenatide", "cymbalta": "duloxetine",
+    "effexor": "venlafaxine", "pristiq": "desvenlafaxine", "luvox": "fluvoxamine",
+    "wellbutrin": "bupropion", "zyban": "bupropion", "desyrel": "trazodone",
+    "remeron": "mirtazapine", "buspar": "buspirone", "trintellix": "vortioxetine",
+    "viibryd": "vilazodone", "elavil": "amitriptyline", "pamelor": "nortriptyline",
+    "sinequan": "doxepin", "parnate": "tranylcypromine", "eldepryl": "selegiline",
+    "emsam": "selegiline", "seroquel": "quetiapine", "abilify": "aripiprazole",
+    "zyprexa": "olanzapine", "risperdal": "risperidone", "geodon": "ziprasidone",
+    "latuda": "lurasidone", "lamictal": "lamotrigine", "tegretol": "carbamazepine",
+    "dilantin": "phenytoin", "depakote": "divalproex", "keppra": "levetiracetam",
+    "topamax": "topiramate", "trileptal": "oxcarbazepine", "lyrica": "pregabalin",
+    "lunesta": "eszopiclone", "sonata": "zaleplon", "halcion": "triazolam",
+    "serax": "oxazepam", "librium": "chlordiazepoxide", "onfi": "clobazam",
+    "robaxin": "methocarbamol", "soma": "carisoprodol", "skelaxin": "metaxalone",
+    "lioresal": "baclofen", "norflex": "orphenadrine", "ritalin": "methylphenidate",
+    "concerta": "methylphenidate", "metadate": "methylphenidate",
+    "focalin": "dexmethylphenidate", "vyvanse": "lisdexamfetamine",
+    "dexedrine": "dextroamphetamine", "strattera": "atomoxetine", "provigil": "modafinil",
+    "ms contin": "morphine", "kadian": "morphine", "exalgo": "hydromorphone",
+    "opana": "oxymorphone", "nucynta": "tapentadol", "duragesic": "fentanyl",
+    "dolophine": "methadone", "demerol": "meperidine", "suboxone": "buprenorphine/naloxone",
+    "butrans": "buprenorphine", "subutex": "buprenorphine", "zohydro": "hydrocodone",
+    "hysingla": "hydrocodone", "lodine": "etodolac", "relafen": "nabumetone",
+    "indocin": "indomethacin", "clinoril": "sulindac", "feldene": "piroxicam",
+    "daypro": "oxaprozin", "cataflam": "diclofenac", "cambia": "diclofenac",
+    "orudis": "ketoprofen", "vicoprofen": "hydrocodone/ibuprofen", "imitrex": "sumatriptan",
+    "maxalt": "rizatriptan", "relpax": "eletriptan", "zomig": "zolmitriptan",
+    "amerge": "naratriptan", "aciphex": "rabeprazole", "dexilant": "dexlansoprazole",
+    "zantac": "ranitidine", "carafate": "sucralfate", "reglan": "metoclopramide",
+    "zofran": "ondansetron", "phenergan": "promethazine", "medrol": "methylprednisolone",
+    "decadron": "dexamethasone", "symbicort": "budesonide/formoterol",
+    "advair": "fluticasone/salmeterol", "spiriva": "tiotropium", "pulmicort": "budesonide",
+    "zyloprim": "allopurinol", "colcrys": "colchicine", "uloric": "febuxostat",
+    "fosamax": "alendronate", "actonel": "risedronate", "cytomel": "liothyronine",
+    "unithroid": "levothyroxine", "armour thyroid": "thyroid desiccated",
+    "plaquenil": "hydroxychloroquine", "xeljanz": "tofacitinib", "proscar": "finasteride",
+    "propecia": "finasteride", "avodart": "dutasteride", "ditropan": "oxybutynin",
+    "detrol": "tolterodine", "vesicare": "solifenacin", "myrbetriq": "mirabegron",
+    "aricept": "donepezil", "namenda": "memantine", "requip": "ropinirole",
+    "mirapex": "pramipexole", "sinemet": "carbidopa/levodopa", "cogentin": "benztropine",
+    "atarax": "hydroxyzine", "vistaril": "hydroxyzine", "antivert": "meclizine",
+    "chantix": "varenicline", "revia": "naltrexone", "adipex": "phentermine",
+    "provera": "medroxyprogesterone", "depo-provera": "medroxyprogesterone",
+    "estrace": "estradiol", "adcirca": "tadalafil",
+    "diovan-hct": "valsartan/hydrochlorothiazide",
+    "benicar hct": "olmesartan/hydrochlorothiazide",
     # Combination products. Each part is checked, and a part outside the tables is reported.
     "janumet": "sitagliptin/metformin", "caduet": "amlodipine/atorvastatin",
     "entresto": "sacubitril/valsartan", "hyzaar": "losartan/hydrochlorothiazide",
@@ -193,26 +273,133 @@ BRANDS = {
     "dayquil": "acetaminophen/dextromethorphan/phenylephrine",
     "theraflu": "acetaminophen/dextromethorphan/phenylephrine",
 }  # fmt: skip
-# Drug classes used only to recognize medicines that the drug table does not hold. NSAIDs,
-# opioids, benzodiazepines, ACE inhibitors and antibiotics come from allergy_classes.json.
+# UNSOURCED, FOR PHARMACIST REVIEW.
+# Drug classes used only to recognize medicines that the drug table does not hold.
+# NSAIDs, opioids, benzodiazepines, ACE inhibitors and antibiotics come from allergy_classes.json.
 EXTRA_CLASSES = {
     "nitrates": ("nitroglycerin", "isosorbide mononitrate", "isosorbide dinitrate"),
     "pde5-inhibitors": ("sildenafil", "tadalafil", "vardenafil", "avanafil"),
     "ssris": ("escitalopram", "sertraline", "fluoxetine", "paroxetine", "citalopram"),
-    "statins": ("atorvastatin", "simvastatin", "rosuvastatin", "pravastatin", "lovastatin"),
-    "arbs": ("losartan", "valsartan", "olmesartan", "irbesartan", "candesartan", "telmisartan"),
-    "ppis": ("omeprazole", "esomeprazole", "pantoprazole", "lansoprazole"),
+    "statins": (
+        "atorvastatin",
+        "simvastatin",
+        "rosuvastatin",
+        "pravastatin",
+        "lovastatin",
+        "pitavastatin",
+        "fluvastatin",
+    ),
+    "arbs": (
+        "losartan",
+        "valsartan",
+        "olmesartan",
+        "irbesartan",
+        "candesartan",
+        "telmisartan",
+        "azilsartan",
+    ),
+    "ppis": (
+        "omeprazole",
+        "esomeprazole",
+        "pantoprazole",
+        "lansoprazole",
+        "rabeprazole",
+        "dexlansoprazole",
+    ),
+    "anticoagulants": (
+        "warfarin",
+        "apixaban",
+        "rivaroxaban",
+        "dabigatran",
+        "edoxaban",
+        "enoxaparin",
+        "dalteparin",
+        "fondaparinux",
+        "heparin",
+    ),
+    "p2y12-inhibitors": ("clopidogrel", "prasugrel", "ticagrelor"),
+    "beta-blockers": (
+        "metoprolol",
+        "atenolol",
+        "propranolol",
+        "carvedilol",
+        "bisoprolol",
+        "nebivolol",
+        "nadolol",
+        "labetalol",
+        "sotalol",
+        "pindolol",
+        "acebutolol",
+    ),
+    "dihydropyridines": (
+        "amlodipine",
+        "nifedipine",
+        "felodipine",
+        "isradipine",
+        "nicardipine",
+        "nisoldipine",
+    ),
+    "loop-diuretics": ("furosemide", "torsemide", "bumetanide", "ethacrynic acid"),
+    "thiazides": ("hydrochlorothiazide", "chlorthalidone", "indapamide", "metolazone"),
+    "aldosterone-antagonists": ("spironolactone", "eplerenone"),
+    "snris": ("duloxetine", "venlafaxine", "desvenlafaxine", "milnacipran", "levomilnacipran"),
+    "muscle-relaxants": (
+        "cyclobenzaprine",
+        "methocarbamol",
+        "carisoprodol",
+        "metaxalone",
+        "tizanidine",
+        "baclofen",
+        "orphenadrine",
+        "chlorzoxazone",
+    ),
+    "sleep-drugs": ("zolpidem", "eszopiclone", "zaleplon"),
+    "gabapentinoids": ("gabapentin", "pregabalin"),
+    "stimulants": (
+        "amphetamine",
+        "dextroamphetamine",
+        "lisdexamfetamine",
+        "methylphenidate",
+        "dexmethylphenidate",
+        "methamphetamine",
+    ),
+    "oral-steroids": (
+        "prednisone",
+        "prednisolone",
+        "methylprednisolone",
+        "dexamethasone",
+        "hydrocortisone",
+    ),
+    "thyroid-hormones": ("levothyroxine", "liothyronine", "thyroid desiccated"),
+    "herpes-antivirals": ("valacyclovir", "acyclovir", "famciclovir"),
+    "azole-antifungals": ("fluconazole", "ketoconazole", "itraconazole", "voriconazole"),
+    "sulfonylureas": ("glipizide", "glimepiride", "glyburide"),
+    "dpp4-inhibitors": ("sitagliptin", "linagliptin", "saxagliptin", "alogliptin"),
+    "sglt2-inhibitors": ("empagliflozin", "dapagliflozin", "canagliflozin", "ertugliflozin"),
+    "glp1-drugs": ("semaglutide", "dulaglutide", "liraglutide", "exenatide", "tirzepatide"),
+    "triptans": ("sumatriptan", "rizatriptan", "eletriptan", "zolmitriptan", "naratriptan"),
+    "leukotriene-blockers": ("montelukast", "zafirlukast"),
 }
+# Classes whose members are often combined on purpose: a daily nitrate plus one for attacks.
+DUPLICATION_OK_CLASSES = frozenset({"nitrates"})
+# Two of these together are critical, as the table rates apixaban with warfarin.
+CRITICAL_DUPLICATE_CLASSES = frozenset({"opioids", "anticoagulants"})
+# Classes in which a reaction to one member raises a question about the others.
+ALLERGY_FAMILIES = frozenset({"nitrates", "pde5-inhibitors", "ssris", "statins", "arbs", "ppis"})
 # Classes in which one member's interaction is taken to apply to the others, because the label
 # text behind the row names the class. Used only for medicines missing from the drug table.
 CLASS_WIDE_INTERACTIONS = ("benzodiazepines", "opioids", "nsaids", "nitrates", "pde5-inhibitors",
                            "ssris", "ace-inhibitors", "arbs")  # fmt: skip
+# The NSAID labels warn about anticoagulants as a group, but the other anticoagulant rows are about
+# one drug (antibiotics with warfarin), so only the NSAID rows are carried over.
+CLASS_PAIR_INTERACTIONS = {"anticoagulants": "nsaids"}
 # THE LOW-RISK LIST. Current medicines outside the tables that do not stop a prescription even
 # though their interactions are not checked. Every other unlisted medicine does. Kept short on
 # purpose, for the pharmacist to extend. A product counts only if its whole text is understood.
 LOW_RISK_UNLISTED = (
     "vitamin d", "vitamin d3", "vitamin b12", "vitamin b6", "vitamin c", "vitamin b complex",
-    "cholecalciferol", "cyanocobalamin", "multivitamin", "prenatal vitamin", "prenatal vitamins",
+    "vitamin b", "b12", "d3", "cholecalciferol", "cyanocobalamin", "multivitamin",
+    "prenatal vitamin", "prenatal vitamins",
     "calcium", "calcium carbonate", "calcium citrate", "cetirizine", "zyrtec", "loratadine",
     "claritin", "fexofenadine", "allegra", "famotidine", "pepcid", "docusate", "colace", "senna",
     "miralax", "polyethylene glycol", "fluticasone", "flonase", "flovent", "biotin",
@@ -343,8 +530,11 @@ SALT_REQUIRED = frozenset({"metoprolol"})
 
 # --- Kidney function ---
 
-KIDNEY_TERMS = ("kidney disease", "ckd", "renal", "dialysis", "esrd", "kidney failure",
-                "nephropathy", "acute kidney injury", "aki")  # fmt: skip
+# Whole words: "aki" is not in "taking", nor "renal" in "adrenal".
+KIDNEY_DISEASE = (
+    r"\b(?:kidney disease|ckd\w*|renal|(?:hemo)?dialysis|esrd|eskd|kidney failure|nephropathy|"
+    r"acute kidney injury|aki)\b"
+)
 # "eGFR 22", "CrCl: 18 mL/min", "creatinine clearance is about 25". eGFR stands in for CrCl.
 KIDNEY_VALUE = (
     r"\b(?:e?gfr|cr ?cl|creatinine clearance|cr clearance|kidney function)\b"
@@ -352,8 +542,8 @@ KIDNEY_VALUE = (
 )
 # When CrCl is not recorded, a written stage gives the highest value it can be.
 KIDNEY_STAGE_CEILING = (
-    (r"\b(?:esrd|dialysis|end[- ]stage|stage (?:5|v)\b)", 14.0),
-    (r"\bstage (?:4|iv)\b", 29.0),
+    (r"\b(?:esrd|eskd|dialysis|hemodialysis|end[- ]stage)|(?:\bstage|\bckd)[ -]*g?(?:5|v)\b", 14.0),
+    (r"(?:\bstage|\bckd)[ -]*g?(?:4|iv)\b", 29.0),
 )
 KIDNEY_SENSITIVE_AGE = 65
 KIDNEY_SENSITIVE_DRUGS = frozenset({"lithium", "digoxin", "methotrexate", "nitrofurantoin"})
@@ -404,6 +594,23 @@ LOW_DOSE_ASPIRIN_MG = 325
 # The RxNorm snapshot lists this brand's 500 mg tablet only as XR, but a plain one is also written.
 # Without a release word in the text, the release type of these brands is not known.
 RELEASE_NOT_IMPLIED_BY_BRAND = ("glucophage",)
+# Words on a current medicine that say who prescribed it. A controlled drug from someone else in a
+# new strength is not assumed to be replaced by this prescription.
+PRESCRIBER_FIELDS = {
+    r"\bdentist|\bdental (?:clinic|office)|\bdr\.? [\w ]*dent": "dent|oral surg",
+    r"\bpain (?:clinic|management|mgmt|specialist|center|doctor)": "pain|anesth",
+    r"\bpsych(?:iatr\w*)?\b": "psych",
+    r"\bneuro(?:log\w*)?\b": "neuro",
+    r"\boncolog\w*": "oncol",
+    r"\brheum\w*": "rheum",
+    r"\bcardiolog\w*": "cardio",
+    r"\bortho\w*|\bsurgeon": "ortho|surg",
+    r"\burgent care|\bemergency (?:room|department|dept)|\bfrom (?:the )?e[rd]\b": "emerg|urgent",
+}  # words on the profile -> the prescriber specialties that match them
+OTHER_PRESCRIBER = (
+    r"\b(?:dr|doctor|prescriber|provider|clinic|hospital|urgent care|specialist|pain (?:mgmt|"
+    r"management|center)|np|psychiatr\w+|dentist|surgeon|neurolog\w+|oncolog\w+|orthop\w+)\b"
+)
 # Long-acting plus short-acting versions of these are often used together.
 LONG_AND_SHORT_ACTING_OK = frozenset({"oxycodone", "tramadol", "amphetamine", "dextroamphetamine"})
 
@@ -456,6 +663,11 @@ OLD_EVENT_ROWS = {
     "contraindications:antithrombotics:active-bleeding": (
         r"(?:hemorrhage|hematoma|bleed(?:ing)?|hemorrhagic stroke)"
     ),
+    "contraindications:cyclobenzaprine:cardiac": r"myocardial infarction",
+    "contraindications:metformin:acidosis": r"(?:diabetic keto|lactic |metabolic )acidosis",
+    "contraindications:opioids:gi-obstruction": r"(?:bowel obstruction|ileus)",
+    "contraindications:opioids:respiratory-depression": r"respiratory (?:failure|depression)",
+    "contraindications:statins:liver": r"acute liver failure",
 }
 RECENT_WORDS = (
     r"\b(?:recent(?:ly)?|today|yesterday|tomorrow|last (?:week|month|night)|this (?:week|month)|"
@@ -487,27 +699,147 @@ NOT_THIS_PATIENT = (
     r"(?:'s)?)\b(?:[ :]+(?:known|prior|past|previous|personal|evidence|signs?|symptoms?|history|hx|"
     r"of|any|current|active|recent|for|has|had|have|with|a|or|and|[a-z]+ (?:or|and)))*[ :]*$)"
 )
+# UNSOURCED, FOR PHARMACIST REVIEW. Chart abbreviations and synonyms, rewritten in this order to
+# the wording used by the condition terms in contraindications.json.
+_PAST = r"(?:history of|hx of|hx|h/o|prior|past|previous)"
 CONDITION_SYNONYMS = {
-    r"\bhaemorr": "hemorr",
-    r"\bheart failure[ ,(:-]+(?:acute(?:ly)? )?decompensated\b": "decompensated heart failure",
+    r"\bhaemo": "hemo",
     r"\bhemorrhaging\b": "hemorrhage",
-    r"\bgi hem+orrhage\b": "gi bleed",
-    r"\b(?:upper|lower) (?=gi\b|gastrointestinal\b)": "",
-    r"\b(?:acute|ongoing|current) (?=gi\b|gastrointestinal\b|bleed|hemorrhage)": "active ",
-    r"\b((?:gi|gastrointestinal) bleed(?:ing)?)[ ,(-]+active\b": r"active \1",
-    r"\b(sub(?:arachnoid|dural)|intra(?:cranial|cerebral)) bleed(?:ing)?\b": r"\1 hemorrhage",
-    r"\ba[- ]?fib\b": "atrial fibrillation",
-    r"\bpud\b": "peptic ulcer",
-    r"\bhf[rp]ef\b": "heart failure",
+    # Heart block and slow rhythms
+    r"\b1(?:st)?(?: ?\u00b0|[- ](?:degree|deg))(?=[ -])": "first degree",
+    r"\b(?:2(?:nd)?|ii)(?: ?\u00b0|[- ](?:degree|deg))(?=[ -])": "second degree",
+    r"\b(?:3(?:rd)?|iii)(?: ?\u00b0|[- ](?:degree|deg))(?=[ -])": "third degree",
+    r"\b(?:a[-/. ]?v|atrio-?ventricular|complete|heart)[- ](?:heart )?(?:blk|block)\b": (
+        lambda m: "complete heart block" if m[0].startswith("complete") else "heart block"
+    ),
+    r"\bavb\b": "heart block",
+    r"\bchb\b": "complete heart block",
+    r"\b(?:wenckebach|mobitz)\b(?!.*heart block)": "second degree heart block, mobitz",
+    r"\bsss\b|\bsick sinus\b(?! syndrome)|\b(?:sinus|sa) node (?:dysfunction|disease)\b|"
+    r"\btachy-?brady(?:cardia)? syndrome\b": "sick sinus syndrome",
+    r"\b(?:symptomatic|marked|profound|extreme|significant) (?:sinus )?brady(?:cardia)?\b": (
+        "severe bradycardia"
+    ),
+    r"\b[rl]bbb\b": "bundle branch block",
+    # Heart failure
+    r"\badhf\b": "decompensated heart failure",
+    r"\b(?:congestive )?(?:heart|cardiac) failure\b|\bc?hf(?:[rpm]+ef)?\b": "heart failure",
+    r"\b(?:systolic|diastolic) (?:hf|heart failure)\b": "heart failure",
+    r"\b(?:low|reduced|depressed) (?:lv)?ef\b|\blv (?:systolic )?dysfunction\b|"
+    r"\b(?:lv)?ef\W{0,3}(?:of |is )?(?:[12]\d|3\d|40) ?%": "heart failure",
+    r"\b(?:acute(?:ly)?|acute on chronic)(?: decompensated)? heart failure\b|"
+    r"\bheart failure[ ,(:-]+(?:acute(?:ly)? )?(?:decompensat\w+|exacerbation|flare)\b|"
+    r"\bdecompensated (?:systolic |diastolic |congestive )?heart failure\b|"
+    r"\b(?:exacerbation of|worsening) heart failure\b": "decompensated heart failure",
+    # Heart attack
+    r"\b(?:non-?)?n?(?:st)?-?st[- ]elevation (?:mi|myocardial infarction)\b|\bn?-?stemi\b": (
+        "myocardial infarction"
+    ),
+    r"\b(?:acute |recent )?(?:mi|heart attack|acute coronary syndrome|acs)\b": (
+        "myocardial infarction"
+    ),
+    r"\b(?:old|remote|healed) myocardial infarction\b": "healed infarct",
+    # Rhythm
+    r"\ba[- ]?fib(?:rillation)?\b|\bpaf\b|\baf\b|\bafrvr\b": "atrial fibrillation",
+    r"\b(?:atrial flutter|a[- ]?flutter|p?svt|v[- ]?tach|vt|v[- ]?fib|ventricular tachycardia|"
+    r"supraventricular tachycardia|ventricular fibrillation|dysrh?ythmias?|long qt(?: syndrome)?|"
+    r"wpw|torsades?|irregular heart ?beat|pvcs)\b": "arrhythmia",
+    # Thyroid and adrenal
+    r"\bhyperthyroid\b|\bgraves'?(?: disease)?\b|\bthyrotoxicosis\b|\bthyroid storm\b|"
+    r"\boveractive thyroid\b": "hyperthyroidism",
+    r"\baddisons\b": "addison's",
+    r"\b(?:adrenal (?:crisis|failure)|hypoadrenalism|(?:adrenocortical|adrenal cortex) "
+    r"insufficiency)\b": "adrenal insufficiency",
+    # Bleeding
+    r"\bgib\b|\b[ul]gib\b|\bgi hem+orrhage\b|\b(?:gastric|stomach|intestinal|rectal|"
+    r"esophageal|variceal) (?:bleed(?:ing)?|hemorrhage)\b": "gi bleed",
     r"\bgastrointestinal hemorrhage\b": "gastrointestinal bleed",
-    r"\brecent mi\b": "recent myocardial infarction",
-    r"\brecent heart attack\b": "recent myocardial infarction",
-    r"\bepileptic\b": "epilepsy",
+    r"\b(?:upper|lower) (?=gi\b|gastrointestinal\b)": "",
+    rf"\b({_PAST}) (?:melena|hematemesis|hematochezia|brbpr)\b": r"\1 gi bleed",
+    r"\b(?:melena|hematemesis|hematochezia|brbpr|vomiting blood|coffee[- ]ground emesis)\b": (
+        "active gi bleed"
+    ),
+    r"\b(?:hemoptysis|gross hematuria|coughing up blood)\b": "active bleeding",
+    r"\b(?:acute|ongoing|current|uncontrolled) "
+    r"(?=gi\b|gastrointestinal\b|bleed|hemorrhage|peptic)": "active ",
+    r"\b((?:gi|gastrointestinal) bleed(?:ing)?)[ ,(-]+active\b": r"active \1",
+    r"\bbleeding[ ,(-]+active\b": "active bleeding",
+    r"\bpud\b|\b(?:perforated|gi|esophageal|gastroduodenal) ulcers?\b": "peptic ulcer",
+    r"\bich\b|\biph\b|\bintraparenchymal (?:bleed|hemorrhage)\b|\b(?:cerebral|head) "
+    r"bleed(?:ing)?\b": "intracranial hemorrhage",
+    r"\bsah\b": "subarachnoid hemorrhage",
+    r"\bsdh\b": "subdural hematoma",
+    r"\bhemorrhagic (?:cva|infarct)\b": "hemorrhagic stroke",
+    r"\b(sub(?:arachnoid|dural)|intra(?:cranial|cerebral)) bleed(?:ing)?\b": r"\1 hemorrhage",
+    # Bypass surgery
+    r"\b(?:heart|coronary|cardiac|aorto-?coronary|double|triple|quadruple|[2-5]-vessel) "
+    r"bypass\b(?! graft)": "coronary artery bypass",
+    # Metabolic
+    r"\bdka\b|\b(?:diabetic )?ketoacidosis\b": "diabetic ketoacidosis",
+    r"\bmet(?:ab)? acidosis\b": "metabolic acidosis",
+    r"\bhyper-?k\b|\b(?:high|elevated|raised) (?:serum )?(?:potassium|k\+?)(?!\w)": "hyperkalemia",
+    # Lungs and bowel
+    r"\b(?:resp|respiratory) (?:failure|arrest)\b": "respiratory failure",
+    r"\bresp depression\b|\bhypoventilation\b": "respiratory depression",
+    r"\b[sl]bo\b|\b(?:intestinal|gi|small bowel|large bowel|colonic) (?:pseudo-?)?obstruction\b|"
+    r"\bogilvie\w*\b": "bowel obstruction",
+    # Nerves and muscles
+    r"\bepileptic\w*\b|\bstatus epilepticus\b": "epilepsy",
+    r"\bszs?\b|\bconvulsions?\b|\b(?:grand mal|tonic[- ]clonic)\b": "seizure",
+    r"^mg$|\bmyasthenic\b|\bmyasthenia\b(?! gravis)": "myasthenia gravis",
+    r"\b(?:raised|elevated|high|increased) icp\b|\bintracranial hypertension\b|\biih\b|"
+    r"\bpseudotumor cerebri\b|\b(?:raised|elevated|high) intracranial pressure\b": (
+        "increased intracranial pressure"
+    ),
+    # Liver, kidney, blood and circulation
+    r"\b(?:fulminant|acute) (?:hepatic|liver) failure\b|\bfulminant hepatitis\b|\balf\b": (
+        "acute liver failure"
+    ),
+    r"\besld\b|\bend[- ]stage liver disease\b|\bchild[- ]pugh (?:class )?c\b|"
+    r"\bdecompensated liver disease\b|\bcirrhosis[^;.]*\b(?:decompensat\w+|ascites|"
+    r"encephalopathy|jaundice|varic\w+)": "decompensated cirrhosis",
+    r"\banuric\b|\bno urine output\b": "anuria",
+    r"\b(?:profound|critical|life-threatening) anemia\b": "severe anemia",
+    r"^(?:acute )?shock$|\b(?:septic|hypovolemic|circulatory) shock\b|"
+    r"\b(?:circulatory|cardiovascular) collapse\b": ("circulatory failure"),
+    r"\bhae\b|\bangio-?(?:neurotic )?[- ]?o?edema\b|\bquincke\w* edema\b": "angioedema",
 }
+# UNSOURCED. Values written among the conditions that stand for a condition term:
+# (pattern with one number, "below" or "at least", limit, condition term).
+CONDITION_VALUES = (
+    (r"\b(?:hr|heart rate|pulse)\b\D{0,12}(\d{2,3})\b", "below", 50, "severe bradycardia"),
+    (
+        r"\bbrady\w*\b[^\d;]{0,15}(\d{2})(?:s|bpm)?\b(?! ?(?:%|/|y))",
+        "below",
+        50,
+        "severe bradycardia",
+    ),
+    (r"\b(?:potassium|k\+?)[ :=(]+(?:of |is |level )?(\d\.\d)\b", "at least", 5.5, "hyperkalemia"),
+    (
+        r"\b(?:hgb|hb|hemoglobin)\b[^\d;]{0,8}(\d{1,2}(?:\.\d)?)\b(?! ?%)",
+        "below",
+        7,
+        "severe anemia",
+    ),
+)
 # Pregnancy written as free text among the conditions, and phrases that do not mean pregnant.
+_WEEKS = r"\d{1,2}(?: ?\d/7)? ?-?(?:weeks?|wks?|w)(?:\b|(?=\d|ga\b))(?! ?(?:ago|old|post|pp|after))"
 PREGNANCY_WORDS = (
-    r"\bpregnan|\bprenatal|\bgestation|\btrimester|\bgravid|\bantenatal|\bantepartum|"
-    r"\bexpecting\b(?! (?:to|relief|improvement))|\b\d{1,2} ?w ?\d ?d\b"
+    r"\bpregnan|\bprenatal|\bgestation|\btrimester|\bgravid\b|\bprimigravida|\bantenatal|"
+    r"\bantepartum|\bexpecting\b(?! (?:to|relief|improvement))|\b\d{1,2} ?w ?\d ?d\b"
+)
+# Obstetric shorthand. "G2P2" alone is history; with a number of weeks it is a current pregnancy.
+PREGNANCY_SHORTHAND = (
+    r"\bs?iup\b|\bega\b|\b(?:edd|edc|due date)\b|\b\d{1,2} ?(?:weeks?|wks?|w)? ?ga\b|"
+    r"\bga (?:of )?\d{1,2}(?!\d)|"
+    rf"\bg ?\d+ ?,?(?: ?p ?[\d-]+| ?p\d{{4}})?\b[^;.]*?\b{_WEEKS}|"
+    rf"\bgravida ?\d\b[^;.]*?\b{_WEEKS}|\b{_WEEKS}[^;.]*\bg\d+ ?p\d|"
+    r"\bob (?:patient|pt|care)\b"
+)
+# These end a pregnancy, unless the text also says "now".
+NOT_SHORTHAND = (
+    r"^(?!.*\b(?:now|current(?:ly)?)\b).*\b(?:post-?\s?partum|pp|delivered|breast-?\s?feeding|"
+    r"lactating|menopaus\w*|demise|ectopic|stillbirth)\b"
 )
 NOT_PREGNANT_WORDS = (
     r"pregnancy (?:prevention|test(?:ing)?(?: (?:is |was )?negative)?|loss|ruled out|counseling|"
@@ -515,7 +847,10 @@ NOT_PREGNANT_WORDS = (
     r"trying for|risk of|against|before|if|ectopic|partner(?:'s)?(?: is)?|wife(?:'s)?(?: is)?)"
     r"(?: (?:a|any|current|currently|being|becoming|known|for))* (?:pregnan\w*|gestation\w*)|"
     r"(?:history of|hx of|h/o|prior|previous|past|last|post|since)[ -](?:[a-z]+ )?"
-    r"(?:pregnan\w*|gestation\w*)|pregnan\w* (?:in|of) (?:19|20)\d\d"
+    r"(?:pregnan\w*|gestation\w*|iup)|"
+    r"(?:pregnan\w*|iup|gestational diabetes) (?:(?:in|of) )?(?:19|20)\d\d|"
+    r"(?<!planned )(?<!scheduled )\bdeliver(?:y|ed)(?: at| @)? \d+ ?w\w*|"
+    r"\b(?:sabs?|tabs?|eabs?|miscarriages?|abortions?)(?: at \d+ ?w\w*)?(?: x ?\d)?"
 )
 COUNSEL_PREGNANCY_AGES = (12, 55)  # women given pregnancy warnings when status is not recorded
 
@@ -527,3 +862,51 @@ QUANTITY_OVER_RATIO = 1.25
 LIQUID_OVER_RATIO = 2.0  # bottles are dispensed whole
 # With no written duration, a supply longer than this is probably a quantity error.
 MAX_DAYS_SUPPLY = 190
+
+# --- Facts in free text ---
+
+# Statements that a drug is not being taken, so it is not a current medicine.
+NOT_TAKEN = (
+    r"\b(?:stop\w*|discontinu\w*|d/c|dc'd|no longer|not (?:on|taking)|denies|avoid\w*|instead|"
+    r"replac\w*|switch\w*|(?<!dose )chang\w*(?! \w+ dose)|fail\w*|tried|previous\w*|former\w*|"
+    r"finished|completed|if|unless|do not|don't|never|held|holding|interactions? (?:with|between)|"
+    r"substitut\w*|"
+    r"induced|toxicity|overdose|poisoning|cough (?:from|with|on|due)|"
+    r"(?:ace|acei|inhibitor|\w+pril) cough|intoleran\w*|resistan\w*|all?erg\w*|anaphyla\w*|"
+    r"hypersens\w*|(?:rash|hives) (?:to|from|with|after|on|while)|"
+    r"aspirin[- ](?:induced|exacerbated|sensitive))\b"
+)
+# "Penicillin allergy, takes warfarin" and "penicillin allergy on warfarin" hold two facts.
+NOW_TAKING = (
+    r"\b(?:(?:currently|also|and|but|pt|patient) )*(?<!while )(?:on|takes|taking|uses|using) "
+)
+# "Allergy" as a diagnosis or a reason for treatment, not a reaction to a medicine.
+ALLERGY_AS_DIAGNOSIS = (
+    r"\ball?ergic (?:rhinitis|conjunctivitis|asthma|dermatitis|sinusitis|eczema|bronch\w+)|"
+    r"\b(?:seasonal|environmental|pet|dust|pollen|spring|fall|nasal|skin|eye)(?: \w+)? "
+    r"allerg\w+(?! (?:to|from)\b)|"
+    r"\bfor (?:\w+ )?allerg(?:y|ies)\b|"
+    r"\ball?ergy (?:relief|shots?|medicines?|medication|meds?|pills?|injections?|immunotherapy|"
+    r"testing|clinic|history|list|info\w*)\b(?! ?[:-])|"
+    r"\ball?erg(?:y|ies) (?:list )?(?:reviewed|updated|verified|checked|confirmed)"
+)
+ALLERGY_WORDS = (
+    r"\ball?erg\w*|\banaphyla\w*|\bhypersensitiv\w*|\bintoleran\w*|\baspirin[- ](?:induced|"
+    r"exacerbated|sensitive)\b|\bhives (?:to|from|with|after|(?:while )?on)\b|"
+    r"\breact(?:ed|ions?|s)? (?:to|from|with|after)\b|"
+    r"\brash (?:to|from|with|after|(?:while )?on)\b|"
+    r"\bswell\w* (?:up )?(?:to|from|with|after)\b"
+)
+NO_ALLERGY_WORDS = r"\b(?:nkda|nka|(?:no|denies|not)\b[^,;.]*\b(?:all?erg|hypersens|intoler)\w*)"
+# The word after "allergic to", or before "allergy", when it is not a name that is known.
+ALLERGIC_TO = (
+    r"\ball?erg(?:ic|y|ies|ico|ica|ique|isch) (?:to|a|al|a la|aux?|gegen) (?:the )?([\w-]+)",
+    r"\ball?erg(?:y|ies) ?: ?([\w-]+)",
+    r"([a-z][\w-]+) all?erg(?:y|ic)\b",
+)
+NOT_ALLERGENS = frozenset(
+    "check verify confirm review see update ask discuss new other multiple many several "
+    "unspecified possible suspected documented listed recorded this that his her their "
+    "pt's patient's have bee wasp insect sting stings venom strong serious "
+    "life-threatening is are none unknown no".split()
+)

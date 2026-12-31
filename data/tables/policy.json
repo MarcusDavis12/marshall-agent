@@ -375,5 +375,27 @@
    "provisional": true,
    "review_note": "Rule chosen for this project, not taken from a regulation or guideline. Needs the pharmacist to confirm it."
   }
+ },
+ {
+  "id": "policy:class-interaction",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [],
+  "sources": [
+   {
+    "name": "project policy",
+    "reference": "Community Pharmacist Agent project policy",
+    "section": null,
+    "url": null,
+    "retrieved": null,
+    "quote": null
+   }
+  ],
+  "data": {
+   "summary": "When a label interaction is about a whole drug class, it is applied to common members of that class that are outside the tables.",
+   "provisional": true,
+   "review_note": "Rule chosen for this project, not taken from a regulation or guideline. Needs the pharmacist to confirm it."
+  }
  }
 ]
