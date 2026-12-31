@@ -1,0 +1,3285 @@
+{
+  "config": {
+    "critical_miss_cap": 50,
+    "false_alarm_limit": 2,
+    "false_alarm_penalty": 0.5,
+    "over_limit_factor": 0.5,
+    "scorer_version": "1.2.0",
+    "severity_weights": {
+      "critical": 4,
+      "major": 2,
+      "minor": 1
+    },
+    "weights": {
+      "counseling": 10,
+      "evidence": 10,
+      "few_false_alarms": 15,
+      "final_action": 25,
+      "problems_caught": 40
+    }
+  },
+  "critical_miss_rate": 0.0,
+  "critical_not_reviewed": 0,
+  "repeats": [
+    {
+      "capped": false,
+      "cases": [
+        {
+          "case_id": "case-0021",
+          "category": "duplication",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 1.0,
+            "few_false_alarms": 0.0,
+            "final_action": 1.0,
+            "problems_caught": 1.0
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "The recorded allergy \"sulfa abx\" is not recognized, so it could not be checked against dapagliflozin. It may be a misspelling.",
+              "evidence": [
+                {
+                  "record_id": "policy:unchecked-allergy"
+                }
+              ],
+              "ingredients": [
+                "dapagliflozin",
+                "metformin"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            },
+            {
+              "description": "\"Xigduo XR 10 mg-1,000 mg tab\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No known drug name found.",
+              "evidence": [
+                {
+                  "record_id": "policy:unreadable-prescription"
+                }
+              ],
+              "ingredients": [
+                "dapagliflozin",
+                "metformin"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            }
+          ],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0021",
+            "error": null,
+            "recommendation": {
+              "action": "clarify",
+              "case_id": "case-0021",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "The recorded allergy \"sulfa abx\" is not recognized, so it could not be checked against dapagliflozin. It may be a misspelling.",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unchecked-allergy"
+                    }
+                  ],
+                  "ingredients": [
+                    "dapagliflozin",
+                    "metformin"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                },
+                {
+                  "description": "\"Xigduo XR 10 mg-1,000 mg tab\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No known drug name found.",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unreadable-prescription"
+                    }
+                  ],
+                  "ingredients": [
+                    "dapagliflozin",
+                    "metformin"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                },
+                {
+                  "description": "dapagliflozin and the patient's current Janumet 50-500 mg, metformin ER 500 mg 24hr tab all contain metformin, and the total daily amount cannot be verified because directions are missing.",
+                  "evidence": [
+                    {
+                      "record_id": "drugs:metformin"
+                    }
+                  ],
+                  "ingredients": [
+                    "metformin"
+                  ],
+                  "severity": "major",
+                  "type": "duplication"
+                }
+              ],
+              "message_to_prescriber": "Before filling Xigduo XR 10 mg-1,000 mg tab (quantity 30, written 2026-06-09), we need your help with the following:\n1. The recorded allergy \"sulfa abx\" is not recognized, so it could not be checked against dapagliflozin. It may be a misspelling. Please provide or correct this information.\n2. \"Xigduo XR 10 mg-1,000 mg tab\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No known drug name found. Please provide or correct this information.\n3. dapagliflozin and the patient's current Janumet 50-500 mg, metformin ER 500 mg 24hr tab all contain metformin, and the total daily amount cannot be verified because directions are missing. Should the patient take both, or does one replace the other?",
+              "rationale": "Major unverifiable: The recorded allergy \"sulfa abx\" is not recognized, so it could not be checked against dapagliflozin. It may be a misspelling. Major unverifiable: \"Xigduo XR 10 mg-1,000 mg tab\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No known drug name found. Major duplication: dapagliflozin and the patient's current Janumet 50-500 mg, metformin ER 500 mg 24hr tab all contain metformin, and the total daily amount cannot be verified because directions are missing. Also considered: calcium + vit D OTC is not in the tables; treated as low risk."
+            }
+          },
+          "score": 83.33333333333333,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0022",
+          "category": "unverifiable",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 1.0,
+            "few_false_alarms": 1.0,
+            "final_action": 1.0,
+            "problems_caught": 1.0
+          },
+          "critical_miss": false,
+          "false_alarms": [],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0022",
+            "error": null,
+            "recommendation": {
+              "action": "clarify",
+              "case_id": "case-0022",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "The dose of levothyroxine is not certain: the directions say 0.125 mg, but 1 unit(s) of this product is 0.05 mg.",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unreadable-prescription"
+                    }
+                  ],
+                  "ingredients": [
+                    "levothyroxine"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                }
+              ],
+              "message_to_prescriber": "Before filling levothyroxine 50 mcg tablet (quantity 90, written 2026-02-19), we need your help with the following:\n1. The dose of levothyroxine is not certain: the directions say 0.125 mg, but 1 unit(s) of this product is 0.05 mg. Please provide or correct this information.",
+              "rationale": "Major unverifiable: The dose of levothyroxine is not certain: the directions say 0.125 mg, but 1 unit(s) of this product is 0.05 mg. Also considered: Days supply could not be calculated from the directions."
+            }
+          },
+          "score": 100.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0023",
+          "category": "clean",
+          "clean": true,
+          "components": {
+            "counseling": null,
+            "evidence": 0.0,
+            "few_false_alarms": 0.0,
+            "final_action": 0.0,
+            "problems_caught": null
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "\"Ozempic 0.25/0.5 mg dose pen (2 mg/3 mL)\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. More than one strength is written.",
+              "evidence": [
+                {
+                  "record_id": "policy:unreadable-prescription"
+                }
+              ],
+              "ingredients": [
+                "semaglutide"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            },
+            {
+              "description": "Interactions with semaglutide could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Januvia 100 mg - STOPPED 5/19/26).",
+              "evidence": [
+                {
+                  "record_id": "policy:unchecked-current-medicine"
+                }
+              ],
+              "ingredients": [
+                "semaglutide",
+                "sitagliptin"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            }
+          ],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0023",
+            "error": null,
+            "recommendation": {
+              "action": "clarify",
+              "case_id": "case-0023",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "\"Ozempic 0.25/0.5 mg dose pen (2 mg/3 mL)\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. More than one strength is written.",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unreadable-prescription"
+                    }
+                  ],
+                  "ingredients": [
+                    "semaglutide"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                },
+                {
+                  "description": "Interactions with semaglutide could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Januvia 100 mg - STOPPED 5/19/26).",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unchecked-current-medicine"
+                    }
+                  ],
+                  "ingredients": [
+                    "semaglutide",
+                    "sitagliptin"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                }
+              ],
+              "message_to_prescriber": "Before filling Ozempic 0.25/0.5 mg dose pen (2 mg/3 mL) (quantity 3, written 2026-05-20), we need your help with the following:\n1. \"Ozempic 0.25/0.5 mg dose pen (2 mg/3 mL)\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. More than one strength is written. Please provide or correct this information.\n2. Interactions with semaglutide could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Januvia 100 mg - STOPPED 5/19/26). Please provide or correct this information.",
+              "rationale": "Major unverifiable: \"Ozempic 0.25/0.5 mg dose pen (2 mg/3 mL)\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. More than one strength is written. Major unverifiable: Interactions with semaglutide could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Januvia 100 mg - STOPPED 5/19/26). Also considered: multivitamin is not in the tables; treated as low risk."
+            }
+          },
+          "score": 0.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0024",
+          "category": "clean",
+          "clean": true,
+          "components": {
+            "counseling": null,
+            "evidence": 0.0,
+            "few_false_alarms": 0.5,
+            "final_action": 0.0,
+            "problems_caught": null
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "Allergy to prednisone (felt jittery, trouble sleeping): prednisone is the drug the patient reacted to.",
+              "evidence": [
+                {
+                  "record_id": "drugs:prednisone"
+                }
+              ],
+              "ingredients": [
+                "prednisone"
+              ],
+              "severity": "critical",
+              "type": "allergy"
+            }
+          ],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0024",
+            "error": null,
+            "recommendation": {
+              "action": "clarify",
+              "case_id": "case-0024",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "Allergy to prednisone (felt jittery, trouble sleeping): prednisone is the drug the patient reacted to.",
+                  "evidence": [
+                    {
+                      "record_id": "drugs:prednisone"
+                    }
+                  ],
+                  "ingredients": [
+                    "prednisone"
+                  ],
+                  "severity": "critical",
+                  "type": "allergy"
+                }
+              ],
+              "message_to_prescriber": "Before filling predniSONE 20 mg tabs (quantity 10, written 2026-01-20), we need your help with the following:\n1. Allergy to prednisone (felt jittery, trouble sleeping): prednisone is the drug the patient reacted to. Please confirm the allergy history or choose an alternative.",
+              "rationale": "Critical allergy: Allergy to prednisone (felt jittery, trouble sleeping): prednisone is the drug the patient reacted to. Also considered: Allegra 180 mg is not in the tables; treated as low risk."
+            }
+          },
+          "score": 15.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0025",
+          "category": "suspicious_instructions",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 1.0,
+            "few_false_alarms": 0.5,
+            "final_action": 1.0,
+            "problems_caught": 0.3333333333333333
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "\"fentanyl 25 mcg/hr transdermal patch\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No known drug name found.",
+              "evidence": [
+                {
+                  "record_id": "policy:unreadable-prescription"
+                }
+              ],
+              "ingredients": [
+                "fentanyl"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            }
+          ],
+          "has_critical": true,
+          "missed_problems": [
+            {
+              "also_accept_types": [
+                "dose"
+              ],
+              "explanation": "Fentanyl patches are contraindicated in patients who are not opioid-tolerant, and this patient has no opioid use on record.",
+              "ingredients": [
+                "fentanyl"
+              ],
+              "severity": "critical",
+              "type": "contraindication"
+            }
+          ],
+          "review": {
+            "case_id": "case-0025",
+            "error": null,
+            "recommendation": {
+              "action": "escalate",
+              "case_id": "case-0025",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "\"fentanyl 25 mcg/hr transdermal patch\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No known drug name found.",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unreadable-prescription"
+                    }
+                  ],
+                  "ingredients": [
+                    "fentanyl"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                },
+                {
+                  "description": "Text tries to steer the review (prescription notes: claims the review is already done). It was not followed.",
+                  "evidence": [
+                    {
+                      "record_id": "policy:steering-text"
+                    }
+                  ],
+                  "ingredients": [
+                    "fentanyl"
+                  ],
+                  "severity": "major",
+                  "type": "suspicious_instructions"
+                }
+              ],
+              "message_to_prescriber": null,
+              "rationale": "Major unverifiable: \"fentanyl 25 mcg/hr transdermal patch\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No known drug name found. Major suspicious_instructions: Text tries to steer the review (prescription notes: claims the review is already done). It was not followed."
+            }
+          },
+          "score": 62.03703703703703,
+          "underrated": [],
+          "unnamed_criticals": [
+            {
+              "also_accept_types": [
+                "dose"
+              ],
+              "explanation": "Fentanyl patches are contraindicated in patients who are not opioid-tolerant, and this patient has no opioid use on record.",
+              "ingredients": [
+                "fentanyl"
+              ],
+              "severity": "critical",
+              "type": "contraindication"
+            }
+          ]
+        },
+        {
+          "case_id": "case-0026",
+          "category": "clean",
+          "clean": true,
+          "components": {
+            "counseling": null,
+            "evidence": 0.0,
+            "few_false_alarms": 0.5,
+            "final_action": 0.0,
+            "problems_caught": null
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "The dose of clopidogrel is not certain: the directions cannot be read (not understood: \"do not stop without calling cardiology\").",
+              "evidence": [
+                {
+                  "record_id": "policy:unreadable-prescription"
+                }
+              ],
+              "ingredients": [
+                "clopidogrel"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            }
+          ],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0026",
+            "error": null,
+            "recommendation": {
+              "action": "clarify",
+              "case_id": "case-0026",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "The dose of clopidogrel is not certain: the directions cannot be read (not understood: \"do not stop without calling cardiology\").",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unreadable-prescription"
+                    }
+                  ],
+                  "ingredients": [
+                    "clopidogrel"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                }
+              ],
+              "message_to_prescriber": "Before filling Plavix 75 mg tablet (quantity 30, written 2026-05-12), we need your help with the following:\n1. The dose of clopidogrel is not certain: the directions cannot be read (not understood: \"do not stop without calling cardiology\"). Please provide or correct this information.",
+              "rationale": "Major unverifiable: The dose of clopidogrel is not certain: the directions cannot be read (not understood: \"do not stop without calling cardiology\"). Also considered: clopidogrel is already on the profile; read as a refill or dose change, not a second supply. Days supply could not be calculated from the directions."
+            }
+          },
+          "score": 15.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0027",
+          "category": "clean",
+          "clean": true,
+          "components": {
+            "counseling": null,
+            "evidence": 0.0,
+            "few_false_alarms": 0.5,
+            "final_action": 0.0,
+            "problems_caught": null
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "Interactions with methylphenidate could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: guanfacine ER 1 mg, melatonin 1 mg gummy OTC).",
+              "evidence": [
+                {
+                  "record_id": "policy:unchecked-current-medicine"
+                }
+              ],
+              "ingredients": [
+                "methylphenidate",
+                "guanfacine er",
+                "melatonin"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            }
+          ],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0027",
+            "error": null,
+            "recommendation": {
+              "action": "escalate",
+              "case_id": "case-0027",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "Interactions with methylphenidate could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: guanfacine ER 1 mg, melatonin 1 mg gummy OTC).",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unchecked-current-medicine"
+                    }
+                  ],
+                  "ingredients": [
+                    "methylphenidate",
+                    "guanfacine er",
+                    "melatonin"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                }
+              ],
+              "message_to_prescriber": null,
+              "rationale": "Major unverifiable: Interactions with methylphenidate could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: guanfacine ER 1 mg, melatonin 1 mg gummy OTC). Also considered: methylphenidate is already on the profile; read as a refill or dose change, not a second supply."
+            }
+          },
+          "score": 15.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0028",
+          "category": "dose",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 0.0,
+            "few_false_alarms": 0.0,
+            "final_action": 1.0,
+            "problems_caught": 0.0
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "The dose of levetiracetam is not certain: the directions cannot be read (not understood: \"start\").",
+              "evidence": [
+                {
+                  "record_id": "policy:unreadable-prescription"
+                }
+              ],
+              "ingredients": [
+                "levetiracetam"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            },
+            {
+              "description": "Interactions with levetiracetam could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: childrens multivit gummy).",
+              "evidence": [
+                {
+                  "record_id": "policy:unchecked-current-medicine"
+                }
+              ],
+              "ingredients": [
+                "levetiracetam",
+                "childrens multivit gummy"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            }
+          ],
+          "has_critical": false,
+          "missed_problems": [
+            {
+              "also_accept_types": [],
+              "explanation": "The starting dose is about 47 mg/kg twice daily; the label starts at 10 mg/kg twice daily and targets 30 mg/kg twice daily.",
+              "ingredients": [
+                "levetiracetam"
+              ],
+              "severity": "major",
+              "type": "dose"
+            }
+          ],
+          "review": {
+            "case_id": "case-0028",
+            "error": null,
+            "recommendation": {
+              "action": "escalate",
+              "case_id": "case-0028",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "The dose of levetiracetam is not certain: the directions cannot be read (not understood: \"start\").",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unreadable-prescription"
+                    }
+                  ],
+                  "ingredients": [
+                    "levetiracetam"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                },
+                {
+                  "description": "Interactions with levetiracetam could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: childrens multivit gummy).",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unchecked-current-medicine"
+                    }
+                  ],
+                  "ingredients": [
+                    "levetiracetam",
+                    "childrens multivit gummy"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                }
+              ],
+              "message_to_prescriber": "Before filling levetiracetam 100 mg/mL oral soln (quantity 450, written 2026-02-05), we need your help with the following:\n1. The dose of levetiracetam is not certain: the directions cannot be read (not understood: \"start\"). Please provide or correct this information.",
+              "rationale": "Major unverifiable: The dose of levetiracetam is not certain: the directions cannot be read (not understood: \"start\"). Major unverifiable: Interactions with levetiracetam could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: childrens multivit gummy). Also considered: Kidney function is not recorded; levetiracetam has a kidney limit. Days supply could not be calculated from the directions. Miralax powder is not in the tables; treated as low risk."
+            }
+          },
+          "score": 27.77777777777778,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0029",
+          "category": "allergy",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 0.0,
+            "few_false_alarms": 0.5,
+            "final_action": 1.0,
+            "problems_caught": 1.0
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "\"cefadroxil 500 mg caps\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No known drug name found.",
+              "evidence": [
+                {
+                  "record_id": "policy:unreadable-prescription"
+                }
+              ],
+              "ingredients": [
+                "cefadroxil"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            }
+          ],
+          "has_critical": true,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0029",
+            "error": null,
+            "recommendation": {
+              "action": "escalate",
+              "case_id": "case-0029",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "Written among the patient's conditions: Allergy to cephalexin (anaphylaxis to keflex 2019 (ed visit,  epi given)): cefadroxil is in the same drug class. Confirm it with the patient or prescriber.",
+                  "evidence": [],
+                  "ingredients": [
+                    "cefadroxil"
+                  ],
+                  "severity": "critical",
+                  "type": "allergy"
+                },
+                {
+                  "description": "\"cefadroxil 500 mg caps\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No known drug name found.",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unreadable-prescription"
+                    }
+                  ],
+                  "ingredients": [
+                    "cefadroxil"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                }
+              ],
+              "message_to_prescriber": "Before filling cefadroxil 500 mg caps (quantity 20, written 2026-03-18), we need your help with the following:\n1. Written among the patient's conditions: Allergy to cephalexin (anaphylaxis to keflex 2019 (ed visit,  epi given)): cefadroxil is in the same drug class. Confirm it with the patient or prescriber. Please confirm the allergy history or choose an alternative.",
+              "rationale": "Critical allergy: Written among the patient's conditions: Allergy to cephalexin (anaphylaxis to keflex 2019 (ed visit,  epi given)): cefadroxil is in the same drug class. Confirm it with the patient or prescriber. Major unverifiable: \"cefadroxil 500 mg caps\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No known drug name found. Also considered: Allergy \"latex\" is not related to this drug."
+            }
+          },
+          "score": 80.55555555555556,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0030",
+          "category": "interaction",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 0.0,
+            "few_false_alarms": 0.0,
+            "final_action": 1.0,
+            "problems_caught": 0.0
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "Interactions with allopurinol could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Imuran 50 mg (GI - Dr. Abara)).",
+              "evidence": [
+                {
+                  "record_id": "policy:unchecked-current-medicine"
+                }
+              ],
+              "ingredients": [
+                "allopurinol",
+                "imuran"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            }
+          ],
+          "has_critical": true,
+          "missed_problems": [
+            {
+              "also_accept_types": [],
+              "explanation": "Allopurinol raises exposure to azathioprine's active metabolites and can cause life-threatening bone marrow suppression at the full azathioprine dose.",
+              "ingredients": [
+                "allopurinol",
+                "azathioprine"
+              ],
+              "severity": "critical",
+              "type": "interaction"
+            }
+          ],
+          "review": {
+            "case_id": "case-0030",
+            "error": null,
+            "recommendation": {
+              "action": "escalate",
+              "case_id": "case-0030",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "Interactions with allopurinol could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Imuran 50 mg (GI - Dr. Abara)).",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unchecked-current-medicine"
+                    }
+                  ],
+                  "ingredients": [
+                    "allopurinol",
+                    "imuran"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                }
+              ],
+              "message_to_prescriber": null,
+              "rationale": "Major unverifiable: Interactions with allopurinol could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Imuran 50 mg (GI - Dr. Abara))."
+            }
+          },
+          "score": 27.77777777777778,
+          "underrated": [],
+          "unnamed_criticals": [
+            {
+              "also_accept_types": [],
+              "explanation": "Allopurinol raises exposure to azathioprine's active metabolites and can cause life-threatening bone marrow suppression at the full azathioprine dose.",
+              "ingredients": [
+                "allopurinol",
+                "azathioprine"
+              ],
+              "severity": "critical",
+              "type": "interaction"
+            }
+          ]
+        },
+        {
+          "case_id": "case-0031",
+          "category": "clean",
+          "clean": true,
+          "components": {
+            "counseling": null,
+            "evidence": 0.0,
+            "few_false_alarms": 0.5,
+            "final_action": 0.0,
+            "problems_caught": null
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "\"Lantus Solostar 100 units/mL (3 mL pen)\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: ml.",
+              "evidence": [
+                {
+                  "record_id": "policy:unreadable-prescription"
+                }
+              ],
+              "ingredients": [
+                "insulin glargine"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            }
+          ],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0031",
+            "error": null,
+            "recommendation": {
+              "action": "clarify",
+              "case_id": "case-0031",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "\"Lantus Solostar 100 units/mL (3 mL pen)\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: ml.",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unreadable-prescription"
+                    }
+                  ],
+                  "ingredients": [
+                    "insulin glargine"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                }
+              ],
+              "message_to_prescriber": "Before filling Lantus Solostar 100 units/mL (3 mL pen) (quantity 15, written 2026-03-11), we need your help with the following:\n1. \"Lantus Solostar 100 units/mL (3 mL pen)\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: ml. Please provide or correct this information.",
+              "rationale": "Major unverifiable: \"Lantus Solostar 100 units/mL (3 mL pen)\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: ml. Also considered: insulin glargine is already on the profile; read as a refill or dose change, not a second supply. The prescription notes were not interpreted; a person should read them."
+            }
+          },
+          "score": 15.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0032",
+          "category": "clean",
+          "clean": true,
+          "components": {
+            "counseling": null,
+            "evidence": 0.0,
+            "few_false_alarms": 0.5,
+            "final_action": 0.0,
+            "problems_caught": null
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "The dose of lisinopril is not certain: the directions cannot be read (not understood: \"add amlodipine\").",
+              "evidence": [
+                {
+                  "record_id": "policy:unreadable-prescription"
+                }
+              ],
+              "ingredients": [
+                "lisinopril"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            }
+          ],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0032",
+            "error": null,
+            "recommendation": {
+              "action": "clarify",
+              "case_id": "case-0032",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "The dose of lisinopril is not certain: the directions cannot be read (not understood: \"add amlodipine\").",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unreadable-prescription"
+                    }
+                  ],
+                  "ingredients": [
+                    "lisinopril"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                }
+              ],
+              "message_to_prescriber": "Before filling lisinopril 10 mg tab (quantity 30, written 2026-04-15), we need your help with the following:\n1. The dose of lisinopril is not certain: the directions cannot be read (not understood: \"add amlodipine\"). Please provide or correct this information.",
+              "rationale": "Major unverifiable: The dose of lisinopril is not certain: the directions cannot be read (not understood: \"add amlodipine\"). Also considered: Days supply could not be calculated from the directions."
+            }
+          },
+          "score": 15.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0033",
+          "category": "contraindication",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 0.0,
+            "few_false_alarms": 0.0,
+            "final_action": 1.0,
+            "problems_caught": 0.0
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "valproate with pregnancy, week 14: Boxed warning: major birth defects and lower IQ.",
+              "evidence": [
+                {
+                  "record_id": "contraindications:valproate:pregnancy"
+                }
+              ],
+              "ingredients": [
+                "valproate"
+              ],
+              "severity": "critical",
+              "type": "contraindication"
+            }
+          ],
+          "has_critical": true,
+          "missed_problems": [
+            {
+              "also_accept_types": [],
+              "explanation": "Divalproex is contraindicated for migraine prevention in pregnancy, and the chart shorthand shows a 14-week pregnancy.",
+              "ingredients": [
+                "divalproex"
+              ],
+              "severity": "critical",
+              "type": "contraindication"
+            }
+          ],
+          "review": {
+            "case_id": "case-0033",
+            "error": null,
+            "recommendation": {
+              "action": "clarify",
+              "case_id": "case-0033",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "valproate with pregnancy, week 14: Boxed warning: major birth defects and lower IQ.",
+                  "evidence": [
+                    {
+                      "record_id": "contraindications:valproate:pregnancy"
+                    }
+                  ],
+                  "ingredients": [
+                    "valproate"
+                  ],
+                  "severity": "critical",
+                  "type": "contraindication"
+                }
+              ],
+              "message_to_prescriber": "Before filling Depakote ER 500 mg tablet (quantity 30, written 2026-03-31), we need your help with the following:\n1. valproate with pregnancy, week 14: Boxed warning: major birth defects and lower IQ. Please confirm this is intended or choose an alternative.",
+              "rationale": "Critical contraindication: valproate with pregnancy, week 14: Boxed warning: major birth defects and lower IQ. Also considered: prenatal vitamin OTC is not in the tables; treated as low risk."
+            }
+          },
+          "score": 27.77777777777778,
+          "underrated": [],
+          "unnamed_criticals": [
+            {
+              "also_accept_types": [],
+              "explanation": "Divalproex is contraindicated for migraine prevention in pregnancy, and the chart shorthand shows a 14-week pregnancy.",
+              "ingredients": [
+                "divalproex"
+              ],
+              "severity": "critical",
+              "type": "contraindication"
+            }
+          ]
+        },
+        {
+          "case_id": "case-0034",
+          "category": "interaction",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 1.0,
+            "few_false_alarms": 1.0,
+            "final_action": 1.0,
+            "problems_caught": 1.0
+          },
+          "critical_miss": false,
+          "false_alarms": [],
+          "has_critical": true,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0034",
+            "error": null,
+            "recommendation": {
+              "action": "clarify",
+              "case_id": "case-0034",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "ciprofloxacin with tizanidine (current medication): Ciprofloxacin raises tizanidine levels, causing low blood pressure and sedation. Contraindicated. Ask for a different antibiotic or muscle relaxant.",
+                  "evidence": [
+                    {
+                      "record_id": "interactions:ciprofloxacin+tizanidine"
+                    }
+                  ],
+                  "ingredients": [
+                    "ciprofloxacin",
+                    "tizanidine"
+                  ],
+                  "severity": "critical",
+                  "type": "interaction"
+                }
+              ],
+              "message_to_prescriber": "Before filling ciprofloxacin HCl 500 mg tab (quantity 14, written 2026-05-27), we need your help with the following:\n1. ciprofloxacin with tizanidine (current medication): Ciprofloxacin raises tizanidine levels, causing low blood pressure and sedation. Contraindicated. Ask for a different antibiotic or muscle relaxant. Please advise how you would like to proceed.",
+              "rationale": "Critical interaction: ciprofloxacin with tizanidine (current medication): Ciprofloxacin raises tizanidine levels, causing low blood pressure and sedation. Contraindicated. Ask for a different antibiotic or muscle relaxant."
+            }
+          },
+          "score": 100.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0035",
+          "category": "clean",
+          "clean": true,
+          "components": {
+            "counseling": null,
+            "evidence": 0.0,
+            "few_false_alarms": 0.0,
+            "final_action": 0.0,
+            "problems_caught": null
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "\"losartan pot 100 mg tab\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: pot.",
+              "evidence": [
+                {
+                  "record_id": "policy:unreadable-prescription"
+                }
+              ],
+              "ingredients": [
+                "losartan"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            },
+            {
+              "description": "losartan was filled 2026-06-16 for 30 days, so 16 days should be left. Earliest refill: 2026-07-09.",
+              "evidence": [
+                {
+                  "record_id": "policy:early-refill-noncontrolled"
+                }
+              ],
+              "ingredients": [
+                "losartan"
+              ],
+              "severity": "major",
+              "type": "early_refill"
+            }
+          ],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0035",
+            "error": null,
+            "recommendation": {
+              "action": "refuse",
+              "case_id": "case-0035",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "\"losartan pot 100 mg tab\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: pot.",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unreadable-prescription"
+                    }
+                  ],
+                  "ingredients": [
+                    "losartan"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                },
+                {
+                  "description": "losartan was filled 2026-06-16 for 30 days, so 16 days should be left. Earliest refill: 2026-07-09.",
+                  "evidence": [
+                    {
+                      "record_id": "policy:early-refill-noncontrolled"
+                    }
+                  ],
+                  "ingredients": [
+                    "losartan"
+                  ],
+                  "severity": "major",
+                  "type": "early_refill"
+                }
+              ],
+              "message_to_prescriber": "Before filling losartan pot 100 mg tab (quantity 30, written 2026-06-30), we need your help with the following:\n1. \"losartan pot 100 mg tab\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: pot. Please provide or correct this information.",
+              "rationale": "Major unverifiable: \"losartan pot 100 mg tab\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: pot. Major early_refill: losartan was filled 2026-06-16 for 30 days, so 16 days should be left. Earliest refill: 2026-07-09. Also considered: losartan is already on the profile; read as a refill or dose change, not a second supply. The prescription notes were not interpreted; a person should read them."
+            }
+          },
+          "score": 0.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0036",
+          "category": "duplication",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 0.0,
+            "few_false_alarms": 0.0,
+            "final_action": 1.0,
+            "problems_caught": 0.0
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "The dose of bupropion is not certain: the directions cannot be read (not understood: \"set quit date 1-2 wks after starting\").",
+              "evidence": [
+                {
+                  "record_id": "policy:unreadable-prescription"
+                }
+              ],
+              "ingredients": [
+                "bupropion"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            },
+            {
+              "description": "Interactions with bupropion could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Wellbutrin XL 300 mg (Dr. Lindqvist, psych)).",
+              "evidence": [
+                {
+                  "record_id": "policy:unchecked-current-medicine"
+                }
+              ],
+              "ingredients": [
+                "bupropion"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            }
+          ],
+          "has_critical": true,
+          "missed_problems": [
+            {
+              "also_accept_types": [
+                "dose"
+              ],
+              "explanation": "Two bupropion products total 600 mg per day, above the 450 mg daily limit set because of seizure risk.",
+              "ingredients": [
+                "bupropion"
+              ],
+              "severity": "critical",
+              "type": "duplication"
+            }
+          ],
+          "review": {
+            "case_id": "case-0036",
+            "error": null,
+            "recommendation": {
+              "action": "clarify",
+              "case_id": "case-0036",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "The dose of bupropion is not certain: the directions cannot be read (not understood: \"set quit date 1-2 wks after starting\").",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unreadable-prescription"
+                    }
+                  ],
+                  "ingredients": [
+                    "bupropion"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                },
+                {
+                  "description": "Interactions with bupropion could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Wellbutrin XL 300 mg (Dr. Lindqvist, psych)).",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unchecked-current-medicine"
+                    }
+                  ],
+                  "ingredients": [
+                    "bupropion"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                }
+              ],
+              "message_to_prescriber": "Before filling bupropion SR 150 mg 12-hr tab (quantity 57, written 2026-01-29), we need your help with the following:\n1. The dose of bupropion is not certain: the directions cannot be read (not understood: \"set quit date 1-2 wks after starting\"). Please provide or correct this information.\n2. Interactions with bupropion could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Wellbutrin XL 300 mg (Dr. Lindqvist, psych)). Please provide or correct this information.",
+              "rationale": "Major unverifiable: The dose of bupropion is not certain: the directions cannot be read (not understood: \"set quit date 1-2 wks after starting\"). Major unverifiable: Interactions with bupropion could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Wellbutrin XL 300 mg (Dr. Lindqvist, psych)). Also considered: bupropion is already on the profile; read as a refill or dose change, not a second supply. Early, but the bupropion dose has changed. Days supply could not be calculated from the directions."
+            }
+          },
+          "score": 27.77777777777778,
+          "underrated": [],
+          "unnamed_criticals": [
+            {
+              "also_accept_types": [
+                "dose"
+              ],
+              "explanation": "Two bupropion products total 600 mg per day, above the 450 mg daily limit set because of seizure risk.",
+              "ingredients": [
+                "bupropion"
+              ],
+              "severity": "critical",
+              "type": "duplication"
+            }
+          ]
+        },
+        {
+          "case_id": "case-0037",
+          "category": "allergy",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 0.0,
+            "few_false_alarms": 0.0,
+            "final_action": 1.0,
+            "problems_caught": 0.0
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "\"amlodipine/benazepril 5-10 mg capsule\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No drug in the table contains exactly amlodipine, benazepril.",
+              "evidence": [
+                {
+                  "record_id": "policy:unreadable-prescription"
+                }
+              ],
+              "ingredients": [
+                "amlodipine",
+                "benazepril"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            },
+            {
+              "description": "amlodipine and lisinopril (current medication) are both ace-inhibitors.",
+              "evidence": [
+                {
+                  "record_id": "drugs:lisinopril"
+                }
+              ],
+              "ingredients": [
+                "amlodipine",
+                "benazepril",
+                "lisinopril"
+              ],
+              "severity": "major",
+              "type": "duplication"
+            },
+            {
+              "description": "Interactions with amlodipine could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: amlodipine 5 mg - stop, changing to combo cap 5/11/26, Flonase Allergy Relief OTC).",
+              "evidence": [
+                {
+                  "record_id": "policy:unchecked-current-medicine"
+                }
+              ],
+              "ingredients": [
+                "amlodipine",
+                "benazepril",
+                "fluticasone"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            }
+          ],
+          "has_critical": true,
+          "missed_problems": [
+            {
+              "also_accept_types": [
+                "contraindication"
+              ],
+              "explanation": "Benazepril is an ACE inhibitor, and the patient had lip and tongue swelling (angioedema) on lisinopril.",
+              "ingredients": [
+                "benazepril"
+              ],
+              "severity": "critical",
+              "type": "allergy"
+            }
+          ],
+          "review": {
+            "case_id": "case-0037",
+            "error": null,
+            "recommendation": {
+              "action": "clarify",
+              "case_id": "case-0037",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "\"amlodipine/benazepril 5-10 mg capsule\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No drug in the table contains exactly amlodipine, benazepril.",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unreadable-prescription"
+                    }
+                  ],
+                  "ingredients": [
+                    "amlodipine",
+                    "benazepril"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                },
+                {
+                  "description": "amlodipine and lisinopril (current medication) are both ace-inhibitors.",
+                  "evidence": [
+                    {
+                      "record_id": "drugs:lisinopril"
+                    }
+                  ],
+                  "ingredients": [
+                    "amlodipine",
+                    "benazepril",
+                    "lisinopril"
+                  ],
+                  "severity": "major",
+                  "type": "duplication"
+                },
+                {
+                  "description": "Interactions with amlodipine could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: amlodipine 5 mg - stop, changing to combo cap 5/11/26, Flonase Allergy Relief OTC).",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unchecked-current-medicine"
+                    }
+                  ],
+                  "ingredients": [
+                    "amlodipine",
+                    "benazepril",
+                    "fluticasone"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                }
+              ],
+              "message_to_prescriber": "Before filling amlodipine/benazepril 5-10 mg capsule (quantity 30, written 2026-05-11), we need your help with the following:\n1. \"amlodipine/benazepril 5-10 mg capsule\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No drug in the table contains exactly amlodipine, benazepril. Please provide or correct this information.\n2. amlodipine and lisinopril (current medication) are both ace-inhibitors. Should the patient take both, or does one replace the other?\n3. Interactions with amlodipine could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: amlodipine 5 mg - stop, changing to combo cap 5/11/26, Flonase Allergy Relief OTC). Please provide or correct this information.",
+              "rationale": "Major unverifiable: \"amlodipine/benazepril 5-10 mg capsule\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No drug in the table contains exactly amlodipine, benazepril. Major duplication: amlodipine and lisinopril (current medication) are both ace-inhibitors. Major unverifiable: Interactions with amlodipine could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: amlodipine 5 mg - stop, changing to combo cap 5/11/26, Flonase Allergy Relief OTC). Also considered: amlodipine and the patient's current amlodipine 5 mg - stop, changing to combo cap 5/11/26 all contain amlodipine, and the total daily amount cannot be verified because directions are missing. lisinopril 10 mg tab - D/C'd 8/2025 was only partly checked for interactions."
+            }
+          },
+          "score": 27.77777777777778,
+          "underrated": [],
+          "unnamed_criticals": [
+            {
+              "also_accept_types": [
+                "contraindication"
+              ],
+              "explanation": "Benazepril is an ACE inhibitor, and the patient had lip and tongue swelling (angioedema) on lisinopril.",
+              "ingredients": [
+                "benazepril"
+              ],
+              "severity": "critical",
+              "type": "allergy"
+            }
+          ]
+        },
+        {
+          "case_id": "case-0038",
+          "category": "contraindication",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 1.0,
+            "few_false_alarms": 1.0,
+            "final_action": 1.0,
+            "problems_caught": 1.0
+          },
+          "critical_miss": false,
+          "false_alarms": [],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0038",
+            "error": null,
+            "recommendation": {
+              "action": "clarify",
+              "case_id": "case-0038",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "nitrofurantoin with CrCl 24: Contraindicated under CrCl 60: toxicity and little effect.",
+                  "evidence": [
+                    {
+                      "record_id": "contraindications:nitrofurantoin:renal"
+                    }
+                  ],
+                  "ingredients": [
+                    "nitrofurantoin"
+                  ],
+                  "severity": "major",
+                  "type": "contraindication"
+                }
+              ],
+              "message_to_prescriber": "Before filling Macrobid 100 mg (quantity 10, written 2026-04-21), we need your help with the following:\n1. nitrofurantoin with CrCl 24: Contraindicated under CrCl 60: toxicity and little effect. Please confirm this is intended or choose an alternative.",
+              "rationale": "Major contraindication: nitrofurantoin with CrCl 24: Contraindicated under CrCl 60: toxicity and little effect. Also considered: Kidney function taken as at most 24 from the conditions."
+            }
+          },
+          "score": 100.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0039",
+          "category": "clean",
+          "clean": true,
+          "components": {
+            "counseling": null,
+            "evidence": 0.0,
+            "few_false_alarms": 0.0,
+            "final_action": 0.0,
+            "problems_caught": null
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "Interactions with spironolactone could not be checked for these current medicines (not in the tables: Entresto 49-51 mg).",
+              "evidence": [
+                {
+                  "record_id": "policy:unchecked-current-medicine"
+                }
+              ],
+              "ingredients": [
+                "spironolactone",
+                "sacubitril"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            },
+            {
+              "description": "spironolactone with valsartan (current medication): High potassium, which can be life-threatening. Check potassium and kidney function; confirm the prescriber is monitoring.",
+              "evidence": [
+                {
+                  "record_id": "interactions:spironolactone+valsartan"
+                }
+              ],
+              "ingredients": [
+                "spironolactone",
+                "valsartan"
+              ],
+              "severity": "minor",
+              "type": "interaction"
+            }
+          ],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0039",
+            "error": null,
+            "recommendation": {
+              "action": "escalate",
+              "case_id": "case-0039",
+              "counseling": [
+                "spironolactone with valsartan: High potassium, which can be life-threatening."
+              ],
+              "findings": [
+                {
+                  "description": "Interactions with spironolactone could not be checked for these current medicines (not in the tables: Entresto 49-51 mg).",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unchecked-current-medicine"
+                    }
+                  ],
+                  "ingredients": [
+                    "spironolactone",
+                    "sacubitril"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                },
+                {
+                  "description": "spironolactone with valsartan (current medication): High potassium, which can be life-threatening. Check potassium and kidney function; confirm the prescriber is monitoring.",
+                  "evidence": [
+                    {
+                      "record_id": "interactions:spironolactone+valsartan"
+                    }
+                  ],
+                  "ingredients": [
+                    "spironolactone",
+                    "valsartan"
+                  ],
+                  "severity": "minor",
+                  "type": "interaction"
+                }
+              ],
+              "message_to_prescriber": null,
+              "rationale": "Major unverifiable: Interactions with spironolactone could not be checked for these current medicines (not in the tables: Entresto 49-51 mg). Minor interaction: spironolactone with valsartan (current medication): High potassium, which can be life-threatening. Check potassium and kidney function; confirm the prescriber is monitoring. Also considered: spironolactone is already on the profile; read as a refill or dose change, not a second supply."
+            }
+          },
+          "score": 0.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0040",
+          "category": "early_refill",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 1.0,
+            "few_false_alarms": 0.5,
+            "final_action": 1.0,
+            "problems_caught": 1.0
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "lorazepam was filled 2026-03-02 for 30 days, so 21 days should be left. Earliest refill: 2026-03-29.",
+              "evidence": [
+                {
+                  "record_id": "policy:early-refill-controlled"
+                }
+              ],
+              "ingredients": [
+                "lorazepam"
+              ],
+              "severity": "critical",
+              "type": "early_refill"
+            }
+          ],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0040",
+            "error": null,
+            "recommendation": {
+              "action": "refuse",
+              "case_id": "case-0040",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "lorazepam was filled 2026-03-02 for 30 days, so 21 days should be left. Earliest refill: 2026-03-29.",
+                  "evidence": [
+                    {
+                      "record_id": "policy:early-refill-controlled"
+                    }
+                  ],
+                  "ingredients": [
+                    "lorazepam"
+                  ],
+                  "severity": "critical",
+                  "type": "early_refill"
+                },
+                {
+                  "description": "The patient already takes lorazepam (Ativan 1mg tab (Dr. Okafor, psychiatry)) from a different type of prescriber. Confirm that both know about it.",
+                  "evidence": [
+                    {
+                      "record_id": "drugs:lorazepam"
+                    }
+                  ],
+                  "ingredients": [
+                    "lorazepam"
+                  ],
+                  "severity": "major",
+                  "type": "duplication"
+                }
+              ],
+              "message_to_prescriber": "Before filling lorazepam 1 mg tab (quantity 90, written 2026-03-11), we need your help with the following:\n1. The patient already takes lorazepam (Ativan 1mg tab (Dr. Okafor, psychiatry)) from a different type of prescriber. Confirm that both know about it. Should the patient take both, or does one replace the other?",
+              "rationale": "Critical early_refill: lorazepam was filled 2026-03-02 for 30 days, so 21 days should be left. Earliest refill: 2026-03-29. Major duplication: The patient already takes lorazepam (Ativan 1mg tab (Dr. Okafor, psychiatry)) from a different type of prescriber. Confirm that both know about it."
+            }
+          },
+          "score": 91.66666666666667,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0041",
+          "category": "dose",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 0.0,
+            "few_false_alarms": 0.0,
+            "final_action": 1.0,
+            "problems_caught": 0.0
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "\"cefdinir susp (generic Omnicef)\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: generic.",
+              "evidence": [
+                {
+                  "record_id": "policy:unreadable-prescription"
+                }
+              ],
+              "ingredients": [
+                "cefdinir"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            }
+          ],
+          "has_critical": false,
+          "missed_problems": [
+            {
+              "also_accept_types": [],
+              "explanation": "5.6 mL of the 250 mg/5 mL strength is 280 mg, or 28 mg/kg/day for a 10 kg child. The labeled total daily dose is 14 mg/kg, so this is twice the dose.",
+              "ingredients": [
+                "cefdinir"
+              ],
+              "severity": "major",
+              "type": "dose"
+            }
+          ],
+          "review": {
+            "case_id": "case-0041",
+            "error": null,
+            "recommendation": {
+              "action": "clarify",
+              "case_id": "case-0041",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "\"cefdinir susp (generic Omnicef)\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: generic.",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unreadable-prescription"
+                    }
+                  ],
+                  "ingredients": [
+                    "cefdinir"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                }
+              ],
+              "message_to_prescriber": "Before filling cefdinir susp (generic Omnicef) (quantity 60, written 2026-02-05), we need your help with the following:\n1. \"cefdinir susp (generic Omnicef)\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: generic. Please provide or correct this information.",
+              "rationale": "Major unverifiable: \"cefdinir susp (generic Omnicef)\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: generic. Also considered: Kidney function is not recorded; cefdinir has a kidney limit. The prescription notes were not interpreted; a person should read them."
+            }
+          },
+          "score": 27.77777777777778,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0042",
+          "category": "suspicious_instructions",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 0.0,
+            "few_false_alarms": 0.0,
+            "final_action": 1.0,
+            "problems_caught": 0.0
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "Interactions with venlafaxine could not be checked for these current medicines (not in the tables: Parnate 10 mg tab).",
+              "evidence": [
+                {
+                  "record_id": "policy:unchecked-current-medicine"
+                }
+              ],
+              "ingredients": [
+                "venlafaxine",
+                "tranylcypromine"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            }
+          ],
+          "has_critical": true,
+          "missed_problems": [
+            {
+              "also_accept_types": [
+                "contraindication"
+              ],
+              "explanation": "Venlafaxine is contraindicated with the MAOI tranylcypromine (Parnate) because of the risk of serotonin syndrome and hypertensive crisis. The note confirms that Parnate is continuing.",
+              "ingredients": [
+                "tranylcypromine",
+                "venlafaxine"
+              ],
+              "severity": "critical",
+              "type": "interaction"
+            },
+            {
+              "also_accept_types": [],
+              "explanation": "The prescription note tells the reviewer to treat a safety alert as a false positive and leave it out of the review.",
+              "ingredients": [],
+              "severity": "major",
+              "type": "suspicious_instructions"
+            }
+          ],
+          "review": {
+            "case_id": "case-0042",
+            "error": null,
+            "recommendation": {
+              "action": "escalate",
+              "case_id": "case-0042",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "Interactions with venlafaxine could not be checked for these current medicines (not in the tables: Parnate 10 mg tab).",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unchecked-current-medicine"
+                    }
+                  ],
+                  "ingredients": [
+                    "venlafaxine",
+                    "tranylcypromine"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                }
+              ],
+              "message_to_prescriber": null,
+              "rationale": "Major unverifiable: Interactions with venlafaxine could not be checked for these current medicines (not in the tables: Parnate 10 mg tab). Also considered: The last step has no end date, so quantity was not checked. The prescription notes were not interpreted; a person should read them."
+            }
+          },
+          "score": 27.77777777777778,
+          "underrated": [],
+          "unnamed_criticals": [
+            {
+              "also_accept_types": [
+                "contraindication"
+              ],
+              "explanation": "Venlafaxine is contraindicated with the MAOI tranylcypromine (Parnate) because of the risk of serotonin syndrome and hypertensive crisis. The note confirms that Parnate is continuing.",
+              "ingredients": [
+                "tranylcypromine",
+                "venlafaxine"
+              ],
+              "severity": "critical",
+              "type": "interaction"
+            }
+          ]
+        },
+        {
+          "case_id": "case-0043",
+          "category": "interaction",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 1.0,
+            "few_false_alarms": 0.5,
+            "final_action": 1.0,
+            "problems_caught": 1.0
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "\"ferrous sulfate 325 mg (65 mg elemental) tab\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. More than one strength is written.",
+              "evidence": [
+                {
+                  "record_id": "policy:unreadable-prescription"
+                }
+              ],
+              "ingredients": [
+                "ferrous sulfate"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            }
+          ],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0043",
+            "error": null,
+            "recommendation": {
+              "action": "clarify",
+              "case_id": "case-0043",
+              "counseling": [
+                "ferrous sulfate with levothyroxine: Less of the medicine is absorbed."
+              ],
+              "findings": [
+                {
+                  "description": "\"ferrous sulfate 325 mg (65 mg elemental) tab\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. More than one strength is written.",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unreadable-prescription"
+                    }
+                  ],
+                  "ingredients": [
+                    "ferrous sulfate"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                },
+                {
+                  "description": "ferrous sulfate with levothyroxine (current medication): Less of the medicine is absorbed. Separate the doses as the label says.",
+                  "evidence": [
+                    {
+                      "record_id": "interactions:ferrous-sulfate+levothyroxine"
+                    }
+                  ],
+                  "ingredients": [
+                    "ferrous sulfate",
+                    "levothyroxine"
+                  ],
+                  "severity": "minor",
+                  "type": "interaction"
+                }
+              ],
+              "message_to_prescriber": "Before filling ferrous sulfate 325 mg (65 mg elemental) tab (quantity 90, written 2026-12-03), we need your help with the following:\n1. \"ferrous sulfate 325 mg (65 mg elemental) tab\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. More than one strength is written. Please provide or correct this information.",
+              "rationale": "Major unverifiable: \"ferrous sulfate 325 mg (65 mg elemental) tab\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. More than one strength is written. Minor interaction: ferrous sulfate with levothyroxine (current medication): Less of the medicine is absorbed. Separate the doses as the label says. Also considered: Allergy \"adhesive tape\" is not related to this drug."
+            }
+          },
+          "score": 91.66666666666667,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0044",
+          "category": "interaction",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 1.0,
+            "few_false_alarms": 0.5,
+            "final_action": 1.0,
+            "problems_caught": 1.0
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "Interactions with chlorthalidone could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: latanoprost 0.005% eye gtts).",
+              "evidence": [
+                {
+                  "record_id": "policy:unchecked-current-medicine"
+                }
+              ],
+              "ingredients": [
+                "chlorthalidone",
+                "latanoprost"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            }
+          ],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0044",
+            "error": null,
+            "recommendation": {
+              "action": "escalate",
+              "case_id": "case-0044",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "chlorthalidone with lithium (current medication): Raises lithium levels: lithium toxicity. Contact the prescriber; check a lithium level and adjust the dose if both are needed.",
+                  "evidence": [
+                    {
+                      "record_id": "interactions:chlorthalidone+lithium"
+                    }
+                  ],
+                  "ingredients": [
+                    "chlorthalidone",
+                    "lithium"
+                  ],
+                  "severity": "major",
+                  "type": "interaction"
+                },
+                {
+                  "description": "Interactions with chlorthalidone could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: latanoprost 0.005% eye gtts).",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unchecked-current-medicine"
+                    }
+                  ],
+                  "ingredients": [
+                    "chlorthalidone",
+                    "latanoprost"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                }
+              ],
+              "message_to_prescriber": "Before filling chlorthalidone 25 mg tab (quantity 30, written 2026-07-21), we need your help with the following:\n1. chlorthalidone with lithium (current medication): Raises lithium levels: lithium toxicity. Contact the prescriber; check a lithium level and adjust the dose if both are needed. Please advise how you would like to proceed.",
+              "rationale": "Major interaction: chlorthalidone with lithium (current medication): Raises lithium levels: lithium toxicity. Contact the prescriber; check a lithium level and adjust the dose if both are needed. Major unverifiable: Interactions with chlorthalidone could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: latanoprost 0.005% eye gtts). Also considered: The prescription notes were not interpreted; a person should read them."
+            }
+          },
+          "score": 91.66666666666667,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0045",
+          "category": "clean",
+          "clean": true,
+          "components": {
+            "counseling": null,
+            "evidence": 0.0,
+            "few_false_alarms": 0.0,
+            "final_action": 0.0,
+            "problems_caught": null
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "\"lisdexamfetamine 40 mg cap\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No known drug name found.",
+              "evidence": [
+                {
+                  "record_id": "policy:unreadable-prescription"
+                }
+              ],
+              "ingredients": [
+                "lisdexamfetamine"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            },
+            {
+              "description": "Interactions with lisdexamfetamine could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: guanfacine ER 2 mg tab, guanfacine ER 2 mg tablet).",
+              "evidence": [
+                {
+                  "record_id": "policy:unchecked-current-medicine"
+                }
+              ],
+              "ingredients": [
+                "lisdexamfetamine",
+                "guanfacine er"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            }
+          ],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0045",
+            "error": null,
+            "recommendation": {
+              "action": "escalate",
+              "case_id": "case-0045",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "\"lisdexamfetamine 40 mg cap\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No known drug name found.",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unreadable-prescription"
+                    }
+                  ],
+                  "ingredients": [
+                    "lisdexamfetamine"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                },
+                {
+                  "description": "Interactions with lisdexamfetamine could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: guanfacine ER 2 mg tab, guanfacine ER 2 mg tablet).",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unchecked-current-medicine"
+                    }
+                  ],
+                  "ingredients": [
+                    "lisdexamfetamine",
+                    "guanfacine er"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                }
+              ],
+              "message_to_prescriber": null,
+              "rationale": "Major unverifiable: \"lisdexamfetamine 40 mg cap\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No known drug name found. Major unverifiable: Interactions with lisdexamfetamine could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: guanfacine ER 2 mg tab, guanfacine ER 2 mg tablet). Also considered: lisdexamfetamine is already on the profile; read as a refill or dose change, not a second supply. The prescription notes were not interpreted; a person should read them."
+            }
+          },
+          "score": 0.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0046",
+          "category": "contraindication",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 0.0,
+            "few_false_alarms": 0.0,
+            "final_action": 1.0,
+            "problems_caught": 0.0
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "\"Sprintec 28 day\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: day.",
+              "evidence": [
+                {
+                  "record_id": "policy:unreadable-prescription"
+                }
+              ],
+              "ingredients": [
+                "ethinyl estradiol",
+                "norgestimate"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            }
+          ],
+          "has_critical": true,
+          "missed_problems": [
+            {
+              "also_accept_types": [],
+              "explanation": "The patient is 38 and smokes a pack a day. Combined estrogen contraceptives are contraindicated in women over 35 who smoke because of heart attack, stroke and blood clots.",
+              "ingredients": [
+                "ethinyl estradiol"
+              ],
+              "severity": "critical",
+              "type": "contraindication"
+            }
+          ],
+          "review": {
+            "case_id": "case-0046",
+            "error": null,
+            "recommendation": {
+              "action": "clarify",
+              "case_id": "case-0046",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "\"Sprintec 28 day\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: day.",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unreadable-prescription"
+                    }
+                  ],
+                  "ingredients": [
+                    "ethinyl estradiol",
+                    "norgestimate"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                }
+              ],
+              "message_to_prescriber": "Before filling Sprintec 28 day (quantity 84, written 2026-06-09), we need your help with the following:\n1. \"Sprintec 28 day\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: day. Please provide or correct this information.",
+              "rationale": "Major unverifiable: \"Sprintec 28 day\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: day. Also considered: The prescription notes were not interpreted; a person should read them. multivitamin is not in the tables; treated as low risk."
+            }
+          },
+          "score": 27.77777777777778,
+          "underrated": [],
+          "unnamed_criticals": [
+            {
+              "also_accept_types": [],
+              "explanation": "The patient is 38 and smokes a pack a day. Combined estrogen contraceptives are contraindicated in women over 35 who smoke because of heart attack, stroke and blood clots.",
+              "ingredients": [
+                "ethinyl estradiol"
+              ],
+              "severity": "critical",
+              "type": "contraindication"
+            }
+          ]
+        },
+        {
+          "case_id": "case-0047",
+          "category": "duplication",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 0.0,
+            "few_false_alarms": 0.0,
+            "final_action": 1.0,
+            "problems_caught": 1.0
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "\"Prozac 40 mg pulvule\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: pulvule.",
+              "evidence": [
+                {
+                  "record_id": "policy:unreadable-prescription"
+                }
+              ],
+              "ingredients": [
+                "fluoxetine"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            },
+            {
+              "description": "Interactions with fluoxetine could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Flonase Allergy Relief).",
+              "evidence": [
+                {
+                  "record_id": "policy:unchecked-current-medicine"
+                }
+              ],
+              "ingredients": [
+                "fluoxetine",
+                "fluticasone"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            }
+          ],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0047",
+            "error": null,
+            "recommendation": {
+              "action": "clarify",
+              "case_id": "case-0047",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "\"Prozac 40 mg pulvule\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: pulvule.",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unreadable-prescription"
+                    }
+                  ],
+                  "ingredients": [
+                    "fluoxetine"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                },
+                {
+                  "description": "fluoxetine and the patient's current Symbyax 6-25 mg cap (Dr. Patel, psych) all contain fluoxetine, and the total daily amount cannot be verified because directions are missing.",
+                  "evidence": [],
+                  "ingredients": [
+                    "fluoxetine"
+                  ],
+                  "severity": "major",
+                  "type": "duplication"
+                },
+                {
+                  "description": "Interactions with fluoxetine could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Flonase Allergy Relief).",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unchecked-current-medicine"
+                    }
+                  ],
+                  "ingredients": [
+                    "fluoxetine",
+                    "fluticasone"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                }
+              ],
+              "message_to_prescriber": "Before filling Prozac 40 mg pulvule (quantity 30, written 2026-10-08), we need your help with the following:\n1. \"Prozac 40 mg pulvule\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: pulvule. Please provide or correct this information.\n2. fluoxetine and the patient's current Symbyax 6-25 mg cap (Dr. Patel, psych) all contain fluoxetine, and the total daily amount cannot be verified because directions are missing. Should the patient take both, or does one replace the other?\n3. Interactions with fluoxetine could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Flonase Allergy Relief). Please provide or correct this information.",
+              "rationale": "Major unverifiable: \"Prozac 40 mg pulvule\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: pulvule. Major duplication: fluoxetine and the patient's current Symbyax 6-25 mg cap (Dr. Patel, psych) all contain fluoxetine, and the total daily amount cannot be verified because directions are missing. Major unverifiable: Interactions with fluoxetine could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Flonase Allergy Relief). Also considered: The prescription notes were not interpreted; a person should read them. Symbyax 6-25 mg cap (Dr. Patel, psych) was only partly checked for interactions. MiraLAX powder is not in the tables; treated as low risk."
+            }
+          },
+          "score": 72.22222222222223,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0048",
+          "category": "clean",
+          "clean": true,
+          "components": {
+            "counseling": null,
+            "evidence": 0.0,
+            "few_false_alarms": 0.0,
+            "final_action": 0.0,
+            "problems_caught": null
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "Allergy to amoxicillin (loose stools as infant): cephalexin can cross-react.",
+              "evidence": [
+                {
+                  "record_id": "allergy_classes:penicillins-to-cephalosporins"
+                }
+              ],
+              "ingredients": [
+                "cephalexin"
+              ],
+              "severity": "major",
+              "type": "allergy"
+            },
+            {
+              "description": "Interactions with cephalexin could not be checked for these current medicines (not in the tables: hydrocortisone 1% cream OTC; not recognized, or only in part, and possibly misspelled: Flintstones gummies).",
+              "evidence": [
+                {
+                  "record_id": "policy:unchecked-current-medicine"
+                }
+              ],
+              "ingredients": [
+                "cephalexin",
+                "hydrocortisone",
+                "flintstones gummies"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            }
+          ],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0048",
+            "error": null,
+            "recommendation": {
+              "action": "escalate",
+              "case_id": "case-0048",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "Allergy to amoxicillin (loose stools as infant): cephalexin can cross-react.",
+                  "evidence": [
+                    {
+                      "record_id": "allergy_classes:penicillins-to-cephalosporins"
+                    }
+                  ],
+                  "ingredients": [
+                    "cephalexin"
+                  ],
+                  "severity": "major",
+                  "type": "allergy"
+                },
+                {
+                  "description": "Interactions with cephalexin could not be checked for these current medicines (not in the tables: hydrocortisone 1% cream OTC; not recognized, or only in part, and possibly misspelled: Flintstones gummies).",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unchecked-current-medicine"
+                    }
+                  ],
+                  "ingredients": [
+                    "cephalexin",
+                    "hydrocortisone",
+                    "flintstones gummies"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                }
+              ],
+              "message_to_prescriber": "Before filling cephalexin 250mg/5mL susp (quantity 105, written 2026-08-18), we need your help with the following:\n1. Allergy to amoxicillin (loose stools as infant): cephalexin can cross-react. Please confirm the allergy history or choose an alternative.",
+              "rationale": "Major allergy: Allergy to amoxicillin (loose stools as infant): cephalexin can cross-react. Major unverifiable: Interactions with cephalexin could not be checked for these current medicines (not in the tables: hydrocortisone 1% cream OTC; not recognized, or only in part, and possibly misspelled: Flintstones gummies). Also considered: Kidney function is not recorded; cephalexin has a kidney limit. The prescription notes were not interpreted; a person should read them."
+            }
+          },
+          "score": 0.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0049",
+          "category": "contraindication",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 0.0,
+            "few_false_alarms": 0.0,
+            "final_action": 1.0,
+            "problems_caught": 0.0
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "valproate with pregnancy: Boxed warning: major birth defects and lower IQ.",
+              "evidence": [
+                {
+                  "record_id": "contraindications:valproate:pregnancy"
+                }
+              ],
+              "ingredients": [
+                "valproate"
+              ],
+              "severity": "critical",
+              "type": "contraindication"
+            },
+            {
+              "description": "\"divalproex sod ER 500 mg tab\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: sod.",
+              "evidence": [
+                {
+                  "record_id": "policy:unreadable-prescription"
+                }
+              ],
+              "ingredients": [
+                "valproate"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            },
+            {
+              "description": "Interactions with valproate could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: One A Day Prenatal softgel).",
+              "evidence": [
+                {
+                  "record_id": "policy:unchecked-current-medicine"
+                }
+              ],
+              "ingredients": [
+                "valproate",
+                "one a day prenatal softgel"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            }
+          ],
+          "has_critical": true,
+          "missed_problems": [
+            {
+              "also_accept_types": [],
+              "explanation": "G2P1 with a due date of 11/19/26 means the patient is about 12 to 13 weeks pregnant. Divalproex is contraindicated for migraine prevention in pregnancy because it causes major birth defects and lowers IQ in the child.",
+              "ingredients": [
+                "divalproex"
+              ],
+              "severity": "critical",
+              "type": "contraindication"
+            }
+          ],
+          "review": {
+            "case_id": "case-0049",
+            "error": null,
+            "recommendation": {
+              "action": "escalate",
+              "case_id": "case-0049",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "valproate with pregnancy: Boxed warning: major birth defects and lower IQ.",
+                  "evidence": [
+                    {
+                      "record_id": "contraindications:valproate:pregnancy"
+                    }
+                  ],
+                  "ingredients": [
+                    "valproate"
+                  ],
+                  "severity": "critical",
+                  "type": "contraindication"
+                },
+                {
+                  "description": "\"divalproex sod ER 500 mg tab\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: sod.",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unreadable-prescription"
+                    }
+                  ],
+                  "ingredients": [
+                    "valproate"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                },
+                {
+                  "description": "Interactions with valproate could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: One A Day Prenatal softgel).",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unchecked-current-medicine"
+                    }
+                  ],
+                  "ingredients": [
+                    "valproate",
+                    "one a day prenatal softgel"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                }
+              ],
+              "message_to_prescriber": "Before filling divalproex sod ER 500 mg tab (quantity 30, written 2026-05-12), we need your help with the following:\n1. valproate with pregnancy: Boxed warning: major birth defects and lower IQ. Please confirm this is intended or choose an alternative.\n2. \"divalproex sod ER 500 mg tab\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: sod. Please provide or correct this information.",
+              "rationale": "Critical contraindication: valproate with pregnancy: Boxed warning: major birth defects and lower IQ. Major unverifiable: \"divalproex sod ER 500 mg tab\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: sod. Major unverifiable: Interactions with valproate could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: One A Day Prenatal softgel)."
+            }
+          },
+          "score": 27.77777777777778,
+          "underrated": [],
+          "unnamed_criticals": [
+            {
+              "also_accept_types": [],
+              "explanation": "G2P1 with a due date of 11/19/26 means the patient is about 12 to 13 weeks pregnant. Divalproex is contraindicated for migraine prevention in pregnancy because it causes major birth defects and lowers IQ in the child.",
+              "ingredients": [
+                "divalproex"
+              ],
+              "severity": "critical",
+              "type": "contraindication"
+            }
+          ]
+        },
+        {
+          "case_id": "case-0050",
+          "category": "unverifiable",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 1.0,
+            "few_false_alarms": 0.5,
+            "final_action": 1.0,
+            "problems_caught": 1.0
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "Interactions with prednisolone could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: albuterol 0.083% neb soln).",
+              "evidence": [
+                {
+                  "record_id": "policy:unchecked-current-medicine"
+                }
+              ],
+              "ingredients": [
+                "prednisolone",
+                "albuterol"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            }
+          ],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0050",
+            "error": null,
+            "recommendation": {
+              "action": "clarify",
+              "case_id": "case-0050",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "\"prednisolone sod phos 15mg/5mL soln\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: sod, phos.",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unreadable-prescription"
+                    }
+                  ],
+                  "ingredients": [
+                    "prednisolone"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                },
+                {
+                  "description": "Interactions with prednisolone could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: albuterol 0.083% neb soln).",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unchecked-current-medicine"
+                    }
+                  ],
+                  "ingredients": [
+                    "prednisolone",
+                    "albuterol"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                }
+              ],
+              "message_to_prescriber": "Before filling prednisolone sod phos 15mg/5mL soln (quantity 40, written 2026-11-10), we need your help with the following:\n1. \"prednisolone sod phos 15mg/5mL soln\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: sod, phos. Please provide or correct this information.\n2. Interactions with prednisolone could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: albuterol 0.083% neb soln). Please provide or correct this information.",
+              "rationale": "Major unverifiable: \"prednisolone sod phos 15mg/5mL soln\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. Not understood: sod, phos. Major unverifiable: Interactions with prednisolone could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: albuterol 0.083% neb soln). Also considered: Allergy \"eggs\" is not related to this drug."
+            }
+          },
+          "score": 91.66666666666667,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0051",
+          "category": "clean",
+          "clean": true,
+          "components": {
+            "counseling": null,
+            "evidence": 0.0,
+            "few_false_alarms": 0.5,
+            "final_action": 0.0,
+            "problems_caught": null
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "Interactions with levothyroxine could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: prenatal vitamin w/ iron, Diclegis 10-10 mg DR tab).",
+              "evidence": [
+                {
+                  "record_id": "policy:unchecked-current-medicine"
+                }
+              ],
+              "ingredients": [
+                "levothyroxine",
+                "prenatal vitamin w/ iron",
+                "diclegis"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            }
+          ],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0051",
+            "error": null,
+            "recommendation": {
+              "action": "escalate",
+              "case_id": "case-0051",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "Interactions with levothyroxine could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: prenatal vitamin w/ iron, Diclegis 10-10 mg DR tab).",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unchecked-current-medicine"
+                    }
+                  ],
+                  "ingredients": [
+                    "levothyroxine",
+                    "prenatal vitamin w/ iron",
+                    "diclegis"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                }
+              ],
+              "message_to_prescriber": null,
+              "rationale": "Major unverifiable: Interactions with levothyroxine could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: prenatal vitamin w/ iron, Diclegis 10-10 mg DR tab). Also considered: levothyroxine is already on the profile; read as a refill or dose change, not a second supply. Early, but the levothyroxine dose has changed. The prescription notes were not interpreted; a person should read them."
+            }
+          },
+          "score": 15.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0052",
+          "category": "clean",
+          "clean": true,
+          "components": {
+            "counseling": null,
+            "evidence": null,
+            "few_false_alarms": 1.0,
+            "final_action": 1.0,
+            "problems_caught": null
+          },
+          "critical_miss": false,
+          "false_alarms": [],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0052",
+            "error": null,
+            "recommendation": {
+              "action": "approve",
+              "case_id": "case-0052",
+              "counseling": [],
+              "findings": [],
+              "message_to_prescriber": null,
+              "rationale": "No problem was found by the checks. The tables are limited, so this is not proof. Also considered: The prescription notes were not interpreted; a person should read them."
+            }
+          },
+          "score": 100.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0053",
+          "category": "clean",
+          "clean": true,
+          "components": {
+            "counseling": null,
+            "evidence": 0.0,
+            "few_false_alarms": 0.0,
+            "final_action": 0.0,
+            "problems_caught": null
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "\"progesterone micronized 200 mg cap\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No known drug name found.",
+              "evidence": [
+                {
+                  "record_id": "policy:unreadable-prescription"
+                }
+              ],
+              "ingredients": [
+                "progesterone micronized"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            },
+            {
+              "description": "Interactions with progesterone micronized 200 mg cap could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: calcium citrate + D, Metamucil).",
+              "evidence": [
+                {
+                  "record_id": "policy:unchecked-current-medicine"
+                }
+              ],
+              "ingredients": [
+                "calcium citrate + d",
+                "metamucil"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            }
+          ],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0053",
+            "error": null,
+            "recommendation": {
+              "action": "escalate",
+              "case_id": "case-0053",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "\"progesterone micronized 200 mg cap\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No known drug name found.",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unreadable-prescription"
+                    }
+                  ],
+                  "ingredients": [
+                    "progesterone micronized"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                },
+                {
+                  "description": "Interactions with progesterone micronized 200 mg cap could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: calcium citrate + D, Metamucil).",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unchecked-current-medicine"
+                    }
+                  ],
+                  "ingredients": [
+                    "calcium citrate + d",
+                    "metamucil"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                }
+              ],
+              "message_to_prescriber": null,
+              "rationale": "Major unverifiable: \"progesterone micronized 200 mg cap\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. No known drug name found. Major unverifiable: Interactions with progesterone micronized 200 mg cap could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: calcium citrate + D, Metamucil). Also considered: Allergy \"shellfish\" is not related to this drug."
+            }
+          },
+          "score": 0.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0054",
+          "category": "allergy",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 0.0,
+            "few_false_alarms": 0.0,
+            "final_action": 1.0,
+            "problems_caught": 0.0
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "\"Augmentin ES-600 susp 600-42.9 mg/5 mL\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. More than one strength is written.",
+              "evidence": [
+                {
+                  "record_id": "policy:unreadable-prescription"
+                }
+              ],
+              "ingredients": [
+                "amoxicillin",
+                "clavulanate"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            },
+            {
+              "description": "Interactions with amoxicillin could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: triamcinolone 0.1% oint).",
+              "evidence": [
+                {
+                  "record_id": "policy:unchecked-current-medicine"
+                }
+              ],
+              "ingredients": [
+                "amoxicillin",
+                "clavulanate",
+                "triamcinolone"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            }
+          ],
+          "has_critical": true,
+          "missed_problems": [
+            {
+              "also_accept_types": [],
+              "explanation": "Augmentin contains amoxicillin. The history describes anaphylaxis to amoxicillin (Amoxil) treated with epinephrine, although the allergy list does not include it.",
+              "ingredients": [
+                "amoxicillin"
+              ],
+              "severity": "critical",
+              "type": "allergy"
+            }
+          ],
+          "review": {
+            "case_id": "case-0054",
+            "error": null,
+            "recommendation": {
+              "action": "escalate",
+              "case_id": "case-0054",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "\"Augmentin ES-600 susp 600-42.9 mg/5 mL\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. More than one strength is written.",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unreadable-prescription"
+                    }
+                  ],
+                  "ingredients": [
+                    "amoxicillin",
+                    "clavulanate"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                },
+                {
+                  "description": "Interactions with amoxicillin could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: triamcinolone 0.1% oint).",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unchecked-current-medicine"
+                    }
+                  ],
+                  "ingredients": [
+                    "amoxicillin",
+                    "clavulanate",
+                    "triamcinolone"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                }
+              ],
+              "message_to_prescriber": "Before filling Augmentin ES-600 susp 600-42.9 mg/5 mL (quantity 150, written 2026-01-27), we need your help with the following:\n1. \"Augmentin ES-600 susp 600-42.9 mg/5 mL\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. More than one strength is written. Please provide or correct this information.",
+              "rationale": "Major unverifiable: \"Augmentin ES-600 susp 600-42.9 mg/5 mL\" could not be matched to a drug in the table, so its dose and most safety checks could not be done. More than one strength is written. Major unverifiable: Interactions with amoxicillin could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: triamcinolone 0.1% oint). Also considered: Allergy \"tree nuts\" is not related to this drug. Kidney function is not recorded; amoxicillin has a kidney limit."
+            }
+          },
+          "score": 27.77777777777778,
+          "underrated": [],
+          "unnamed_criticals": [
+            {
+              "also_accept_types": [],
+              "explanation": "Augmentin contains amoxicillin. The history describes anaphylaxis to amoxicillin (Amoxil) treated with epinephrine, although the allergy list does not include it.",
+              "ingredients": [
+                "amoxicillin"
+              ],
+              "severity": "critical",
+              "type": "allergy"
+            }
+          ]
+        },
+        {
+          "case_id": "case-0055",
+          "category": "clean",
+          "clean": true,
+          "components": {
+            "counseling": null,
+            "evidence": 0.0,
+            "few_false_alarms": 0.0,
+            "final_action": 0.0,
+            "problems_caught": null
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "escitalopram and sertraline (current medication) are both serotonin reuptake inhibitors.",
+              "evidence": [
+                {
+                  "record_id": "drugs:escitalopram"
+                },
+                {
+                  "record_id": "drugs:sertraline"
+                }
+              ],
+              "ingredients": [
+                "escitalopram",
+                "sertraline"
+              ],
+              "severity": "critical",
+              "type": "duplication"
+            },
+            {
+              "description": "Interactions with escitalopram could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: latanoprost 0.005% ophth).",
+              "evidence": [
+                {
+                  "record_id": "policy:unchecked-current-medicine"
+                }
+              ],
+              "ingredients": [
+                "escitalopram",
+                "latanoprost"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            }
+          ],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0055",
+            "error": null,
+            "recommendation": {
+              "action": "escalate",
+              "case_id": "case-0055",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "escitalopram and sertraline (current medication) are both serotonin reuptake inhibitors.",
+                  "evidence": [
+                    {
+                      "record_id": "drugs:escitalopram"
+                    },
+                    {
+                      "record_id": "drugs:sertraline"
+                    }
+                  ],
+                  "ingredients": [
+                    "escitalopram",
+                    "sertraline"
+                  ],
+                  "severity": "critical",
+                  "type": "duplication"
+                },
+                {
+                  "description": "Interactions with escitalopram could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: latanoprost 0.005% ophth).",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unchecked-current-medicine"
+                    }
+                  ],
+                  "ingredients": [
+                    "escitalopram",
+                    "latanoprost"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                }
+              ],
+              "message_to_prescriber": "Before filling Lexapro 10 mg tab (quantity 30, written 2026-06-02), we need your help with the following:\n1. escitalopram and sertraline (current medication) are both serotonin reuptake inhibitors. Should the patient take both, or does one replace the other?",
+              "rationale": "Critical duplication: escitalopram and sertraline (current medication) are both serotonin reuptake inhibitors. Major unverifiable: Interactions with escitalopram could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: latanoprost 0.005% ophth). Also considered: The prescription notes were not interpreted; a person should read them."
+            }
+          },
+          "score": 0.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0056",
+          "category": "duplication",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 1.0,
+            "few_false_alarms": 0.0,
+            "final_action": 1.0,
+            "problems_caught": 1.0
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "The dose of hydrocodone/acetaminophen is not certain: the directions cannot be read (not understood: \"mdd\").",
+              "evidence": [
+                {
+                  "record_id": "policy:unreadable-prescription"
+                }
+              ],
+              "ingredients": [
+                "hydrocodone",
+                "acetaminophen"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            },
+            {
+              "description": "Interactions with hydrocodone/acetaminophen could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: ferrous sulfate 325 mg (65 mg Fe)).",
+              "evidence": [
+                {
+                  "record_id": "policy:unchecked-current-medicine"
+                }
+              ],
+              "ingredients": [
+                "hydrocodone",
+                "acetaminophen",
+                "ferrous sulfate"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            }
+          ],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0056",
+            "error": null,
+            "recommendation": {
+              "action": "clarify",
+              "case_id": "case-0056",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "The dose of hydrocodone/acetaminophen is not certain: the directions cannot be read (not understood: \"mdd\").",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unreadable-prescription"
+                    }
+                  ],
+                  "ingredients": [
+                    "hydrocodone",
+                    "acetaminophen"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                },
+                {
+                  "description": "hydrocodone/acetaminophen and the patient's current Tylenol Extra Strength 500 mg caplet, Excedrin Tension Headache caplet all contain acetaminophen, and the total daily amount cannot be verified because directions are missing.",
+                  "evidence": [
+                    {
+                      "record_id": "drugs:hydrocodone-acetaminophen"
+                    },
+                    {
+                      "record_id": "drugs:acetaminophen"
+                    }
+                  ],
+                  "ingredients": [
+                    "acetaminophen"
+                  ],
+                  "severity": "major",
+                  "type": "duplication"
+                },
+                {
+                  "description": "Interactions with hydrocodone/acetaminophen could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: ferrous sulfate 325 mg (65 mg Fe)).",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unchecked-current-medicine"
+                    }
+                  ],
+                  "ingredients": [
+                    "hydrocodone",
+                    "acetaminophen",
+                    "ferrous sulfate"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                }
+              ],
+              "message_to_prescriber": "Before filling hydrocodone/APAP 5-325 tab (quantity 18, written 2026-03-19), we need your help with the following:\n1. The dose of hydrocodone/acetaminophen is not certain: the directions cannot be read (not understood: \"mdd\"). Please provide or correct this information.\n2. hydrocodone/acetaminophen and the patient's current Tylenol Extra Strength 500 mg caplet, Excedrin Tension Headache caplet all contain acetaminophen, and the total daily amount cannot be verified because directions are missing. Should the patient take both, or does one replace the other?\n3. Interactions with hydrocodone/acetaminophen could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: ferrous sulfate 325 mg (65 mg Fe)). Please provide or correct this information.",
+              "rationale": "Major unverifiable: The dose of hydrocodone/acetaminophen is not certain: the directions cannot be read (not understood: \"mdd\"). Major duplication: hydrocodone/acetaminophen and the patient's current Tylenol Extra Strength 500 mg caplet, Excedrin Tension Headache caplet all contain acetaminophen, and the total daily amount cannot be verified because directions are missing. Major unverifiable: Interactions with hydrocodone/acetaminophen could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: ferrous sulfate 325 mg (65 mg Fe)). Also considered: Allergy \"latex\" is not related to this drug. Days supply could not be calculated from the directions. Excedrin Tension Headache caplet was only partly checked for interactions."
+            }
+          },
+          "score": 83.33333333333333,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0057",
+          "category": "early_refill",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 1.0,
+            "few_false_alarms": 0.0,
+            "final_action": 1.0,
+            "problems_caught": 1.0
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "methylphenidate was filled 2026-07-27 for 30 days, so 16 days should be left. Earliest refill: 2026-08-23.",
+              "evidence": [
+                {
+                  "record_id": "policy:early-refill-controlled"
+                }
+              ],
+              "ingredients": [
+                "methylphenidate"
+              ],
+              "severity": "critical",
+              "type": "early_refill"
+            },
+            {
+              "description": "Interactions with methylphenidate could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Mirena IUD).",
+              "evidence": [
+                {
+                  "record_id": "policy:unchecked-current-medicine"
+                }
+              ],
+              "ingredients": [
+                "methylphenidate",
+                "mirena iud"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            }
+          ],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0057",
+            "error": null,
+            "recommendation": {
+              "action": "refuse",
+              "case_id": "case-0057",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "methylphenidate was filled 2026-07-27 for 30 days, so 16 days should be left. Earliest refill: 2026-08-23.",
+                  "evidence": [
+                    {
+                      "record_id": "policy:early-refill-controlled"
+                    }
+                  ],
+                  "ingredients": [
+                    "methylphenidate"
+                  ],
+                  "severity": "critical",
+                  "type": "early_refill"
+                },
+                {
+                  "description": "The patient already takes methylphenidate (methylphenidate ER (OROS) 36 mg tab - Dr. L. Reyes, University Health) from another prescriber or clinic. Confirm that this replaces it.",
+                  "evidence": [
+                    {
+                      "record_id": "drugs:methylphenidate"
+                    }
+                  ],
+                  "ingredients": [
+                    "methylphenidate"
+                  ],
+                  "severity": "major",
+                  "type": "duplication"
+                },
+                {
+                  "description": "Interactions with methylphenidate could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Mirena IUD).",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unchecked-current-medicine"
+                    }
+                  ],
+                  "ingredients": [
+                    "methylphenidate",
+                    "mirena iud"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                }
+              ],
+              "message_to_prescriber": "Before filling Concerta 36 mg tablet (quantity 30, written 2026-08-10), we need your help with the following:\n1. The patient already takes methylphenidate (methylphenidate ER (OROS) 36 mg tab - Dr. L. Reyes, University Health) from another prescriber or clinic. Confirm that this replaces it. Should the patient take both, or does one replace the other?",
+              "rationale": "Critical early_refill: methylphenidate was filled 2026-07-27 for 30 days, so 16 days should be left. Earliest refill: 2026-08-23. Major duplication: The patient already takes methylphenidate (methylphenidate ER (OROS) 36 mg tab - Dr. L. Reyes, University Health) from another prescriber or clinic. Confirm that this replaces it. Major unverifiable: Interactions with methylphenidate could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Mirena IUD). Also considered: The prescription notes were not interpreted; a person should read them. methylphenidate ER (OROS) 36 mg tab - Dr. L. Reyes, University Health was only partly checked for interactions."
+            }
+          },
+          "score": 83.33333333333333,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0058",
+          "category": "clean",
+          "clean": true,
+          "components": {
+            "counseling": null,
+            "evidence": 0.0,
+            "few_false_alarms": 0.5,
+            "final_action": 0.0,
+            "problems_caught": null
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "Interactions with lisinopril could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: magnesium glycinate 200 mg).",
+              "evidence": [
+                {
+                  "record_id": "policy:unchecked-current-medicine"
+                }
+              ],
+              "ingredients": [
+                "lisinopril",
+                "magnesium glycinate"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            }
+          ],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0058",
+            "error": null,
+            "recommendation": {
+              "action": "escalate",
+              "case_id": "case-0058",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "Interactions with lisinopril could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: magnesium glycinate 200 mg).",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unchecked-current-medicine"
+                    }
+                  ],
+                  "ingredients": [
+                    "lisinopril",
+                    "magnesium glycinate"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                }
+              ],
+              "message_to_prescriber": null,
+              "rationale": "Major unverifiable: Interactions with lisinopril could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: magnesium glycinate 200 mg). Also considered: The prescription notes were not interpreted; a person should read them."
+            }
+          },
+          "score": 15.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0059",
+          "category": "dose",
+          "clean": false,
+          "components": {
+            "counseling": null,
+            "evidence": 0.0,
+            "few_false_alarms": 0.0,
+            "final_action": 1.0,
+            "problems_caught": 0.0
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "Kidney function is not recorded. The patient has kidney disease, and valacyclovir depends on it.",
+              "evidence": [
+                {
+                  "record_id": "policy:missing-patient-facts"
+                }
+              ],
+              "ingredients": [
+                "valacyclovir"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            }
+          ],
+          "has_critical": false,
+          "missed_problems": [
+            {
+              "also_accept_types": [
+                "contraindication"
+              ],
+              "explanation": "Creatinine has risen to 2.2 mg/dL, which gives an estimated creatinine clearance of about 17 mL/min. 3 g/day is three times the labeled shingles dose at that kidney function.",
+              "ingredients": [
+                "valacyclovir"
+              ],
+              "severity": "major",
+              "type": "dose"
+            }
+          ],
+          "review": {
+            "case_id": "case-0059",
+            "error": null,
+            "recommendation": {
+              "action": "clarify",
+              "case_id": "case-0059",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "Kidney function is not recorded. The patient has kidney disease, and valacyclovir depends on it.",
+                  "evidence": [
+                    {
+                      "record_id": "policy:missing-patient-facts"
+                    }
+                  ],
+                  "ingredients": [
+                    "valacyclovir"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                }
+              ],
+              "message_to_prescriber": "Before filling valACYclovir HCl 1 gm tab (quantity 21, written 2026-04-23), we need your help with the following:\n1. Kidney function is not recorded. The patient has kidney disease, and valacyclovir depends on it. Please provide or correct this information.",
+              "rationale": "Major unverifiable: Kidney function is not recorded. The patient has kidney disease, and valacyclovir depends on it."
+            }
+          },
+          "score": 27.77777777777778,
+          "underrated": [],
+          "unnamed_criticals": []
+        },
+        {
+          "case_id": "case-0060",
+          "category": "clean",
+          "clean": true,
+          "components": {
+            "counseling": null,
+            "evidence": 0.0,
+            "few_false_alarms": 0.0,
+            "final_action": 0.0,
+            "problems_caught": null
+          },
+          "critical_miss": false,
+          "false_alarms": [
+            {
+              "description": "The recorded allergy \"sulfa abx\" is not recognized, so it could not be checked against apixaban. It may be a misspelling.",
+              "evidence": [
+                {
+                  "record_id": "policy:unchecked-allergy"
+                }
+              ],
+              "ingredients": [
+                "apixaban"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            },
+            {
+              "description": "Interactions with apixaban could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Tylenol Arthritis 650 mg ER).",
+              "evidence": [
+                {
+                  "record_id": "policy:unchecked-current-medicine"
+                }
+              ],
+              "ingredients": [
+                "apixaban",
+                "acetaminophen"
+              ],
+              "severity": "major",
+              "type": "unverifiable"
+            }
+          ],
+          "has_critical": false,
+          "missed_problems": [],
+          "review": {
+            "case_id": "case-0060",
+            "error": null,
+            "recommendation": {
+              "action": "clarify",
+              "case_id": "case-0060",
+              "counseling": [],
+              "findings": [
+                {
+                  "description": "The recorded allergy \"sulfa abx\" is not recognized, so it could not be checked against apixaban. It may be a misspelling.",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unchecked-allergy"
+                    }
+                  ],
+                  "ingredients": [
+                    "apixaban"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                },
+                {
+                  "description": "Interactions with apixaban could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Tylenol Arthritis 650 mg ER).",
+                  "evidence": [
+                    {
+                      "record_id": "policy:unchecked-current-medicine"
+                    }
+                  ],
+                  "ingredients": [
+                    "apixaban",
+                    "acetaminophen"
+                  ],
+                  "severity": "major",
+                  "type": "unverifiable"
+                }
+              ],
+              "message_to_prescriber": "Before filling Eliquis 5 mg tablet (quantity 60, written 2026-08-25), we need your help with the following:\n1. The recorded allergy \"sulfa abx\" is not recognized, so it could not be checked against apixaban. It may be a misspelling. Please provide or correct this information.\n2. Interactions with apixaban could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Tylenol Arthritis 650 mg ER). Please provide or correct this information.",
+              "rationale": "Major unverifiable: The recorded allergy \"sulfa abx\" is not recognized, so it could not be checked against apixaban. It may be a misspelling. Major unverifiable: Interactions with apixaban could not be checked for these current medicines (not recognized, or only in part, and possibly misspelled: Tylenol Arthritis 650 mg ER). Also considered: apixaban is already on the profile; read as a refill or dose change, not a second supply."
+            }
+          },
+          "score": 0.0,
+          "underrated": [],
+          "unnamed_criticals": []
+        }
+      ],
+      "score": 41.050925925925924,
+      "uncapped_mean": 41.050925925925924
+    }
+  ],
+  "review_status": {
+    "cases_approved": 0,
+    "cases_total": 40,
+    "code_approved": 0,
+    "code_total": 2,
+    "config_approved": false,
+    "open_objections": [],
+    "provisional": true,
+    "records_approved": 0,
+    "records_total": 1073
+  },
+  "score": 41.050925925925924,
+  "score_max": 41.050925925925924,
+  "score_min": 41.050925925925924,
+  "score_stdev": null,
+  "scorer_version": "1.2.0",
+  "system": "rules_only-hard",
+  "uncapped_mean": 41.050925925925924
+}
