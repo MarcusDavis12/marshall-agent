@@ -11,6 +11,24 @@ ROUTES = {
     **dict.fromkeys(("oral", "po", "by mouth", "mouth"), "oral"),
     **dict.fromkeys(("inhalation", "inhaled", "inhale"), "inhalation"),
     **dict.fromkeys(("sublingual", "sl", "under the tongue"), "sublingual"),
+    **dict.fromkeys(("nasal", "intranasal", "in the nose"), "nasal"),
+    **dict.fromkeys(("subcutaneous", "subcut", "sc", "sq", "injection"), "subcutaneous"),
+    **dict.fromkeys(("transdermal", "patch"), "transdermal"),
+    **dict.fromkeys(("topical",), "topical"),
+    **dict.fromkeys(("vaginal",), "vaginal"),
+}
+# The product form decides the route when it names one, whatever `route` says.
+FORM_ROUTES = {
+    "nasal": "nasal",
+    "inhal": "inhalation",
+    "inject": "subcutaneous",
+    "cartridge": "subcutaneous",
+    "syringe": "subcutaneous",
+    "transdermal": "transdermal",
+    "patch": "transdermal",
+    "topical": "topical",
+    "vaginal": "vaginal",
+    "rectal": "rectal",
 }
 
 DoseStatus = Literal[
@@ -162,7 +180,8 @@ def check_dose(
     per dose. For combination products check each of `dose_basis_ingredients`. `doses_per_day`
     may be a fraction: once weekly is 1/7. `form` is the product form from `lookup_drug`; words
     such as "Extended Release" pick the matching limits, and otherwise immediate release is
-    assumed. Weight-based limits allow the tolerance set in policy:weight-dose-rounding.
+    assumed. A form that names a route, such as "Nasal Spray", overrides `route`. Weight-based
+    limits allow the tolerance set in policy:weight-dose-rounding.
     """
     name = clean(ingredient)
     numbers = (dose_mg, doses_per_day)
@@ -191,11 +210,11 @@ def check_dose(
 
     words = (form or "").lower()
     release = "extended" if "extended" in words else "immediate"
-    rows = [
-        r
-        for r in rows
-        if r.data["route"] == ROUTES.get(clean(route)) and r.data["release"] in (release, "any")
-    ]
+    named = next((r for word, r in FORM_ROUTES.items() if word in words), None)
+    route = named or ROUTES.get(clean(route)) or route
+    rows = [r for r in rows if r.data["route"] == route and r.data["release"] in (release, "any")]
+    if any("form_contains" in r.data for r in rows):  # products of one drug with different doses
+        rows = [r for r in rows if any(f.lower() in words for f in r.data["form_contains"])]
     if not rows:
         return cannot(
             "route_or_form_not_covered",

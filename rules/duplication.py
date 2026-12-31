@@ -17,7 +17,10 @@ def check(review: Review) -> list[Finding]:
     for med in review.current:
         if finding := _compare(review, med):
             findings.append(finding)
-            review.stopped_for.add(med.text)
+            if finding.severity == policy.MINOR:
+                review.counsel(finding.description)
+            else:
+                review.stopped_for.add(med.text)
     findings += _totals(review, has_class_finding=bool(findings))
     review.audit.record(
         review.case.id,
@@ -32,14 +35,14 @@ def _compare(review: Review, med: Med) -> Finding | None:
     """A different release form of the same drug, or another drug of the same class."""
     rx = review.rx
     if rx.ingredients and set(rx.ingredients) == set(med.ingredients):
-        return _same_drug(review, med)
+        return None if rx.used_apart_from(med) else _same_drug(review, med)
     if set(rx.ingredients) & set(med.ingredients) - {"acetaminophen"}:
         return None  # a shared ingredient: see _totals
     if group := class_duplicate(review, med):
         return _finding(
             review,
             [med],
-            _class_severity(rx, med),
+            _class_severity(rx, med, group),
             [*rx.ingredients, *med.ingredients],
             f"{rx.label} and {med.label} ({med.source}) are both {group}.",
         )
@@ -65,6 +68,11 @@ def _same_drug(review: Review, med: Med) -> Finding | None:
     rx = review.rx
     if why := _second_supply(review, med):
         return _finding(review, [med], policy.DUPLICATION_SEVERITY, list(rx.ingredients), why)
+    if rx.route and med.route and rx.route != med.route:
+        text = f"The patient already takes {rx.label} by another route ({med.text}). Confirm this "
+        return _finding(
+            review, [med], policy.DUPLICATION_SEVERITY, list(rx.ingredients), f"{text}replaces it."
+        )
     if _long_with_short(rx, med, rx.ingredients):
         review.note("duplication", f"Long- and short-acting {rx.label} are often combined.")
         return None
@@ -149,17 +157,28 @@ def class_duplicate(review: Review, med: Med) -> str | None:
     rx = review.rx
     if set(rx.ingredients) == set(med.ingredients):
         return None
+    ours = {g for i in rx.ingredients for g in classes_of(i)}
+    names = {g for i in med.ingredients for g in classes_of(i)} & ours
+    names -= policy.DUPLICATION_OK_CLASSES
     if is_known(rx.ingredients) and is_known(med.ingredients) and rx.known and med.known:
-        both = set(rx.lookup.therapeutic_classes) & set(med.lookup.therapeutic_classes)
-        names = {f"{c.lower()}s" for c in both}
-    else:
-        ours = {g for i in rx.ingredients for g in classes_of(i)}
-        names = {g for i in med.ingredients for g in classes_of(i)} & ours
-        names -= policy.DUPLICATION_OK_CLASSES
+        # The table's classes, plus those that only policy.py gives to one of the two drugs.
+        both = {*rx.ingredients, *med.ingredients}
+        names = {g for g in names if _added_by_policy(g, both)}
+        shared = set(rx.lookup.therapeutic_classes) & set(med.lookup.therapeutic_classes)
+        names |= {f"{c.lower()}s" for c in shared}
+    if rx.used_apart_from(med):
+        names &= {"nonsteroidal anti-inflammatory drugs", "nsaids"}
+    elif rx.route not in policy.LOCAL_ROUTES:
+        names -= policy.LOCAL_CLASSES
     if names and _low_dose_aspirin(rx, med):
         review.note("duplication", "Low-dose aspirin was not counted as a second NSAID.")
         return None
     return min(names, default=None)
+
+
+def _added_by_policy(group: str, ingredients: set[str]) -> bool:
+    added = set(policy.EXTRA_CLASSES.get(group, ())) & ingredients
+    return bool(added) or group in policy.ACROSS_TABLE_CLASSES
 
 
 def _low_dose_aspirin(rx: Med, med: Med) -> bool:
@@ -170,8 +189,12 @@ def _low_dose_aspirin(rx: Med, med: Med) -> bool:
     return False
 
 
-def _class_severity(rx: Med, med: Med) -> Severity:
+def _class_severity(rx: Med, med: Med, group: str) -> Severity:
     """Critical if the pair or the class is, as for two opioids."""
+    if rx.used_apart_from(med):
+        return policy.TOPICAL_WITH_ORAL_SEVERITY
+    if group in policy.MINOR_DUPLICATE_CLASSES:
+        return policy.MINOR
     pairs = check_interactions(list(rx.ingredients), list(med.ingredients)).interactions
     ours, theirs = ({g for i in m.ingredients for g in classes_of(i)} for m in (rx, med))
     if ours & theirs & policy.CRITICAL_DUPLICATE_CLASSES or any(
@@ -214,6 +237,7 @@ def _totals(review: Review, has_class_finding: bool) -> list[Finding]:
         others = [m for m in review.current if m is not replaced and name in m.ingredients]
         others = [m for m in others if m.text not in review.stopped_for or _products_differ(rx, m)]
         others = [m for m in others if not _long_with_short(rx, m, [name])]
+        others = [m for m in others if not rx.used_apart_from(m)]
         if others and (found := _total(review, name, others, has_class_finding)):
             findings.append(found)
     return _one_per_product(findings)
@@ -241,14 +265,15 @@ def _total(review: Review, name: str, others: list[Med], quiet: bool) -> Finding
     parts = [amounts(m).daily_mg(name) for m in (rx, *others)]
     total = sum(p for p in parts if p)
     result = None
+    patient, route = review.case.patient, rx.route or "oral"
     if total:
         result = review.call(
-            check_dose, name, total / 24, 24, review.case.patient.age, review.case.patient.weight_kg
+            check_dose, name, total / 24, 24, patient.age, patient.weight_kg, route=route
         )
     over = result is not None and result.status == "over_maximum"
     if over and result.exceeded == ["frequency"]:
         over = False
-    limit = check_dose(name, 1, 1, review.case.patient.age).max_daily_mg
+    limit = check_dose(name, 1, 1, patient.age, route=route).max_daily_mg
     severity = policy.DUPLICATION_SEVERITY
     if over:
         at_least = "" if None not in parts else "at least "

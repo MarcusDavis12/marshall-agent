@@ -1,0 +1,32 @@
+{
+ "brand_name": [
+  "KLOR-CON"
+ ],
+ "effective_time": "20250714",
+ "generic_name": [
+  "POTASSIUM CHLORIDE"
+ ],
+ "manufacturer_name": [
+  "Upsher-Smith Laboratories, LLC"
+ ],
+ "product_type": [
+  "HUMAN PRESCRIPTION DRUG"
+ ],
+ "retrieved": "2026-12-31",
+ "route": [
+  "ORAL"
+ ],
+ "sections": {
+  "contraindications": "4 CONTRAINDICATIONS Potassium chloride is contraindicated in patients on triamterene and amiloride. Concomitant use with triamterene and amiloride ( 4 )",
+  "dosage_and_administration": "2 DOSAGE AND ADMINISTRATION Monitor serum potassium and adjust dosages accordingly. ( 2.1 ) If serum potassium is less than 2.5 mEq/L, use intravenous potassium instead of oral supplementation. ( 2.1 ) Take with meals and with a glass of water or other liquid. Swallow tablets whole without crushing, chewing or sucking. ( 2.1 ) Treatment of hypokalemia: Doses range from 40 to 100 mEq/day in divided doses. Limit doses to 40 mEq per dose. ( 2.2 ) Prevention of hypokalemia: Typical dose is 20 mEq per day. ( 2.2 ) 2.1 Administration and Monitoring If serum potassium concentration is less than 2.5 mEq/L, use intravenous potassium instead of oral supplementation. Monitoring Monitor serum potassium and adjust dosages accordingly. Monitor serum potassium periodically during maintenance therapy to ensure potassium remains in desired range. The treatment of potassium depletion, particularly in the presence of cardiac disease, renal disease, or acidosis, requires careful attention to acid-base balance, volume status, electrolytes, including magnesium, sodium, chloride, phosphate, and calcium, electrocardiograms, and the clinical status of the patient. Correct volume status, acid-base balance, and electrolyte deficits as appropriate. Administration Take Klor-Con with meals and with a glass of water or other liquid. Do not take Klor-Con on an empty stomach because of its potential for gastric irritation [see Warnings and Precautions (5.1) ] . Swallow tablets whole without crushing, chewing or sucking. 2.2 Dosing Dosage must be adjusted to the individual needs of each patient. Dosages greater than 40 mEq per day should be divided such that no more than 40 mEq is given in a single dose. Treatment of Hypokalemia: Typical dose range is 40 to 100 mEq per day. Maintenance or Prophylaxis: Typical dose range is 20 mEq per day.",
+  "dosage_forms_and_strengths": "3 DOSAGE FORMS AND STRENGTHS Klor-Con extended-release tablets are supplied as: 600 mg (8 mEq) are film-coated, round light blue tablets debossed with \"KC 8\". 750 mg (10 mEq) are film-coated, round yellow tablets debossed with \"KC 10\". Tablets: 600 mg (8 mEq) and 750 mg (10 mEq) ( 3 )",
+  "drug_interactions": "7 DRUG INTERACTIONS Triamterene and amiloride: Concomitant use is contraindicated ( 7.1 ) Renin-angiotensin-aldosterone inhibitors: Monitor for hyperkalemia ( 7.2 ) Nonsteroidal anti-inflammatory drugs: Monitor for hyperkalemia ( 7.3 ) 7.1 Triamterene or amiloride Use with triamterene or amiloride can produce severe hyperkalemia. Concomitant use is contraindicated [see Contraindications (4) ] . 7.2 Renin-angiotensin-aldosterone Inhibitors Drugs that inhibit the renin-angiotensin-aldosterone system (RAAS) including angiotensin converting enzyme (ACE) inhibitors, angiotensin receptor blockers (ARBs), spironolactone, eplerenone, or aliskiren produce potassium retention by inhibiting aldosterone production. Closely monitor potassium in patients on concomitant RAAS inhibitors. 7.3 Nonsteroidal Anti-inflammatory Drugs (NSAIDs) NSAIDs may produce potassium retention by reducing renal synthesis of prostaglandin E and impairing the renin-angiotensin system. Closely monitor potassium in patients on concomitant NSAIDs.",
+  "indications_and_usage": "1 INDICATIONS AND USAGE Klor-Con is indicated for the treatment and prophylaxis of hypokalemia with or without metabolic alkalosis, in patients for whom dietary management with potassium-rich foods or diuretic dose reduction is insufficient. KLOR-CON is a potassium salt, indicated for the treatment and prophylaxis of hypokalemia with or without metabolic alkalosis in patients for whom dietary management with potassium-rich foods or diuretic dose reduction is insufficient. ( 1 )",
+  "pediatric_use": "8.4 Pediatric Use Safety and effectiveness in the pediatric population have not been established.",
+  "pregnancy": "8.1 Pregnancy Risk Summary There are no human data related to use of Klor-Con during pregnancy, and animal reproduction studies have not been conducted. Potassium supplementation that does not lead to hyperkalemia is not expected to cause fetal harm. The background risk for major birth defects and miscarriage in the indicated population is unknown. All pregnancies have a background risk of birth defect, loss, or other adverse outcomes. In the U.S. general population, the estimated background risk of major birth defects and miscarriage in clinically recognized pregnancies is 2% to 4% and 15% to 20%, respectively.",
+  "warnings_and_cautions": "5 WARNINGS AND PRECAUTIONS Gastrointestinal Irritation: Take with meals. ( 5.1 ) 5.1 Gastrointestinal Adverse Reactions Solid oral dosage forms of potassium chloride can produce ulcerative and/or stenotic lesions of the gastrointestinal tract, particularly if the drug maintains contact with the gastrointestinal mucosa for prolonged periods. Consider the use of liquid potassium in patients with dysphagia, swallowing disorders, or severe gastrointestinal motility disorders. If severe vomiting, abdominal pain, distention, or gastrointestinal bleeding occurs, discontinue Klor-Con extended-release tablets and consider possibility of ulceration, obstruction or perforation. Klor-Con extended-release tablets should not be taken on an empty stomach because of its potential for gastric irritation [see Dosage and Administration (2.1) ] ."
+ },
+ "set_id": "1ff53330-065c-4213-9c0c-ac498621d09d",
+ "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1ff53330-065c-4213-9c0c-ac498621d09d",
+ "version": "6"
+}

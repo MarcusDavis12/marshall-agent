@@ -433,6 +433,7 @@ def test_policy_names_are_table_names():
     assert policy.KIDNEY_SENSITIVE_DRUGS <= known
     pairs = {frozenset(row.data["pair"]) for row in STORE.table("interactions")}
     assert set(policy.DOSE_DEPENDENT_PAIRS) | set(policy.SOFTENED_PAIRS) <= pairs
-    assert policy.OFTEN_INTENDED_PAIRS | policy.HEART_FAILURE_PAIRS <= pairs
+    softened = policy.OFTEN_INTENDED_PAIRS | policy.HEART_FAILURE_PAIRS | policy.QT_PAIRS
+    assert softened | policy.POTASSIUM_PAIRS <= pairs
     rows = {*policy.PREGNANCY_FROM_WEEK, *policy.PREGNANCY_BEFORE_WEEK, *policy.NEW_START_ONLY}
-    assert all(STORE.get(r) for r in rows | {*policy.OLD_EVENT_ROWS, policy.HEART_BLOCK_ROW})
+    assert all(STORE.get(r) for r in rows | {*policy.OLD_EVENT_ROWS, *policy.HEART_BLOCK_ROWS})

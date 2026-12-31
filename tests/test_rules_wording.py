@@ -1,7 +1,7 @@
 """Regressions from the second independent review: chart shorthand, both dangerous and ordinary."""
 
 import pytest
-from test_rules import BID, DAILY, PRN, case, review, summary
+from test_rules import BID, DAILY, PRN, STORE, case, review, summary
 from test_rules_review import (
     AMLO,
     AMOX,
@@ -19,6 +19,7 @@ from test_rules_review import (
 
 from core.schemas import APPROVING_ACTIONS
 from rules import policy
+from rules.names import read_medicine
 
 CYCLO = ("cyclobenzaprine 5 mg tablet", "Take 1 tablet three times daily for 5 days", 15)
 CLOPI = ("clopidogrel 75 mg tablet", DAILY, 30)
@@ -101,7 +102,7 @@ def test_facts_inside_allergy_and_medicine_entries():
 
 
 def test_kidney_words_are_whole_words():
-    assert only(case(*LISIN, rx={"notes": "Taking Xarelto."})) == ("unverifiable", "major")
+    assert only(case(*LISIN, rx={"notes": "Taking Pradaxa."})) == ("unverifiable", "major")
 
 
 def test_a_statin_allergy_does_not_stop_an_unrelated_drug():
@@ -349,9 +350,29 @@ def test_brand_names_of_the_prescribed_drug():
     assert summary(case("Flexeril 10 mg tablet", DAILY, 10)) == []
     assert only(case(*KEFLEX, allergies=[("Duricef", "anaphylaxis")])) == ("allergy", "critical")
     # Two real problems: the drug has no table row, and it repeats a class.
-    both = case("Tenormin 50 mg tablet", DAILY, 30, meds=["metoprolol tartrate 50 mg tablet"])
+    both = case("Zebeta 5 mg tablet", DAILY, 30, meds=["metoprolol tartrate 50 mg tablet"])
     assert sorted(summary(both)) == [("duplication", "major"), ("unverifiable", "major")]
 
 
 def test_every_brand_is_lower_case_and_not_its_own_generic():
     assert all(b == b.lower() and b != g for b, g in policy.BRANDS.items())
+
+
+def test_every_name_in_the_drug_table_is_read_inside_free_text():
+    for row in STORE.table("drugs"):
+        aliases = row.data.get("unsourced_aliases", [])
+        for name in (*row.data["brand_names"], *row.data["synonyms"], *aliases):
+            assert read_medicine(f"anaphylaxis to {name} last yr").names, name
+
+
+@pytest.mark.parametrize("brand", ["Amoxil", "amoxil"])
+def test_a_discontinued_brand_in_a_note_is_still_an_allergy(brand):
+    c = case(
+        "amoxicillin 400 mg/5 mL suspension",
+        "Give 7.5 mL by mouth twice daily for 10 days",
+        150,
+        age=4,
+        weight_kg=16,
+        rx={"notes": f"Mom states pt had anaphylaxis to {brand} last yr"},
+    )
+    assert ("allergy", "critical") in summary(c)

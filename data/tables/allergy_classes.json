@@ -5,7 +5,8 @@
    "allergy"
   ],
   "ingredients": [
-   "amoxicillin"
+   "amoxicillin",
+   "penicillin v"
   ],
   "sources": [
    {
@@ -23,6 +24,14 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13bd4214-9b7f-425b-af5f-fc1ddc678230",
     "retrieved": "2026-12-31",
     "quote": "to amoxicillin or to other β-lactam antibacterial drugs (e.g., penicillins and cephalosporins)"
+   },
+   {
+    "name": "openFDA",
+    "reference": "3111ca84-6f8e-45ea-91a1-9cb99c63607e",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3111ca84-6f8e-45ea-91a1-9cb99c63607e",
+    "retrieved": "2026-12-31",
+    "quote": "A previous hypersensitivity reaction to any penicillin is a contraindication"
    }
   ],
   "data": {
@@ -53,6 +62,8 @@
    "allergy"
   ],
   "ingredients": [
+   "cefdinir",
+   "cefuroxime",
    "cephalexin"
   ],
   "sources": [
@@ -71,6 +82,22 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8e28f049-6110-4473-830f-c494191a7197",
     "retrieved": "2026-12-31",
     "quote": "contraindicated in patients with known hypersensitivity to cephalexin or other members of the cephalosporin class"
+   },
+   {
+    "name": "openFDA",
+    "reference": "3744f28c-c7e1-259c-e063-6294a90a10ed",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3744f28c-c7e1-259c-e063-6294a90a10ed",
+    "retrieved": "2026-12-31",
+    "quote": "known hypersensitivity (e.g., anaphylaxis) to cefuroxime axetil or to other β-lactam antibacterial drugs (e.g., penicillins and cephalosporins)"
+   },
+   {
+    "name": "openFDA",
+    "reference": "18888955-4db3-4d0d-939f-eaaa5f2e0dc4",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=18888955-4db3-4d0d-939f-eaaa5f2e0dc4",
+    "retrieved": "2026-12-31",
+    "quote": "contraindicated in patients with known allergy to the cephalosporin class of antibiotics"
    }
   ],
   "data": {
@@ -161,6 +188,8 @@
   ],
   "ingredients": [
    "aspirin",
+   "celecoxib",
+   "diclofenac",
    "ibuprofen",
    "meloxicam",
    "naproxen"
@@ -205,6 +234,22 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ba106b20-32ac-df90-e053-2995a90adaef",
     "retrieved": "2026-12-31",
     "quote": "Do not use if you are allergic to aspirin or to any other pain reliever/fever reducer"
+   },
+   {
+    "name": "openFDA",
+    "reference": "2d6675e4-5859-4be2-8037-a20ce9f707aa",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2d6675e4-5859-4be2-8037-a20ce9f707aa",
+    "retrieved": "2026-12-31",
+    "quote": "History of asthma, urticaria, or other allergic-type reactions after taking aspirin or other NSAIDs"
+   },
+   {
+    "name": "openFDA",
+    "reference": "1a237198-ca24-4159-b570-b5a23c8e91b0",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1a237198-ca24-4159-b570-b5a23c8e91b0",
+    "retrieved": "2026-12-31",
+    "quote": "History of asthma, urticaria, or allergic-type reactions after taking aspirin or other NSAIDs"
    }
   ],
   "data": {
@@ -360,7 +405,8 @@
    "allergy"
   ],
   "ingredients": [
-   "ciprofloxacin"
+   "ciprofloxacin",
+   "levofloxacin"
   ],
   "sources": [
    {
@@ -378,6 +424,14 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=888dc7f9-ad9c-4c00-8d50-8ddfd9bd27c0",
     "retrieved": "2026-12-31",
     "quote": "history of hypersensitivity to ciprofloxacin, any member of the quinolone class of antibacterials"
+   },
+   {
+    "name": "openFDA",
+    "reference": "0948bff7-efc6-4f0e-a9dd-adca5bdc7fc2",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0948bff7-efc6-4f0e-a9dd-adca5bdc7fc2",
+    "retrieved": "2026-12-31",
+    "quote": "Known hypersensitivity to levofloxacin or other quinolones"
    }
   ],
   "data": {
@@ -448,6 +502,7 @@
    "allergy"
   ],
   "ingredients": [
+   "benazepril",
    "lisinopril"
   ],
   "sources": [
@@ -466,6 +521,14 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=838c2d78-d2d8-4981-9ec9-e50ef9e1a5d8",
     "retrieved": "2026-12-31",
     "quote": "a history of angioedema or hypersensitivity related to previous treatment with an angiotensin converting enzyme inhibitor"
+   },
+   {
+    "name": "openFDA",
+    "reference": "2abb091b-a53e-46b0-9b84-e5ee8f2bdd8e",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2abb091b-a53e-46b0-9b84-e5ee8f2bdd8e",
+    "retrieved": "2026-12-31",
+    "quote": "hypersensitive to benazepril or to any other ACE inhibitor"
    }
   ],
   "data": {
@@ -503,7 +566,10 @@
    "allergy"
   ],
   "ingredients": [
-   "alprazolam"
+   "alprazolam",
+   "clonazepam",
+   "diazepam",
+   "lorazepam"
   ],
   "sources": [
    {
@@ -521,6 +587,22 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb5cf72e-3a41-41a8-9a38-80f974eca33f",
     "retrieved": "2026-12-31",
     "quote": "with known hypersensitivity to alprazolam or other benzodiazepines"
+   },
+   {
+    "name": "openFDA",
+    "reference": "89057c93-8155-4040-acec-64e877bd2b4c",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=89057c93-8155-4040-acec-64e877bd2b4c",
+    "retrieved": "2026-12-31",
+    "quote": "hypersensitivity to benzodiazepines"
+   },
+   {
+    "name": "openFDA",
+    "reference": "cfa0d79a-843c-4b88-95a1-e9511d649ca1",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cfa0d79a-843c-4b88-95a1-e9511d649ca1",
+    "retrieved": "2026-12-31",
+    "quote": "History of sensitivity to benzodiazepines"
    }
   ],
   "data": {
@@ -545,7 +627,8 @@
     "quazepam",
     "temazepam",
     "triazolam"
-   ]
+   ],
+   "review_note": "The diazepam label names only diazepam."
   }
  },
  {
@@ -595,6 +678,8 @@
    "allergy"
   ],
   "ingredients": [
+   "cefdinir",
+   "cefuroxime",
    "cephalexin"
   ],
   "sources": [
@@ -605,6 +690,22 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8e28f049-6110-4473-830f-c494191a7197",
     "retrieved": "2026-12-31",
     "quote": "Cross-hypersensitivity among beta-lactam antibacterial drugs may occur in up to 10% of patients with a history of penicillin allergy."
+   },
+   {
+    "name": "openFDA",
+    "reference": "3744f28c-c7e1-259c-e063-6294a90a10ed",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3744f28c-c7e1-259c-e063-6294a90a10ed",
+    "retrieved": "2026-12-31",
+    "quote": "to other β-lactam antibacterial drugs (e.g., penicillins and cephalosporins)"
+   },
+   {
+    "name": "openFDA",
+    "reference": "18888955-4db3-4d0d-939f-eaaa5f2e0dc4",
+    "section": "warnings",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=18888955-4db3-4d0d-939f-eaaa5f2e0dc4",
+    "retrieved": "2026-12-31",
+    "quote": "CROSS-HYPERSENSITIVITY AMONG β-LACTAM ANTIBIOTICS HAS BEEN CLEARLY DOCUMENTED AND MAY OCCUR IN UP TO 10% OF PATIENTS WITH A HISTORY OF PENICILLIN ALLERGY"
    }
   ],
   "data": {
@@ -613,7 +714,7 @@
    "drug_class": "cephalosporins",
    "strength": "moderate",
    "summary": "Label: cross-reaction in up to 10% of patients with a penicillin allergy.",
-   "review_note": "PRIORITY REVIEW. Newer evidence puts the rate well below 10%, but cephalexin shares a similar side chain with ampicillin and amoxicillin. That context is not from the label; severity should depend on the reaction."
+   "review_note": "PRIORITY REVIEW. Newer evidence puts the rate well below 10%, but cephalexin shares a similar side chain with ampicillin and amoxicillin. That context is not from the label; severity should depend on the reaction. Cefuroxime: the label contraindicates it after a serious reaction to any beta-lactam. Cefuroxime and cefdinir have side chains unlike amoxicillin, so the real risk is lower; that is not from the labels."
   }
  },
  {
@@ -622,7 +723,8 @@
    "allergy"
   ],
   "ingredients": [
-   "amoxicillin"
+   "amoxicillin",
+   "penicillin v"
   ],
   "sources": [
    {
@@ -632,6 +734,14 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13bd4214-9b7f-425b-af5f-fc1ddc678230",
     "retrieved": "2026-12-31",
     "quote": "to amoxicillin or to other β-lactam antibacterial drugs (e.g., penicillins and cephalosporins)"
+   },
+   {
+    "name": "openFDA",
+    "reference": "3111ca84-6f8e-45ea-91a1-9cb99c63607e",
+    "section": "warnings",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3111ca84-6f8e-45ea-91a1-9cb99c63607e",
+    "retrieved": "2026-12-31",
+    "quote": "CAREFUL INQUIRY SHOULD BE MADE CONCERNING PREVIOUS HYPERSENSITIVITY REACTIONS TO PENICILLINS, CEPHALOSPORINS, OR OTHER ALLERGENS"
    }
   ],
   "data": {
@@ -640,7 +750,7 @@
    "drug_class": "penicillins",
    "strength": "strong",
    "summary": "Label contraindicates amoxicillin after a serious reaction to any beta-lactam, including cephalosporins.",
-   "review_note": "The label contraindication is for serious reactions (anaphylaxis, Stevens-Johnson syndrome) only."
+   "review_note": "The label contraindication is for serious reactions (anaphylaxis, Stevens-Johnson syndrome) only. The penicillin V label asks about past cephalosporin reactions; it does not contraindicate use."
   }
  },
  {
@@ -649,6 +759,7 @@
    "allergy"
   ],
   "ingredients": [
+   "chlorthalidone",
    "hydrochlorothiazide"
   ],
   "sources": [
@@ -659,6 +770,14 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=babb1b20-fe82-40ba-8e7a-0c56fe433b4a",
     "retrieved": "2026-12-31",
     "quote": "Hypersensitivity to this product or to other sulfonamide-derived drugs."
+   },
+   {
+    "name": "openFDA",
+    "reference": "15dd224a-87ad-48dc-80b1-e8382a452c4c",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=15dd224a-87ad-48dc-80b1-e8382a452c4c",
+    "retrieved": "2026-12-31",
+    "quote": "Known hypersensitivity to chlorthalidone or other sulfonamide-derived drugs"
    }
   ],
   "data": {
@@ -703,6 +822,8 @@
    "allergy"
   ],
   "ingredients": [
+   "celecoxib",
+   "diclofenac",
    "ibuprofen",
    "meloxicam",
    "naproxen"
@@ -723,6 +844,22 @@
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b603255e-1fcf-42ec-ab62-9aa321cb7ac6",
     "retrieved": "2026-12-31",
     "quote": "Severe, sometimes fatal, anaphylactic reactions to NSAIDs have been reported in such patients"
+   },
+   {
+    "name": "openFDA",
+    "reference": "2d6675e4-5859-4be2-8037-a20ce9f707aa",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2d6675e4-5859-4be2-8037-a20ce9f707aa",
+    "retrieved": "2026-12-31",
+    "quote": "Severe, sometimes fatal, anaphylactic reactions to NSAIDs, have been reported in such patients"
+   },
+   {
+    "name": "openFDA",
+    "reference": "1a237198-ca24-4159-b570-b5a23c8e91b0",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1a237198-ca24-4159-b570-b5a23c8e91b0",
+    "retrieved": "2026-12-31",
+    "quote": "Severe, sometimes fatal, anaphylactic reactions to NSAIDs have been reported in such patients"
    }
   ],
   "data": {
@@ -731,6 +868,281 @@
    "drug_class": "nsaids",
    "strength": "strong",
    "summary": "Aspirin-sensitive reactions (asthma, hives) cross-react with other NSAIDs."
+  }
+ },
+ {
+  "id": "allergy_classes:sulfonamides-to-sulfonylureas",
+  "finding_types": [
+   "allergy"
+  ],
+  "ingredients": [
+   "glimepiride",
+   "glipizide"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "07ad4366-4b21-f633-49f3-c2b35f88168d",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=07ad4366-4b21-f633-49f3-c2b35f88168d",
+    "retrieved": "2026-12-31",
+    "quote": "Do not use glimepiride in patients who have a history of an allergic reaction to sulfonamide derivatives"
+   },
+   {
+    "name": "openFDA",
+    "reference": "eed99b60-d043-4249-9b2a-f05e46fb588d",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=eed99b60-d043-4249-9b2a-f05e46fb588d",
+    "retrieved": "2026-12-31",
+    "quote": "Hypersensitivity to sulfonamide derivatives"
+   }
+  ],
+  "data": {
+   "kind": "cross_reactivity",
+   "allergy_class": "sulfonamide-antibiotics",
+   "drug_class": "sulfonylureas",
+   "strength": "weak",
+   "summary": "Label contraindicates these after a reaction to sulfonamide derivatives.",
+   "review_note": "The label warns or contraindicates, but cross-reaction between sulfa antibiotics and other sulfonamides is generally considered unlikely. \"Weak\" is an editorial judgment."
+  }
+ },
+ {
+  "id": "allergy_classes:sulfonamides-to-celecoxib",
+  "finding_types": [
+   "allergy"
+  ],
+  "ingredients": [
+   "celecoxib"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "2d6675e4-5859-4be2-8037-a20ce9f707aa",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2d6675e4-5859-4be2-8037-a20ce9f707aa",
+    "retrieved": "2026-12-31",
+    "quote": "In patients who have demonstrated allergic-type reactions to sulfonamides"
+   }
+  ],
+  "data": {
+   "kind": "cross_reactivity",
+   "allergy_class": "sulfonamide-antibiotics",
+   "drug_class": "celecoxib",
+   "strength": "moderate",
+   "summary": "Label contraindicates celecoxib after allergic-type reactions to sulfonamides.",
+   "review_note": "PRIORITY REVIEW. The label warns or contraindicates, but cross-reaction between sulfa antibiotics and other sulfonamides is generally considered unlikely. \"Moderate\" is an editorial judgment, stricter than for thiazides because the label names sulfonamides directly."
+  }
+ },
+ {
+  "id": "allergy_classes:sulfonamides-to-tamsulosin",
+  "finding_types": [
+   "allergy"
+  ],
+  "ingredients": [
+   "tamsulosin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "14db58df-7584-410b-8cf4-4b928dada859",
+    "section": "warnings_and_cautions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=14db58df-7584-410b-8cf4-4b928dada859",
+    "retrieved": "2026-12-31",
+    "quote": "If a patient reports a serious or life threatening sulfa allergy, caution is warranted when administering tamsulosin hydrochloride capsules"
+   }
+  ],
+  "data": {
+   "kind": "cross_reactivity",
+   "allergy_class": "sulfonamide-antibiotics",
+   "drug_class": "tamsulosin",
+   "strength": "weak",
+   "summary": "Label: rare reactions in patients with a sulfa allergy."
+  }
+ },
+ {
+  "id": "allergy_classes:h2-blockers",
+  "finding_types": [
+   "allergy"
+  ],
+  "ingredients": [
+   "famotidine"
+  ],
+  "sources": [
+   {
+    "name": "RxNorm",
+    "reference": "N0000175784",
+    "section": "RxClass established pharmacologic class",
+    "url": "https://mor.nlm.nih.gov/RxClass/search?query=N0000175784",
+    "retrieved": "2026-12-31",
+    "quote": null
+   },
+   {
+    "name": "openFDA",
+    "reference": "044a510f-33df-4484-8f07-d821f52b9376",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=044a510f-33df-4484-8f07-d821f52b9376",
+    "retrieved": "2026-12-31",
+    "quote": "to famotidine or other histamine-2 (H 2 ) receptor antagonists"
+   }
+  ],
+  "data": {
+   "kind": "membership",
+   "class_name": "Histamine-2 Receptor Antagonist",
+   "aliases": [
+    "h2 blocker",
+    "h2 blockers",
+    "h2 antagonist"
+   ],
+   "members": [
+    "cimetidine",
+    "famotidine",
+    "nizatidine",
+    "ranitidine"
+   ]
+  }
+ },
+ {
+  "id": "allergy_classes:phenothiazines",
+  "finding_types": [
+   "allergy"
+  ],
+  "ingredients": [
+   "promethazine"
+  ],
+  "sources": [
+   {
+    "name": "RxNorm",
+    "reference": "N0000175746",
+    "section": "RxClass established pharmacologic class",
+    "url": "https://mor.nlm.nih.gov/RxClass/search?query=N0000175746",
+    "retrieved": "2026-12-31",
+    "quote": null
+   },
+   {
+    "name": "openFDA",
+    "reference": "05907a49-537f-4bf2-8a5f-5e905f19fece",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=05907a49-537f-4bf2-8a5f-5e905f19fece",
+    "retrieved": "2026-12-31",
+    "quote": "hypersensitive or to have had an idiosyncratic reaction to promethazine or to other phenthiazines"
+   }
+  ],
+  "data": {
+   "kind": "membership",
+   "class_name": "Phenothiazine",
+   "aliases": [
+    "phenothiazine",
+    "phenothiazines"
+   ],
+   "members": [
+    "chlorpromazine",
+    "fluphenazine",
+    "perphenazine",
+    "prochlorperazine",
+    "promethazine",
+    "thioridazine",
+    "trifluoperazine"
+   ]
+  }
+ },
+ {
+  "id": "allergy_classes:piperazine-antihistamines",
+  "finding_types": [
+   "allergy"
+  ],
+  "ingredients": [
+   "cetirizine",
+   "hydroxyzine"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "083e3545-8fa9-418c-ad42-5b2186c26816",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=083e3545-8fa9-418c-ad42-5b2186c26816",
+    "retrieved": "2026-12-31",
+    "quote": "known hypersensitivity to cetirizine hydrochloride or levocetirizine hydrochloride"
+   },
+   {
+    "name": "openFDA",
+    "reference": "0face45c-af24-3559-e063-6294a90abde5",
+    "section": "warnings",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0face45c-af24-3559-e063-6294a90abde5",
+    "retrieved": "2026-12-31",
+    "quote": "an antihistamine containing hydroxyzine"
+   }
+  ],
+  "data": {
+   "kind": "membership",
+   "class_name": "Hydroxyzine and cetirizine",
+   "aliases": [],
+   "members": [
+    "cetirizine",
+    "hydroxyzine",
+    "levocetirizine"
+   ],
+   "review_note": "Members are the drugs the two labels name, not a published class."
+  }
+ },
+ {
+  "id": "allergy_classes:acyclovir-valacyclovir",
+  "finding_types": [
+   "allergy"
+  ],
+  "ingredients": [
+   "acyclovir"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "0910335b-6796-459f-b97e-d7ef5439a060",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0910335b-6796-459f-b97e-d7ef5439a060",
+    "retrieved": "2026-12-31",
+    "quote": "hypersensitivity reaction [e.g., anaphylaxis, severe cutaneous adverse reactions (SCARs)] to acyclovir, valacyclovir"
+   }
+  ],
+  "data": {
+   "kind": "membership",
+   "class_name": "Acyclovir and valacyclovir",
+   "aliases": [],
+   "members": [
+    "acyclovir",
+    "valacyclovir"
+   ],
+   "review_note": "Members are the drugs the label names, not a published class."
+  }
+ },
+ {
+  "id": "allergy_classes:lincosamides",
+  "finding_types": [
+   "allergy"
+  ],
+  "ingredients": [
+   "clindamycin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "1dbd8448-c1e5-46df-8060-50ef82380445",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1dbd8448-c1e5-46df-8060-50ef82380445",
+    "retrieved": "2026-12-31",
+    "quote": "hypersensitivity to preparations containing clindamycin or lincomycin"
+   }
+  ],
+  "data": {
+   "kind": "membership",
+   "class_name": "Clindamycin and lincomycin",
+   "aliases": [
+    "lincosamide",
+    "lincosamides"
+   ],
+   "members": [
+    "clindamycin",
+    "lincomycin"
+   ],
+   "review_note": "Members are the drugs the label names."
   }
  }
 ]

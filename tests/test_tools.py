@@ -107,8 +107,12 @@ def test_lookup_returns_the_branded_rxcui():
     "text",
     [
         "",
-        "hydroxyzine 25 mg",
-        "Celebrex 200 mg",
+        "ketorolac 10 mg",
+        "Vasotec 5 mg",
+        "vitamin D 1000 units",  # D2 or D3 is not stated
+        "penicillin 500 mg",
+        "warfarin 5 mg take with aspirin",
+        "lisinopril 10 mg-mcg",
         "Zocar 20 mg",  # misspelled Zocor
         "Tylenol PM",
         "acetaminophen with codeine 300-30 mg",
@@ -157,12 +161,103 @@ def test_requested_drugs_are_covered(name):
 # --- get_label_section ---
 
 
+@pytest.mark.parametrize(
+    "text, drug, amounts",
+    [
+        ("Vicodin 5-325 mg", "hydrocodone/acetaminophen", {"hydrocodone": 5, "acetaminophen": 325}),
+        ("Flexeril 10 mg tablet", "cyclobenzaprine", {"cyclobenzaprine": 10}),
+        ("Lortab 5/325", "hydrocodone/acetaminophen", {"hydrocodone": 5, "acetaminophen": 325}),
+        ("Amoxil 500 mg capsule", "amoxicillin", {"amoxicillin": 500}),
+    ],
+)
+def test_old_brand_names_are_marked_as_unsourced(text, drug, amounts):
+    found = lookup_drug(text)
+    assert (found.drug, found.amount_mg_per_unit) == (drug, amounts)
+    assert any("unsourced" in note for note in found.notes)
+    assert not any("unsourced" in note for note in lookup_drug(drug).notes)
+
+
+def test_directions_after_the_name_are_split_only_on_request():
+    text = "warfarin 5 mg take 1 tablet every evening"
+    assert lookup_drug(text).status == "unresolved"
+    found = lookup_drug(text, split_directions=True)
+    assert found.amount_mg_per_unit == {"warfarin": 5}
+    assert found.directions_text == "take 1 tablet every evening"
+    # A second drug is never dropped as directions.
+    assert lookup_drug("warfarin 5 mg with aspirin", split_directions=True).status == "unresolved"
+    assert lookup_drug("unknownol 5 mg daily", split_directions=True).status == "unresolved"
+
+
+@pytest.mark.parametrize(
+    "text, drug, strength",
+    [
+        ("Lantus SoloStar 100 units/mL", "insulin glargine", "100 units/mL"),
+        ("Humalog KwikPen U-100", "insulin lispro", "100 units/mL"),
+        ("potassium chloride ER 20 mEq", "potassium chloride", "20 mEq"),
+        ("diclofenac 1% gel", "diclofenac", "1 %"),
+    ],
+)
+def test_strengths_that_are_not_a_weight(text, drug, strength):
+    found = lookup_drug(text)
+    assert (found.drug, found.other_strength) == (drug, strength)
+    assert found.product_status == "matched" and found.amount_mg_per_unit == {}
+
+
+def test_insulin_dose_is_not_read_as_a_strength():
+    found = lookup_drug("insulin glargine 10 units")
+    assert found.product_status == "not_stated" and found.other_strength is None and found.notes
+
+
+@pytest.mark.parametrize(
+    "text, amounts",
+    [
+        ("Advair Diskus 250/50", {"fluticasone": 0.25, "salmeterol": 0.05}),
+        ("Symbicort 160/4.5", {"budesonide": 0.16, "formoterol": 0.0045}),
+        ("Loestrin Fe 1/20", {"norethindrone": 1, "ethinyl estradiol": 0.02}),
+        ("Sprintec 0.25-35 mg-mcg", {"norgestimate": 0.25, "ethinyl estradiol": 0.035}),
+        ("metoprolol succ 50 mg", {"metoprolol": 50}),
+        ("Vitamin B-12 1000 mcg", {"cyanocobalamin": 1}),
+        ("CoQ-10 100 mg", {"ubidecarenone": 100}),
+        ("Vitamin D3 2000 units", {"cholecalciferol": 0.05}),
+        ("Trulicity 1.5 mg/0.5 mL", {"dulaglutide": 1.5}),
+    ],
+)
+def test_strengths_of_new_forms(text, amounts):
+    assert lookup_drug(text).amount_mg_per_unit == pytest.approx(amounts)
+
+
+@pytest.mark.parametrize(
+    "args, form, status",
+    [
+        (("fluticasone", 0.2, 1, 40), "Metered Dose Nasal Spray", "within_range"),
+        (("fluticasone", 0.4, 1, 40), "Metered Dose Nasal Spray", "over_maximum"),
+        (("tiotropium", 0.018, 1, 60), "Inhalation Powder", "within_range"),
+        (("tiotropium", 0.018, 1, 60), "Inhalation Spray", "over_maximum"),
+        (("tiotropium", 0.018, 1, 60), None, "cannot_check"),
+        (("semaglutide", 1, 1 / 7, 50), "Pen Injector", "within_range"),
+        (("semaglutide", 1, 1, 50), "Pen Injector", "over_maximum"),
+        (("estradiol", 0.05, 1, 50), "Transdermal System", "cannot_check"),
+        (("alendronate", 70, 1 / 7, 70), None, "within_range"),
+        (("alendronate", 70, 1, 70), None, "over_maximum"),
+        (("insulin glargine", 1, 1, 50), "Pen Injector", "cannot_check"),
+    ],
+)
+def test_product_form_decides_the_route(args, form, status):
+    assert check_dose(*args, form=form).status == status
+
+
+def test_label_of_estradiol_is_not_a_contraceptive():
+    labels = get_label_section("estradiol", "contraindications").labels
+    assert [label.label for label in labels] == ["estradiol"]
+    assert get_label_section("valproate", "boxed_warning").status == "found"
+
+
 def test_label_section():
     found = get_label_section("warfarin", "drug_interactions")
     assert found.status == "found" and found.labels[0].text
     assert "interactions:ibuprofen+warfarin" in found.record_ids
     assert get_label_section("warfarin", "nonsense").status == "section_not_in_label"
-    assert get_label_section("hydroxyzine", "warnings").status == "no_label"
+    assert get_label_section("ketorolac", "warnings").status == "no_label"
     assert get_label_section("", "warnings").status == "no_label"
 
 
@@ -348,5 +443,7 @@ def test_every_result_cites_real_records():
 
 def test_every_drug_ingredient_has_a_saved_label():
     for row in STORE.table("drugs"):
+        if row.data.get("label_review", {}).get("labels") == []:
+            continue  # supplements without a label
         for ingredient in row.ingredients:
             assert get_label_section(ingredient, "warnings").status != "no_label", ingredient

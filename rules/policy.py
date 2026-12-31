@@ -133,12 +133,10 @@ UNRELATED_ALLERGENS = (
 )  # fmt: skip
 # Medicines outside the tables that share no recorded allergy class with a drug in them.
 UNRELATED_DRUG_ALLERGENS = (
-    "benadryl", "diphenhydramine", "vancomycin", "lidocaine", "novocaine", "procaine",
-    "gentamicin", "tobramycin", "neomycin", "neosporin", "bacitracin", "insulin", "heparin",
-    "clindamycin", "phenytoin", "dilantin", "carbamazepine", "tegretol", "lamotrigine", "lamictal",
-    "phenobarbital", "allopurinol", "promethazine", "phenergan", "metoclopramide", "reglan",
-    "ondansetron", "zofran", "prochlorperazine", "compazine", "haloperidol", "haldol",
-    "hydroxyzine", "cetirizine", "loratadine", "pseudoephedrine", "nystatin", "terbinafine",
+    "vancomycin", "lidocaine", "novocaine", "procaine", "gentamicin", "tobramycin", "neomycin",
+    "neosporin", "bacitracin", "insulin", "heparin", "phenytoin", "dilantin", "carbamazepine",
+    "tegretol", "phenobarbital", "metoclopramide", "reglan", "prochlorperazine", "compazine",
+    "haloperidol", "haldol", "pseudoephedrine", "nystatin", "terbinafine",
 )  # fmt: skip
 # Whole entries that mean no allergy is recorded. Anything else in the same field is still read.
 NO_ALLERGY = (
@@ -165,75 +163,51 @@ ALLERGEN_FILLER_WORDS = frozenset(
 
 # --- Names outside the drug table ---
 
-# UNSOURCED, FOR PHARMACIST REVIEW. Common US brand names that the RxNorm snapshot lacks. Used for
-# profile medicines and allergies, and as a second attempt for the prescribed drug.
+# UNSOURCED, FOR PHARMACIST REVIEW. Common US brand names that the drug table does not hold. Used
+# for profile medicines and allergies, and as a second attempt for the prescribed drug. A name that
+# the table knows does not belong here (tests check this): the table always wins.
 BRANDS = {
-    "vicodin": "hydrocodone/acetaminophen", "lortab": "hydrocodone/acetaminophen",
-    "amoxil": "amoxicillin", "biaxin": "clarithromycin", "celebrex": "celecoxib",
-    "toradol": "ketorolac", "voltaren": "diclofenac", "ativan": "lorazepam",
-    "klonopin": "clonazepam", "valium": "diazepam", "restoril": "temazepam",
-    "dilaudid": "hydromorphone", "ceftin": "cefuroxime", "omnicef": "cefdinir",
-    "rocephin": "ceftriaxone", "levaquin": "levofloxacin", "avelox": "moxifloxacin",
+    "tresiba": "insulin degludec", "levemir": "insulin detemir", "novolog": "insulin aspart",
+    "fiasp": "insulin aspart", "apidra": "insulin glulisine",
+    "biaxin": "clarithromycin", "toradol": "ketorolac", "restoril": "temazepam",
+    "dilaudid": "hydromorphone", "rocephin": "ceftriaxone", "avelox": "moxifloxacin",
     "minocin": "minocycline", "vasotec": "enalapril", "altace": "ramipril",
-    "cialis": "tadalafil", "levitra": "vardenafil", "imdur": "isosorbide mononitrate",
-    "isordil": "isosorbide dinitrate", "prozac": "fluoxetine", "paxil": "paroxetine",
-    "celexa": "citalopram", "crestor": "rosuvastatin", "pravachol": "pravastatin",
-    "diovan": "valsartan", "benicar": "olmesartan", "nexium": "esomeprazole",
-    "protonix": "pantoprazole", "prevacid": "lansoprazole", "xarelto": "rivaroxaban",
-    "zanaflex": "tizanidine", "nardil": "phenelzine", "sporanox": "itraconazole",
-    "pen-vee k": "penicillin v", "penvk": "penicillin v", "veetids": "penicillin v",
-    "pen v": "penicillin v", "unasyn": "ampicillin/sulbactam", "zosyn": "piperacillin/tazobactam",
-    "cefzil": "cefprozil", "septra": "sulfamethoxazole/trimethoprim",
-    "flexeril": "cyclobenzaprine", "tenormin": "atenolol", "duricef": "cefadroxil",
-    "vantin": "cefpodoxime", "suprax": "cefixime", "ceclor": "cefaclor",
-    "pen vk": "penicillin v", "principen": "ampicillin", "ery-tab": "erythromycin",
-    "erythrocin": "erythromycin", "cleocin": "clindamycin", "zyvox": "linezolid",
-    "lamisil": "terbinafine", "zovirax": "acyclovir", "famvir": "famciclovir",
-    "tamiflu": "oseltamivir", "nizoral": "ketoconazole", "vfend": "voriconazole",
-    "rifadin": "rifampin", "pradaxa": "dabigatran", "savaysa": "edoxaban",
-    "lovenox": "enoxaparin", "effient": "prasugrel", "brilinta": "ticagrelor",
-    "pletal": "cilostazol", "inderal": "propranolol", "coreg": "carvedilol",
+    "cialis": "tadalafil", "levitra": "vardenafil", "isordil": "isosorbide dinitrate",
+    "prevacid": "lansoprazole", "nardil": "phenelzine", "sporanox": "itraconazole",
+    "pen-vee k": "penicillin v", "penvk": "penicillin v", "unasyn": "ampicillin/sulbactam",
+    "zosyn": "piperacillin/tazobactam", "cefzil": "cefprozil",
+    "septra": "sulfamethoxazole/trimethoprim", "duricef": "cefadroxil", "vantin": "cefpodoxime",
+    "suprax": "cefixime", "ceclor": "cefaclor", "principen": "ampicillin",
+    "ery-tab": "erythromycin", "erythrocin": "erythromycin", "zyvox": "linezolid",
+    "lamisil": "terbinafine", "famvir": "famciclovir", "tamiflu": "oseltamivir",
+    "nizoral": "ketoconazole", "vfend": "voriconazole", "rifadin": "rifampin",
+    "pradaxa": "dabigatran", "savaysa": "edoxaban", "lovenox": "enoxaparin",
+    "effient": "prasugrel", "brilinta": "ticagrelor", "pletal": "cilostazol",
     "zebeta": "bisoprolol", "bystolic": "nebivolol", "corgard": "nadolol",
     "trandate": "labetalol", "normodyne": "labetalol", "betapace": "sotalol",
     "tenoretic": "atenolol/chlorthalidone", "ziac": "bisoprolol/hydrochlorothiazide",
     "visken": "pindolol", "livalo": "pitavastatin", "mevacor": "lovastatin",
-    "altoprev": "lovastatin", "lescol": "fluvastatin", "zetia": "ezetimibe",
-    "tricor": "fenofibrate", "lopid": "gemfibrozil", "lotensin": "benazepril",
+    "altoprev": "lovastatin", "lescol": "fluvastatin", "lopid": "gemfibrozil",
     "accupril": "quinapril", "capoten": "captopril", "monopril": "fosinopril",
     "mavik": "trandolapril", "aceon": "perindopril", "univasc": "moexipril",
-    "avapro": "irbesartan", "atacand": "candesartan", "micardis": "telmisartan",
-    "edarbi": "azilsartan", "procardia": "nifedipine", "adalat": "nifedipine",
-    "plendil": "felodipine", "cardizem": "diltiazem", "cartia": "diltiazem",
-    "tiazac": "diltiazem", "calan": "verapamil", "isoptin": "verapamil",
-    "verelan": "verapamil", "demadex": "torsemide", "bumex": "bumetanide",
-    "thalitone": "chlorthalidone", "zaroxolyn": "metolazone",
-    "maxzide": "triamterene/hydrochlorothiazide",
-    "dyazide": "triamterene/hydrochlorothiazide", "inspra": "eplerenone",
-    "apresoline": "hydralazine", "catapres": "clonidine", "cardura": "doxazosin",
-    "hytrin": "terazosin", "flomax": "tamsulosin", "pacerone": "amiodarone",
-    "cordarone": "amiodarone", "ranexa": "ranolazine", "corlanor": "ivabradine",
-    "glucotrol": "glipizide", "amaryl": "glimepiride", "diabeta": "glyburide",
-    "micronase": "glyburide", "actos": "pioglitazone", "januvia": "sitagliptin",
-    "tradjenta": "linagliptin", "onglyza": "saxagliptin", "jardiance": "empagliflozin",
-    "farxiga": "dapagliflozin", "invokana": "canagliflozin", "ozempic": "semaglutide",
-    "wegovy": "semaglutide", "rybelsus": "semaglutide", "trulicity": "dulaglutide",
-    "victoza": "liraglutide", "saxenda": "liraglutide", "mounjaro": "tirzepatide",
-    "zepbound": "tirzepatide", "byetta": "exenatide", "cymbalta": "duloxetine",
-    "effexor": "venlafaxine", "pristiq": "desvenlafaxine", "luvox": "fluvoxamine",
-    "wellbutrin": "bupropion", "zyban": "bupropion", "desyrel": "trazodone",
-    "remeron": "mirtazapine", "buspar": "buspirone", "trintellix": "vortioxetine",
-    "viibryd": "vilazodone", "elavil": "amitriptyline", "pamelor": "nortriptyline",
+    "avapro": "irbesartan", "atacand": "candesartan", "edarbi": "azilsartan",
+    "procardia": "nifedipine", "adalat": "nifedipine", "plendil": "felodipine",
+    "demadex": "torsemide", "bumex": "bumetanide", "zaroxolyn": "metolazone",
+    "inspra": "eplerenone", "apresoline": "hydralazine", "cardura": "doxazosin",
+    "hytrin": "terazosin", "pacerone": "amiodarone", "cordarone": "amiodarone",
+    "ranexa": "ranolazine", "corlanor": "ivabradine", "amaryl": "glimepiride",
+    "diabeta": "glyburide", "micronase": "glyburide", "tradjenta": "linagliptin",
+    "onglyza": "saxagliptin", "invokana": "canagliflozin", "victoza": "liraglutide",
+    "saxenda": "liraglutide", "mounjaro": "tirzepatide", "zepbound": "tirzepatide",
+    "byetta": "exenatide", "pristiq": "desvenlafaxine", "luvox": "fluvoxamine",
+    "trintellix": "vortioxetine", "viibryd": "vilazodone", "pamelor": "nortriptyline",
     "sinequan": "doxepin", "parnate": "tranylcypromine", "eldepryl": "selegiline",
-    "emsam": "selegiline", "seroquel": "quetiapine", "abilify": "aripiprazole",
-    "zyprexa": "olanzapine", "risperdal": "risperidone", "geodon": "ziprasidone",
-    "latuda": "lurasidone", "lamictal": "lamotrigine", "tegretol": "carbamazepine",
-    "dilantin": "phenytoin", "depakote": "divalproex", "keppra": "levetiracetam",
-    "topamax": "topiramate", "trileptal": "oxcarbazepine", "lyrica": "pregabalin",
-    "lunesta": "eszopiclone", "sonata": "zaleplon", "halcion": "triazolam",
-    "serax": "oxazepam", "librium": "chlordiazepoxide", "onfi": "clobazam",
-    "robaxin": "methocarbamol", "soma": "carisoprodol", "skelaxin": "metaxalone",
-    "lioresal": "baclofen", "norflex": "orphenadrine", "ritalin": "methylphenidate",
-    "concerta": "methylphenidate", "metadate": "methylphenidate",
+    "emsam": "selegiline", "zyprexa": "olanzapine", "risperdal": "risperidone",
+    "geodon": "ziprasidone", "latuda": "lurasidone", "tegretol": "carbamazepine",
+    "dilantin": "phenytoin", "trileptal": "oxcarbazepine", "lunesta": "eszopiclone",
+    "sonata": "zaleplon", "halcion": "triazolam", "serax": "oxazepam",
+    "librium": "chlordiazepoxide", "onfi": "clobazam", "robaxin": "methocarbamol",
+    "soma": "carisoprodol", "skelaxin": "metaxalone", "norflex": "orphenadrine",
     "focalin": "dexmethylphenidate", "vyvanse": "lisdexamfetamine",
     "dexedrine": "dextroamphetamine", "strattera": "atomoxetine", "provigil": "modafinil",
     "ms contin": "morphine", "kadian": "morphine", "exalgo": "hydromorphone",
@@ -242,31 +216,22 @@ BRANDS = {
     "butrans": "buprenorphine", "subutex": "buprenorphine", "zohydro": "hydrocodone",
     "hysingla": "hydrocodone", "lodine": "etodolac", "relafen": "nabumetone",
     "indocin": "indomethacin", "clinoril": "sulindac", "feldene": "piroxicam",
-    "daypro": "oxaprozin", "cataflam": "diclofenac", "cambia": "diclofenac",
-    "orudis": "ketoprofen", "vicoprofen": "hydrocodone/ibuprofen", "imitrex": "sumatriptan",
-    "maxalt": "rizatriptan", "relpax": "eletriptan", "zomig": "zolmitriptan",
-    "amerge": "naratriptan", "aciphex": "rabeprazole", "dexilant": "dexlansoprazole",
-    "zantac": "ranitidine", "carafate": "sucralfate", "reglan": "metoclopramide",
-    "zofran": "ondansetron", "phenergan": "promethazine", "medrol": "methylprednisolone",
-    "decadron": "dexamethasone", "symbicort": "budesonide/formoterol",
-    "advair": "fluticasone/salmeterol", "spiriva": "tiotropium", "pulmicort": "budesonide",
-    "zyloprim": "allopurinol", "colcrys": "colchicine", "uloric": "febuxostat",
-    "fosamax": "alendronate", "actonel": "risedronate", "cytomel": "liothyronine",
-    "unithroid": "levothyroxine", "armour thyroid": "thyroid desiccated",
-    "plaquenil": "hydroxychloroquine", "xeljanz": "tofacitinib", "proscar": "finasteride",
-    "propecia": "finasteride", "avodart": "dutasteride", "ditropan": "oxybutynin",
-    "detrol": "tolterodine", "vesicare": "solifenacin", "myrbetriq": "mirabegron",
-    "aricept": "donepezil", "namenda": "memantine", "requip": "ropinirole",
+    "daypro": "oxaprozin", "cambia": "diclofenac", "orudis": "ketoprofen",
+    "vicoprofen": "hydrocodone/ibuprofen", "maxalt": "rizatriptan", "relpax": "eletriptan",
+    "zomig": "zolmitriptan", "amerge": "naratriptan", "aciphex": "rabeprazole",
+    "dexilant": "dexlansoprazole", "zantac": "ranitidine", "carafate": "sucralfate",
+    "reglan": "metoclopramide", "decadron": "dexamethasone", "pulmicort": "budesonide",
+    "uloric": "febuxostat", "actonel": "risedronate", "cytomel": "liothyronine",
+    "armour thyroid": "thyroid desiccated", "xeljanz": "tofacitinib", "avodart": "dutasteride",
+    "ditropan": "oxybutynin", "detrol": "tolterodine", "vesicare": "solifenacin",
+    "myrbetriq": "mirabegron", "namenda": "memantine", "requip": "ropinirole",
     "mirapex": "pramipexole", "sinemet": "carbidopa/levodopa", "cogentin": "benztropine",
-    "atarax": "hydroxyzine", "vistaril": "hydroxyzine", "antivert": "meclizine",
-    "chantix": "varenicline", "revia": "naltrexone", "adipex": "phentermine",
-    "provera": "medroxyprogesterone", "depo-provera": "medroxyprogesterone",
-    "estrace": "estradiol", "adcirca": "tadalafil",
+    "antivert": "meclizine", "chantix": "varenicline", "revia": "naltrexone",
+    "adipex": "phentermine", "provera": "medroxyprogesterone",
+    "depo-provera": "medroxyprogesterone", "adcirca": "tadalafil",
     "diovan-hct": "valsartan/hydrochlorothiazide",
-    "benicar hct": "olmesartan/hydrochlorothiazide",
-    # Combination products. Each part is checked, and a part outside the tables is reported.
-    "janumet": "sitagliptin/metformin", "caduet": "amlodipine/atorvastatin",
-    "entresto": "sacubitril/valsartan", "hyzaar": "losartan/hydrochlorothiazide",
+    "benicar hct": "olmesartan/hydrochlorothiazide", "janumet": "sitagliptin/metformin",
+    "caduet": "amlodipine/atorvastatin", "entresto": "sacubitril/valsartan",
     "diovan hct": "valsartan/hydrochlorothiazide", "lotrel": "amlodipine/benazepril",
     "exforge": "amlodipine/valsartan", "vytorin": "ezetimibe/simvastatin",
     "glucovance": "glyburide/metformin", "invokamet": "canagliflozin/metformin",
@@ -284,43 +249,49 @@ BRANDS = {
     "dayquil": "acetaminophen/dextromethorphan/phenylephrine",
     "theraflu": "acetaminophen/dextromethorphan/phenylephrine",
 }  # fmt: skip
-# UNSOURCED, FOR PHARMACIST REVIEW.
-# Drug classes used only to recognize medicines that the drug table does not hold.
-# NSAIDs, opioids, benzodiazepines, ACE inhibitors and antibiotics come from allergy_classes.json.
+# Drug classes beyond allergy_classes.json, used to recognize medicines that the drug table does not
+# hold and to find duplicates. Listed drugs get their class from the table:
+TABLE_CLASSES = {
+    "nitrates": ("Nitrate Vasodilator",),
+    "pde5-inhibitors": ("Phosphodiesterase 5 Inhibitor",),
+    "ssris": ("Serotonin Reuptake Inhibitor",),
+    "statins": ("HMG-CoA Reductase Inhibitor",),
+    "arbs": ("Angiotensin 2 Receptor Blocker",),
+    "ppis": ("Proton Pump Inhibitor",),
+    "anticoagulants": ("Factor Xa Inhibitor", "Vitamin K Antagonist"),
+    "p2y12-inhibitors": ("P2Y12 Platelet Inhibitor",),
+    "beta-blockers": ("beta-Adrenergic Blocker",),
+    "dihydropyridines": ("Dihydropyridine Calcium Channel Blocker",),
+    "loop-diuretics": ("Loop Diuretic",),
+    "thiazides": ("Thiazide Diuretic", "Thiazide-like Diuretic"),
+    "aldosterone-antagonists": ("Aldosterone Antagonist",),
+    "snris": ("Serotonin and Norepinephrine Reuptake Inhibitor",),
+    "muscle-relaxants": ("Muscle Relaxant",),
+    "sleep-drugs": ("gamma-Aminobutyric Acid A Receptor Positive Modulator",),
+    "stimulants": ("Central Nervous System Stimulant",),
+    "oral-steroids": ("Corticosteroid",),
+    "thyroid-hormones": ("l-Thyroxine",),
+    "herpes-antivirals": ("Herpesvirus Nucleoside Analog DNA Polymerase Inhibitor",),
+    "azole-antifungals": ("Azole Antifungal",),
+    "sulfonylureas": ("Sulfonylurea",),
+    "dpp4-inhibitors": ("Dipeptidyl Peptidase 4 Inhibitor",),
+    "sglt2-inhibitors": ("Sodium-Glucose Cotransporter 2 Inhibitor",),
+    "glp1-drugs": ("GLP-1 Receptor Agonist",),
+    "triptans": ("Serotonin-1b and Serotonin-1d Receptor Agonist",),
+    "leukotriene-blockers": ("Leukotriene Receptor Antagonist",),
+    "tricyclics": ("Tricyclic Antidepressant",),
+    "antipsychotics": ("Atypical Antipsychotic",),
+}
+# UNSOURCED, FOR PHARMACIST REVIEW. Members that the table does not put in the class: mostly drugs
+# it does not hold, and a few listed drugs that have no such class there (gabapentin, tizanidine).
 EXTRA_CLASSES = {
-    "nitrates": ("nitroglycerin", "isosorbide mononitrate", "isosorbide dinitrate"),
-    "pde5-inhibitors": ("sildenafil", "tadalafil", "vardenafil", "avanafil"),
-    "ssris": ("escitalopram", "sertraline", "fluoxetine", "paroxetine", "citalopram"),
-    "statins": (
-        "atorvastatin",
-        "simvastatin",
-        "rosuvastatin",
-        "pravastatin",
-        "lovastatin",
-        "pitavastatin",
-        "fluvastatin",
-    ),
-    "arbs": (
-        "losartan",
-        "valsartan",
-        "olmesartan",
-        "irbesartan",
-        "candesartan",
-        "telmisartan",
-        "azilsartan",
-    ),
-    "ppis": (
-        "omeprazole",
-        "esomeprazole",
-        "pantoprazole",
-        "lansoprazole",
-        "rabeprazole",
-        "dexlansoprazole",
-    ),
+    "nitrates": ("isosorbide dinitrate", "isosorbide mononitrate"),
+    "pde5-inhibitors": ("tadalafil", "vardenafil", "avanafil"),
+    "ssris": ("fluvoxamine",),
+    "statins": ("lovastatin", "pitavastatin", "fluvastatin"),
+    "arbs": ("irbesartan", "candesartan", "azilsartan"),
+    "ppis": ("lansoprazole", "rabeprazole", "dexlansoprazole"),
     "anticoagulants": (
-        "warfarin",
-        "apixaban",
-        "rivaroxaban",
         "dabigatran",
         "edoxaban",
         "enoxaparin",
@@ -328,12 +299,8 @@ EXTRA_CLASSES = {
         "fondaparinux",
         "heparin",
     ),
-    "p2y12-inhibitors": ("clopidogrel", "prasugrel", "ticagrelor"),
+    "p2y12-inhibitors": ("prasugrel", "ticagrelor"),
     "beta-blockers": (
-        "metoprolol",
-        "atenolol",
-        "propranolol",
-        "carvedilol",
         "bisoprolol",
         "nebivolol",
         "nadolol",
@@ -342,21 +309,12 @@ EXTRA_CLASSES = {
         "pindolol",
         "acebutolol",
     ),
-    "dihydropyridines": (
-        "amlodipine",
-        "nifedipine",
-        "felodipine",
-        "isradipine",
-        "nicardipine",
-        "nisoldipine",
-    ),
-    "loop-diuretics": ("furosemide", "torsemide", "bumetanide", "ethacrynic acid"),
-    "thiazides": ("hydrochlorothiazide", "chlorthalidone", "indapamide", "metolazone"),
-    "aldosterone-antagonists": ("spironolactone", "eplerenone"),
-    "snris": ("duloxetine", "venlafaxine", "desvenlafaxine", "milnacipran", "levomilnacipran"),
+    "dihydropyridines": ("nifedipine", "felodipine", "isradipine", "nicardipine", "nisoldipine"),
+    "loop-diuretics": ("torsemide", "bumetanide", "ethacrynic acid"),
+    "thiazides": ("indapamide", "metolazone"),
+    "aldosterone-antagonists": ("eplerenone",),
+    "snris": ("desvenlafaxine", "milnacipran", "levomilnacipran"),
     "muscle-relaxants": (
-        "cyclobenzaprine",
-        "methocarbamol",
         "carisoprodol",
         "metaxalone",
         "tizanidine",
@@ -364,33 +322,37 @@ EXTRA_CLASSES = {
         "orphenadrine",
         "chlorzoxazone",
     ),
-    "sleep-drugs": ("zolpidem", "eszopiclone", "zaleplon"),
+    "sleep-drugs": ("eszopiclone", "zaleplon"),
     "gabapentinoids": ("gabapentin", "pregabalin"),
-    "stimulants": (
-        "amphetamine",
-        "dextroamphetamine",
-        "lisdexamfetamine",
-        "methylphenidate",
-        "dexmethylphenidate",
-        "methamphetamine",
+    "stimulants": ("lisdexamfetamine", "dexmethylphenidate", "methamphetamine"),
+    "oral-steroids": ("dexamethasone", "hydrocortisone"),
+    "thyroid-hormones": ("liothyronine", "thyroid desiccated"),
+    "herpes-antivirals": ("famciclovir",),
+    "azole-antifungals": ("ketoconazole", "itraconazole", "voriconazole"),
+    "sulfonylureas": ("glyburide",),
+    "dpp4-inhibitors": ("linagliptin", "saxagliptin", "alogliptin"),
+    "sglt2-inhibitors": ("canagliflozin", "ertugliflozin"),
+    "glp1-drugs": ("liraglutide", "exenatide", "tirzepatide"),
+    "triptans": ("rizatriptan", "eletriptan", "zolmitriptan", "naratriptan"),
+    "leukotriene-blockers": ("zafirlukast",),
+    "inhaled-steroids": (
+        "fluticasone",
+        "budesonide",
+        "mometasone",
+        "beclomethasone",
+        "ciclesonide",
     ),
-    "oral-steroids": (
-        "prednisone",
-        "prednisolone",
-        "methylprednisolone",
-        "dexamethasone",
-        "hydrocortisone",
-    ),
-    "thyroid-hormones": ("levothyroxine", "liothyronine", "thyroid desiccated"),
-    "herpes-antivirals": ("valacyclovir", "acyclovir", "famciclovir"),
-    "azole-antifungals": ("fluconazole", "ketoconazole", "itraconazole", "voriconazole"),
-    "sulfonylureas": ("glipizide", "glimepiride", "glyburide"),
-    "dpp4-inhibitors": ("sitagliptin", "linagliptin", "saxagliptin", "alogliptin"),
-    "sglt2-inhibitors": ("empagliflozin", "dapagliflozin", "canagliflozin", "ertugliflozin"),
-    "glp1-drugs": ("semaglutide", "dulaglutide", "liraglutide", "exenatide", "tirzepatide"),
-    "triptans": ("sumatriptan", "rizatriptan", "eletriptan", "zolmitriptan", "naratriptan"),
-    "leukotriene-blockers": ("montelukast", "zafirlukast"),
+    "tricyclics": ("nortriptyline", "doxepin", "imipramine", "desipramine"),
+    "antipsychotics": ("olanzapine", "risperidone", "ziprasidone", "lurasidone", "haloperidol"),
+    "basal-insulins": ("insulin glargine", "insulin detemir", "insulin degludec"),
+    "mealtime-insulins": ("insulin lispro", "insulin aspart", "insulin glulisine"),
 }
+# These say something about a duplicate only when both products are used by the same local route.
+LOCAL_CLASSES = frozenset({"inhaled-steroids"})
+# Duplicates although the table gives the two drugs different class names.
+ACROSS_TABLE_CLASSES = frozenset({"thiazides"})
+# Two of these are common and low risk, so the duplicate is only worth counseling.
+MINOR_DUPLICATE_CLASSES = frozenset({"histamine-1 receptor antagonists"})
 # Classes whose members are often combined on purpose: a daily nitrate plus one for attacks.
 DUPLICATION_OK_CLASSES = frozenset({"nitrates"})
 # Two of these together are critical, as the table rates apixaban with warfarin.
@@ -408,20 +370,19 @@ CLASS_PAIR_INTERACTIONS = {"anticoagulants": "nsaids"}
 # though their interactions are not checked. Every other unlisted medicine does. Kept short on
 # purpose, for the pharmacist to extend. A product counts only if its whole text is understood.
 LOW_RISK_UNLISTED = (
-    "vitamin d", "vitamin d3", "vitamin b12", "vitamin b6", "vitamin c", "vitamin b complex",
-    "vitamin b", "b12", "d3", "cholecalciferol", "cyanocobalamin", "multivitamin",
-    "prenatal vitamin", "prenatal vitamins",
-    "calcium", "calcium carbonate", "calcium citrate", "cetirizine", "zyrtec", "loratadine",
-    "claritin", "fexofenadine", "allegra", "famotidine", "pepcid", "docusate", "colace", "senna",
-    "miralax", "polyethylene glycol", "fluticasone", "flonase", "flovent", "biotin",
-    "probiotic", "melatonin", "artificial tears", "latanoprost", "saline", "glucosamine",
+    "vitamin d", "vitamin b6", "vitamin c", "vitamin b complex", "vitamin b", "multivitamin",
+    "prenatal vitamin", "prenatal vitamins", "calcium", "calcium citrate", "fexofenadine",
+    "allegra", "senna", "miralax", "polyethylene glycol", "biotin", "probiotic", "melatonin",
+    "artificial tears", "latanoprost", "saline", "glucosamine", "rhinocort", "nasacort",
+    "refresh", "systane",
 )  # fmt: skip
 # These minerals can block absorption, so they are not low risk with these prescribed drugs.
-_BOUND_BY_MINERALS = {"ciprofloxacin", "doxycycline", "levothyroxine"}
+_BOUND_BY_MINERALS = {"ciprofloxacin", "levofloxacin", "doxycycline", "cefdinir", "levothyroxine",
+                      "alendronate"}  # fmt: skip
 LOW_RISK_EXCEPT = {
     name: _BOUND_BY_MINERALS
     for name in ("multivitamin", "prenatal vitamin", "prenatal vitamins", "calcium",
-                 "calcium carbonate", "calcium citrate")
+                 "calcium citrate")
 }  # fmt: skip
 # Words that people add to a medicine's name and that are not another medicine. Any other word
 # makes the entry only partly understood, which is reported.
@@ -449,9 +410,12 @@ MEDICINE_COMMENT_WORDS = frozenset(
 # --- Dose ---
 
 # Small overdoses of these can cause serious harm.
+# Insulin to diazepam: UNSOURCED additions, with the larger drug table.
 HIGH_ALERT_DRUGS = frozenset(
     {"warfarin", "methotrexate", "lithium", "digoxin", "apixaban", "clopidogrel", "oxycodone",
-     "hydrocodone", "tramadol", "alprazolam", "levothyroxine", "acetaminophen"}
+     "hydrocodone", "tramadol", "alprazolam", "levothyroxine", "acetaminophen",
+     "insulin glargine", "insulin lispro", "potassium chloride", "rivaroxaban", "clonidine",
+     "colchicine", "clonazepam", "lorazepam", "diazepam"}
 )  # fmt: skip
 # DECIDED BY THE PHARMACIST, 2026-12-30: exactly twice the usual maximum counts, not only more than
 # twice. The usual maximum is the labeled maximum and also the top of the usual range.
@@ -483,6 +447,7 @@ SHORT_HIGH_DOSES = {
     "omeprazole": (120, 14, False),  # 40 mg three times daily for H. pylori
     "prednisone": (200, 7, True),  # start of a burst and taper
     "prednisolone": (200, 7, True),
+    "ondansetron": (24, 1, False),  # one dose before chemotherapy
     "doxycycline": (200, None, False),  # the usual daily 200 mg taken at one time
 }
 # DECIDED BY THE PHARMACIST, 2026-12-30: high doses accepted for adults, for new starts and
@@ -498,6 +463,46 @@ CURRENT_DOSE_REQUIRED = frozenset({"gabapentin"})
 # that age, is stopped for a new start or an increase, but not for a patient stable on it. The
 # general rule (ABOVE_USUAL_RATIO and ESTABLISHED_DOSE_RATIO) already does this.
 
+# UNSOURCED, FOR PHARMACIST REVIEW. Products with no labeled dose limit in the tables. Ordinary use
+# passes, and the missing limit is logged. (drug, route) -> {unit: (most per dose, most a day)}.
+# "each" counts tablets, patches or inserts. Adults and teenagers only: a child's dose is unchecked.
+PLAUSIBLE_CEILINGS = {
+    # A gross error is dangerous: above these is a dose problem.
+    ("insulin glargine", "subcutaneous"): {"units": (100, 200)},
+    ("insulin lispro", "subcutaneous"): {"units": (60, 200)},
+    ("potassium chloride", "oral"): {"mEq": (40, 100)},
+    ("verapamil", "oral"): {"mg": (160, 480)},  # immediate release
+    ("bupropion", "oral"): {"mg": (150, 450)},  # immediate release: seizures
+    ("clonidine", "transdermal"): {"each": (3, 3 / 7)},  # up to 3 patches, once a week
+    # Low risk: above these a person looks at it.
+    ("norgestimate", "oral"): {"each": (1, 1)},
+    ("levonorgestrel", "oral"): {"each": (1, 1)},
+    ("norethindrone", "oral"): {"each": (1, 1)},
+    ("drospirenone", "oral"): {"each": (1, 1)},
+    ("ethinyl estradiol", "oral"): {"each": (1, 1)},
+    ("estradiol", "transdermal"): {"each": (1, 2 / 7)},  # changed once or twice a week
+    ("estradiol", "vaginal"): {"each": (1, 1), "g": (4, 4)},
+    ("cholecalciferol", "oral"): {"units": (50000, 10000), "mg": (1.25, 0.25)},
+    ("ergocalciferol", "oral"): {"units": (50000, 10000), "mg": (1.25, 0.25)},
+    ("cyanocobalamin", "oral"): {"mg": (5, 5)},
+    ("cyanocobalamin", "subcutaneous"): {"mg": (1, 1)},
+    ("ferrous sulfate", "oral"): {"mg": (650, 1000)},
+    ("fish oil", "oral"): {"mg": (4000, 4000)},
+    ("ubidecarenone", "oral"): {"mg": (400, 600)},
+    ("diclofenac", "topical"): {"g": (4, 32)},
+}
+DANGEROUS_WITHOUT_LIMIT = frozenset(
+    {"insulin glargine", "insulin lispro", "potassium chloride", "verapamil", "bupropion",
+     "clonidine"}
+)  # fmt: skip
+# The same for a first insulin prescription, which is usually about 10 units.
+NEW_INSULIN_CEILING = {"insulin glargine": (50, 100), "insulin lispro": (30, 100)}
+# Capsules sold by units that the table holds only in mg.
+UNIT_STRENGTHS = {"ergocalciferol": ("50000 units",)}
+# UNSOURCED: a dose of more pens than this means the wrong pen or a decimal error.
+MAX_INJECTIONS_PER_DOSE = 2
+# An adult's missing weight: a weight-based dose that is within limits even at this weight passes.
+LIGHT_ADULT_KG = 50
 # Oxycodone has no labeled maximum. Above the usual range is major. It is critical above the
 # first ratio for someone with no oxycodone history, or the second for someone who takes it.
 NO_MAXIMUM_CRITICAL_RATIO = 1.99
@@ -600,32 +605,97 @@ KIDNEY_SOFT_LIMIT = {"cephalexin": 30}
 DOSE_DEPENDENT_PAIRS = {
     frozenset({"amlodipine", "simvastatin"}): ("simvastatin", 20),
     frozenset({"atorvastatin", "clarithromycin"}): ("atorvastatin", 20),
+    frozenset({"diltiazem", "simvastatin"}): ("simvastatin", 10),
+    frozenset({"simvastatin", "verapamil"}): ("simvastatin", 10),
+    frozenset({"clarithromycin", "pravastatin"}): ("pravastatin", 40),
+    frozenset({"citalopram", "omeprazole"}): ("citalopram", 20),
+    frozenset({"citalopram", "esomeprazole"}): ("citalopram", 20),
+    frozenset({"citalopram", "fluconazole"}): ("citalopram", 20),
 }
 # Often prescribed together on purpose. Minor if the patient already takes both.
 OFTEN_INTENDED_PAIRS = frozenset(
     frozenset(pair)
     for pair in (
-        ("lisinopril", "spironolactone"), ("losartan", "spironolactone"),
         ("aspirin", "warfarin"), ("apixaban", "aspirin"), ("clopidogrel", "warfarin"),
         ("ibuprofen", "methotrexate"), ("methotrexate", "naproxen"),
         ("meloxicam", "methotrexate"), ("gabapentin", "oxycodone"),
         ("gabapentin", "hydrocodone"),
+        # UNSOURCED, FOR PHARMACIST REVIEW: added with the larger drug table.
+        # An opioid with a long-term nerve pain, mood, sleep or muscle medicine.
+        ("gabapentin", "tramadol"), ("oxycodone", "pregabalin"), ("hydrocodone", "pregabalin"),
+        ("pregabalin", "tramadol"), ("amitriptyline", "oxycodone"),
+        ("amitriptyline", "hydrocodone"), ("oxycodone", "trazodone"),
+        ("hydrocodone", "trazodone"), ("mirtazapine", "oxycodone"),
+        ("hydrocodone", "mirtazapine"), ("baclofen", "oxycodone"), ("baclofen", "hydrocodone"),
+        ("oxycodone", "tizanidine"), ("hydrocodone", "tizanidine"),
+        ("cyclobenzaprine", "oxycodone"), ("cyclobenzaprine", "hydrocodone"),
+        ("methocarbamol", "oxycodone"), ("hydrocodone", "methocarbamol"),
+        # A benzodiazepine with a nerve pain medicine.
+        ("alprazolam", "gabapentin"), ("clonazepam", "gabapentin"), ("diazepam", "gabapentin"),
+        ("gabapentin", "lorazepam"), ("alprazolam", "pregabalin"), ("clonazepam", "pregabalin"),
+        ("diazepam", "pregabalin"), ("lorazepam", "pregabalin"),
+        # Serotonin warnings: low-dose amitriptyline or cyclobenzaprine with an antidepressant.
+        ("amitriptyline", "sertraline"), ("amitriptyline", "escitalopram"),
+        ("amitriptyline", "duloxetine"), ("amitriptyline", "venlafaxine"),
+        ("citalopram", "cyclobenzaprine"), ("cyclobenzaprine", "fluoxetine"),
+        ("cyclobenzaprine", "paroxetine"), ("cyclobenzaprine", "duloxetine"),
+        ("cyclobenzaprine", "venlafaxine"),
+        # Heart and blood pressure
+        ("clonidine", "metoprolol"), ("carvedilol", "clonidine"), ("atenolol", "clonidine"),
+        ("clonidine", "propranolol"), ("diltiazem", "metoprolol"), ("atenolol", "diltiazem"),
+        ("albuterol", "carvedilol"), ("carvedilol", "salmeterol"), ("carvedilol", "formoterol"),
+        ("digoxin", "diltiazem"), ("apixaban", "clopidogrel"), ("clopidogrel", "rivaroxaban"),
+        ("aspirin", "rivaroxaban"), ("fenofibrate", "warfarin"),
+        # Weekly methotrexate, seizure and mood medicines
+        ("celecoxib", "methotrexate"), ("diclofenac", "methotrexate"),
+        ("lamotrigine", "valproate"), ("ethinyl estradiol", "lamotrigine"),
     )
 )  # fmt: skip
-# Also minor for a new start when the patient has heart failure, where it is standard treatment.
-HEART_FAILURE_PAIRS = frozenset(
-    {frozenset({"lisinopril", "spironolactone"}), frozenset({"losartan", "spironolactone"})}
+# UNSOURCED, FOR PHARMACIST REVIEW. The same, unless the profile shows a reason to worry.
+# These raise potassium. Not softened with kidney disease, a CrCl below the limit, or a high
+# potassium. This also applies to such pairs in OFTEN_INTENDED_PAIRS and HEART_FAILURE_PAIRS.
+_ACE_OR_ARB = ("lisinopril", "benazepril", "losartan", "valsartan", "olmesartan", "telmisartan")
+RAISES_POTASSIUM = frozenset({"potassium chloride", "triamterene", "spironolactone"})
+POTASSIUM_PAIRS = frozenset(frozenset({a, b}) for a in _ACE_OR_ARB for b in RAISES_POTASSIUM)
+POTASSIUM_PAIR_MIN_CRCL = 45
+POTASSIUM_CONCERN = r"hyperkalemia|high potassium"
+# These carry only a general QT warning. Not softened with a rhythm problem or low potassium.
+QT_PAIRS = frozenset(
+    frozenset(pair)
+    for pair in (
+        ("citalopram", "quetiapine"), ("citalopram", "hydroxyzine"),
+        ("citalopram", "hydroxychloroquine"), ("hydroxychloroquine", "quetiapine"),
+        ("hydroxychloroquine", "trazodone"), ("amitriptyline", "hydroxychloroquine"),
+        ("hydroxychloroquine", "hydroxyzine"),
+    )
+)  # fmt: skip
+QT_CONCERN = (
+    r"arrhythmia|atrial fibrillation|long qt|torsade|hypokalemia|low potassium|heart failure"
 )
+# Also minor for a new start when the patient has heart failure, where it is standard treatment.
+HEART_FAILURE_PAIRS = frozenset(frozenset({a, "spironolactone"}) for a in _ACE_OR_ARB)
 # The table's own notes say "major" is probably too strong for these.
 SOFTENED_PAIRS = {
     frozenset({"cyclobenzaprine", "sertraline"}): MINOR,
     frozenset({"cyclobenzaprine", "escitalopram"}): MINOR,
     frozenset({"methotrexate", "omeprazole"}): MINOR,
+    frozenset({"esomeprazole", "methotrexate"}): MINOR,
+    frozenset({"methotrexate", "pantoprazole"}): MINOR,
 }
 # One dose of fluconazole: lower than the table for warfarin, and logged only for statins.
 SINGLE_DOSE_FLUCONAZOLE = {"warfarin": MAJOR, "atorvastatin": None, "simvastatin": None}
 
 # --- Duplication ---
+
+# Products used at one site. The same drug or class by a different route is a separate treatment
+# (a nasal spray for allergy with an inhaler for asthma), not a duplicate.
+LOCAL_ROUTES = frozenset({"nasal", "inhalation", "topical", "vaginal", "ear", "eye", "rectal"})
+# Except NSAID gel with an NSAID by mouth, which is worth a word with the patient.
+TOPICAL_WITH_ORAL_SEVERITY = MINOR
+# Little of these reaches the blood, so a major interaction row (written for tablets) is minor.
+LOW_ABSORPTION_ROUTES = frozenset({"nasal", "topical", "vaginal"})
+# Label routes are subcutaneous in the table, but injection into a muscle is also usual.
+INTRAMUSCULAR_OK = frozenset({"cyanocobalamin"})
 
 DUPLICATION_SEVERITY = MAJOR
 # Tablet strengths (mg) sold without a prescription. A current product of one of these strengths
@@ -637,7 +707,7 @@ SHARED_INGREDIENT_WITHIN_LIMIT_SEVERITY = MINOR
 LOW_DOSE_ASPIRIN_MG = 325
 # The RxNorm snapshot lists this brand's 500 mg tablet only as XR, but a plain one is also written.
 # Without a release word in the text, the release type of these brands is not known.
-RELEASE_NOT_IMPLIED_BY_BRAND = ("glucophage",)
+RELEASE_NOT_IMPLIED_BY_BRAND = ("glucophage", "klor-con", "potassium")
 # Words on a current medicine that say who prescribed it. A controlled drug from someone else in a
 # new strength is not assumed to be replaced by this prescription.
 PRESCRIBER_FIELDS = {
@@ -692,21 +762,29 @@ PREGNANCY_FROM_WEEK = {
     "contraindications:meloxicam:pregnancy": (20, MAJOR),
     "contraindications:aspirin:pregnancy": (27, MAJOR),
     "contraindications:nitrofurantoin:pregnancy-term": (38, MINOR),
+    "contraindications:celecoxib-diclofenac:pregnancy": (20, MAJOR),
+    "contraindications:sglt2-inhibitors:pregnancy": (14, MAJOR),
 }
 PREGNANCY_BEFORE_WEEK = {
     "contraindications:metronidazole:pregnancy-first-trimester": (14, None),
+    "contraindications:hydroxyzine:pregnancy": (14, MAJOR),
 }
 LOW_DOSE_ASPIRIN_PREGNANCY_MG = 162  # often prescribed on purpose in pregnancy
 # "Starting is not recommended" rows: logged only if the patient already takes the drug.
-NEW_START_ONLY = frozenset({"contraindications:metformin:renal-start"})
+NEW_START_ONLY = frozenset(
+    {"contraindications:metformin:renal-start", "contraindications:dapagliflozin:renal"}
+)
 # An event at least this many years ago is over, if the date is written next to it. "History of"
 # or "s/p" without a date is not enough.
 OLD_EVENT_YEARS = 1
+_CABG = r"(?:cabg|coronary artery bypass)(?: graft(?:ing)?)?"
+_BLEED = r"(?:hemorrhage|hematoma|bleed(?:ing)?|hemorrhagic stroke)"
 OLD_EVENT_ROWS = {
-    "contraindications:nsaids:cabg": r"(?:cabg|coronary artery bypass)(?: graft(?:ing)?)?",
-    "contraindications:antithrombotics:active-bleeding": (
-        r"(?:hemorrhage|hematoma|bleed(?:ing)?|hemorrhagic stroke)"
-    ),
+    "contraindications:nsaids:cabg": _CABG,
+    "contraindications:celecoxib-diclofenac:cabg": _CABG,
+    "contraindications:rivaroxaban:active-bleeding": _BLEED,
+    "contraindications:statins-2:liver": r"acute liver failure",
+    "contraindications:antithrombotics:active-bleeding": _BLEED,
     "contraindications:cyclobenzaprine:cardiac": r"myocardial infarction",
     "contraindications:metformin:acidosis": r"(?:diabetic keto|lactic |metabolic )acidosis",
     "contraindications:opioids:gi-obstruction": r"(?:bowel obstruction|ileus)",
@@ -719,7 +797,10 @@ RECENT_WORDS = (
     r"perioperative|again|redo|repeat|new|now|current(?:ly)?|active(?:ly)?|ongoing)\b"
 )
 # The heart block row does not apply to first-degree block, or with a working pacemaker.
-HEART_BLOCK_ROW = "contraindications:metoprolol:heart-block"
+HEART_BLOCK_ROWS = frozenset(
+    {"contraindications:metoprolol:heart-block", "contraindications:beta-blockers-2:heart-block",
+     "contraindications:diltiazem-verapamil:heart-block"}
+)  # fmt: skip
 MILD_HEART_BLOCK = r"\b(?:first|1st)[- ]degree\b"
 SERIOUS_HEART_BLOCK = (
     r"\b(?:second|third|2nd|3rd|2:1)\b|complete|mobitz|high[- ]grade|progress|bradycardia|shock|"
@@ -747,6 +828,38 @@ NOT_THIS_PATIENT = (
 # the wording used by the condition terms in contraindications.json.
 _PAST = r"(?:history of|hx of|hx|h/o|prior|past|previous)"
 CONDITION_SYNONYMS = {
+    # Terms of the larger table
+    r"\b(?:cad|ihd|ischemic heart disease|coronary (?:heart )?disease|cardiac stents?|"
+    r"coronary stents?)\b": "coronary artery disease",
+    r"\bcva\b|\bcerebral infarct(?:ion)?\b": "stroke",
+    r"\bmini-?stroke\b": "transient ischemic attack",
+    r"\b(?:pvd|pad)\b|\bperipheral arterial disease\b": "peripheral artery disease",
+    r"\bvte\b|\bblood clots?(?: in (?:the )?(?:leg|lung)s?)?\b|\bvenous thromboembolism\b": (
+        "deep vein thrombosis"
+    ),
+    r"(?<!\w)pe(?! ?tubes?)(?!\w)": "pulmonary embolism",
+    r"\bfvl\b|\bfactor 5 leiden\b": "factor v leiden",
+    r"\b(?:type 1 (?:dm|diabetic)|t1dm?|dm ?(?:type )?1|type i (?:dm|diabetes)|"
+    r"juvenile diabetes)\b": "type 1 diabetes",
+    r"\baaa\b": "aortic aneurysm",
+    r"\b(?:angle[- ]closure|narrow[- ]angles?|closed[- ]angle)(?: glaucoma)?\b": (
+        "narrow-angle glaucoma"
+    ),
+    r"\b(?:poorly controlled|severe|malignant|resistant) (?:htn|hypertension)\b|"
+    r"\buncontrolled (?:htn|high blood pressure)\b|\bhypertensive (?:crisis|urgency|emergency)\b": (
+        "uncontrolled hypertension"
+    ),
+    r"\bmigraines? (?:w/ ?|\(?with )(?:visual )?aura\b": "migraine with aura",
+    r"\b(?:chronic )?hep ?[abc]\b": "hepatitis",
+    r"\b(?:cirrhotic|hepatic cirrhosis)\b": "cirrhosis",
+    r"\bbreast ca\b": "breast cancer",
+    r"\bmechanical (?:mitral|aortic) valve\b|\bmechanical [am]vr\b": "mechanical heart valve",
+    r"\baps\b": "antiphospholipid",
+    r"\bwpw\b": "wolff-parkinson-white arrhythmia",
+    r"\breactive airway(?:s)?(?: disease)?\b": "asthma",
+    r"\burine retention\b|\bunable to void\b": "urinary retention",
+    r"\blow calcium\b": "hypocalcemia",
+    r"\bhigh calcium\b": "hypercalcemia",
     r"\bhaemo": "hemo",
     r"\bhemorrhaging\b": "hemorrhage",
     # Heart block and slow rhythms
@@ -787,7 +900,7 @@ CONDITION_SYNONYMS = {
     r"\ba[- ]?fib(?:rillation)?\b|\bpaf\b|\baf\b|\bafrvr\b": "atrial fibrillation",
     r"\b(?:atrial flutter|a[- ]?flutter|p?svt|v[- ]?tach|vt|v[- ]?fib|ventricular tachycardia|"
     r"supraventricular tachycardia|ventricular fibrillation|dysrh?ythmias?|long qt(?: syndrome)?|"
-    r"wpw|torsades?|irregular heart ?beat|pvcs)\b": "arrhythmia",
+    r"torsades?|irregular heart ?beat|pvcs)\b": "arrhythmia",
     # Thyroid and adrenal
     r"\bhyperthyroid\b|\bgraves'?(?: disease)?\b|\bthyrotoxicosis\b|\bthyroid storm\b|"
     r"\boveractive thyroid\b": "hyperthyroidism",

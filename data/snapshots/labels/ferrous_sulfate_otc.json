@@ -1,0 +1,29 @@
+{
+ "brand_name": [
+  "Ferrous Sulfate"
+ ],
+ "effective_time": "20241226",
+ "generic_name": [
+  "FERROUS SULFATE"
+ ],
+ "manufacturer_name": [
+  "Richmond Pharmaceuticals Inc."
+ ],
+ "product_type": [
+  "HUMAN OTC DRUG"
+ ],
+ "retrieved": "2026-12-31",
+ "route": [
+  "ORAL"
+ ],
+ "sections": {
+  "active_ingredient": "EACH TABLET CONTAINS: % U.S. RDA* Elemental Iron 65 mg (Equivalent to 325 mg of Ferrous Sulfate) 60 *U.S. Recommended Daily Allowance",
+  "boxed_warning": "WARNING: Accidental overdose of iron-containing products is a leading cause of fatal poisoning in children under 6. Keep this product out of reach of children. In case of accidental overdose, call a doctor or Poison Control Center immediately.",
+  "dosage_and_administration": "DRUG INTERACTION PRECAUTION: Since oral iron products interfere with absorption of oral tetracycline antibiotics, these products should not be taken within two hours of each other.",
+  "indications_and_usage": "SUGGESTED USE:",
+  "warnings": "WARNINGS: Do not exceed recommended dosage. The treatment of any anemic condition should be under the advice and supervision of a doctor. Occasional gastrointestinal discomfort (such as nausea) may be minimized by taking with meals. Iron-containing medication may occasionally cause constipation or diarrhea. As with any drug, if you are pregnant or nursing a baby, seek the advice of a health professional before using this product."
+ },
+ "set_id": "5514d582-19b5-4f1e-b794-f790afb8211c",
+ "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5514d582-19b5-4f1e-b794-f790afb8211c",
+ "version": "3"
+}

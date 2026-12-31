@@ -79,12 +79,26 @@ def _severity(review: Review, med: Med, hit: Interaction) -> Severity | None:
             return policy.SINGLE_DOSE_FLUCONAZOLE.get(other, hit.severity)
     if pair in policy.SOFTENED_PAIRS:
         return policy.SOFTENED_PAIRS[pair]
-    if hit.severity == policy.MAJOR:
-        if pair in policy.OFTEN_INTENDED_PAIRS and review.established:
-            return policy.MINOR
-        if pair in policy.HEART_FAILURE_PAIRS and review.condition_matching("heart failure|chf"):
-            return policy.MINOR
+    local = any(m.route in policy.LOW_ABSORPTION_ROUTES for m in (review.rx, med))
+    if hit.severity == policy.MAJOR and (local or _intended(review, pair)):
+        return policy.MINOR
     return hit.severity
+
+
+def _intended(review: Review, pair: frozenset[str]) -> bool:
+    """A major pair that is often prescribed on purpose, with nothing against it on the profile."""
+    if pair in policy.POTASSIUM_PAIRS and (
+        review.kidney_disease
+        or (review.crcl is not None and review.crcl < policy.POTASSIUM_PAIR_MIN_CRCL)
+        or review.condition_matching(policy.POTASSIUM_CONCERN)
+    ):
+        return False
+    if pair in policy.HEART_FAILURE_PAIRS and review.condition_matching("heart failure|chf"):
+        return True
+    if pair in policy.QT_PAIRS and review.condition_matching(policy.QT_CONCERN):
+        return False
+    usual = policy.OFTEN_INTENDED_PAIRS | policy.POTASSIUM_PAIRS | policy.QT_PAIRS
+    return pair in usual and review.established
 
 
 def _by_class(a: Med, b: Med) -> list[Interaction]:

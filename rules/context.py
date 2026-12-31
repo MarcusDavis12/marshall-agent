@@ -15,6 +15,7 @@ from rules import policy
 from rules.directions import Directions, parse_directions
 from rules.names import read_medicine, resolve
 from tools import DrugLookup, lookup_drug
+from tools.dose import FORM_ROUTES
 from tools.store import known_ingredients, store
 
 
@@ -36,6 +37,36 @@ class Med:
     @property
     def label(self) -> str:
         return self.lookup.drug or (self.ingredients[0] if self.ingredients else self.text)
+
+    @cached_property
+    def route(self) -> str | None:
+        """How the product is used: from its form, or the only route all its products share, or
+        the directions. None if it is not certain."""
+        if self.lookup.form:
+            return _form_route(self.lookup.form)
+        row = store().get(self.lookup.record_ids[0]) if self.known else None
+        routes = {
+            _form_route(product["form"])
+            for product in (row.data["products"] if row else ())
+            if self.lookup.unit in (None, product["unit"])
+        }
+        if len(routes) == 1:
+            return next(iter(routes))
+        written = self.directions.route if self.directions else None
+        return written if written in routes else None
+
+    def used_apart_from(self, other: "Med") -> bool:
+        """Different sites, at least one of them local: a nasal spray and an inhaler."""
+        ours, theirs = self.route, other.route
+        known = ours is not None and theirs is not None and ours != theirs
+        return known and bool({ours, theirs} & policy.LOCAL_ROUTES)
+
+
+def _form_route(form: str) -> str:
+    words = form.lower()
+    if "sublingual" in words:
+        return "sublingual"
+    return next((route for word, route in FORM_ROUTES.items() if word in words), "oral")
 
 
 def make_med(text: str, directions: str | None, source: str) -> Med:
@@ -138,7 +169,10 @@ class Review:
         ]
 
     def same_drug(self, med: Med) -> bool:
-        """The same ingredients as the prescribed drug, or the same words if it is unknown."""
+        """The same ingredients as the prescribed drug, or the same words if it is unknown. The
+        nasal and the inhaled form of one drug are different treatments."""
+        if self.rx.used_apart_from(med):
+            return False
         if self.rx.ingredients or med.ingredients:
             return set(med.ingredients) == set(self.rx.ingredients)
         return med.text.lower().split()[:1] == self.rx.text.lower().split()[:1]
