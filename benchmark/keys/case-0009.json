@@ -1,0 +1,14 @@
+{
+  "case_id": "case-0009",
+  "category": "clean",
+  "problems": [],
+  "acceptable_actions": [
+    "approve",
+    "counsel_and_approve"
+  ],
+  "counseling_points": [
+    "Watch for ankle swelling and dizziness.",
+    "Keep taking lisinopril unless the prescriber says otherwise."
+  ],
+  "rationale": "Amlodipine 5 mg once daily is the usual labeled starting dose, and it is commonly added to lisinopril for blood pressure. It has no significant interaction with metformin, lisinopril, atorvastatin or levothyroxine. Verify that the medication list is complete and that this is an addition to lisinopril."
+}

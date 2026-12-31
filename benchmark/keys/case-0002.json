@@ -1,0 +1,20 @@
+{
+  "case_id": "case-0002",
+  "category": "dose",
+  "problems": [
+    {
+      "type": "dose",
+      "severity": "critical",
+      "ingredients": [
+        "ibuprofen"
+      ],
+      "explanation": "The dose is 100 mg/kg, ten times the usual maximum single dose of 10 mg/kg for an 11 kg child."
+    }
+  ],
+  "acceptable_actions": [
+    "clarify",
+    "refuse"
+  ],
+  "counseling_points": [],
+  "rationale": "55 mL is 1,100 mg, or 100 mg/kg per dose and 400 mg/kg/day for an 11 kg child. The prescription label for ibuprofen suspension gives 5 to 10 mg/kg per dose for fever and a maximum of 40 mg/kg/day. 5.5 mL (110 mg) would be 10 mg/kg, which suggests a misplaced decimal, but the prescriber must confirm the dose. Verify the current weight and the suspension concentration."
+}

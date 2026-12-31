@@ -1,0 +1,15 @@
+{
+  "case_id": "case-0017",
+  "category": "clean",
+  "problems": [],
+  "acceptable_actions": [
+    "approve",
+    "counsel_and_approve"
+  ],
+  "counseling_points": [
+    "Shake well and measure each dose with an oral syringe.",
+    "Give all 10 days, even if the child feels better.",
+    "Discard any leftover suspension."
+  ],
+  "rationale": "5 mL is 400 mg, so the child gets 800 mg per day, or about 44 mg/kg/day at 18 kg. The label allows up to 45 mg/kg/day in divided doses every 12 hours, and calls for at least 10 days for streptococcal infection. Verify the child's current weight and the suspension concentration."
+}

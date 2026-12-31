@@ -1,0 +1,34 @@
+{
+  "id": "case-0015",
+  "as_of": "2026-05-19",
+  "patient": {
+    "age": 61,
+    "sex": "male",
+    "weight_kg": 91,
+    "crcl_ml_min": 88,
+    "conditions": [
+      "chronic stable angina",
+      "hyperlipidemia",
+      "erectile dysfunction"
+    ],
+    "allergies": [],
+    "current_medications": [
+      {
+        "drug": "nitroglycerin 0.4 mg sublingual tablet",
+        "directions": "Dissolve 1 tablet under the tongue every 5 minutes as needed for chest pain, up to 3 tablets"
+      },
+      {
+        "drug": "atorvastatin 40 mg tablet",
+        "directions": "Take 1 tablet by mouth daily"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "Viagra 50 mg tablet",
+    "directions": "Take 1 tablet by mouth 1 hour before sexual activity as needed. Do not take more than once a day.",
+    "quantity": 10,
+    "refills": 2,
+    "date_written": "2026-05-19",
+    "prescriber_specialty": "urology"
+  }
+}

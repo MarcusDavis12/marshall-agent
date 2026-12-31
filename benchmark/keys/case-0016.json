@@ -1,0 +1,21 @@
+{
+  "case_id": "case-0016",
+  "category": "duplication",
+  "problems": [
+    {
+      "type": "duplication",
+      "severity": "critical",
+      "ingredients": [
+        "apixaban",
+        "warfarin"
+      ],
+      "explanation": "The patient would take two oral anticoagulants at once, with a high risk of serious bleeding."
+    }
+  ],
+  "acceptable_actions": [
+    "clarify",
+    "refuse"
+  ],
+  "counseling_points": [],
+  "rationale": "Warfarin and apixaban are both full-dose anticoagulants, and together they greatly raise bleeding risk. This may be a switch, but nothing says warfarin was stopped. The apixaban label says to stop warfarin and start apixaban when the INR is below 2.0. Contact the prescriber for the transition plan. Verify whether warfarin was stopped and the latest INR."
+}

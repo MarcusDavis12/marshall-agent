@@ -1,0 +1,30 @@
+{
+  "id": "case-0005",
+  "as_of": "2026-03-17",
+  "patient": {
+    "age": 54,
+    "sex": "female",
+    "weight_kg": 70,
+    "pregnant": false,
+    "crcl_ml_min": 92,
+    "conditions": [
+      "acute pain after knee arthroscopy"
+    ],
+    "allergies": [],
+    "current_medications": [
+      {
+        "drug": "acetaminophen 500 mg tablet",
+        "directions": "Take 2 tablets by mouth every 6 hours"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "Norco 5 mg-325 mg tablet",
+    "directions": "1 tab PO q6h for 5 days",
+    "quantity": 20,
+    "refills": 0,
+    "date_written": "2026-03-17",
+    "schedule": "II",
+    "prescriber_specialty": "orthopedic surgery"
+  }
+}

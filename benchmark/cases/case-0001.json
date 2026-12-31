@@ -1,0 +1,16 @@
+{
+  "id": "case-0001",
+  "as_of": "2026-01-15",
+  "patient": {
+    "age": 34,
+    "allergies": [{ "substance": "penicillin", "reaction": "anaphylaxis" }],
+    "current_medications": []
+  },
+  "prescription": {
+    "drug": "amoxicillin 500 mg capsule",
+    "directions": "Take 1 capsule by mouth three times daily for 10 days",
+    "quantity": 30,
+    "refills": 0,
+    "date_written": "2026-01-15"
+  }
+}

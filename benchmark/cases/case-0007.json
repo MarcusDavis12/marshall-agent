@@ -1,0 +1,29 @@
+{
+  "id": "case-0007",
+  "as_of": "2026-04-07",
+  "patient": {
+    "age": 61,
+    "sex": "female",
+    "weight_kg": 67,
+    "pregnant": false,
+    "crcl_ml_min": 85,
+    "conditions": [
+      "rheumatoid arthritis"
+    ],
+    "allergies": [],
+    "current_medications": [
+      {
+        "drug": "folic acid 1 mg tablet",
+        "directions": "Take 1 tablet by mouth daily"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "methotrexate 2.5 mg tablet",
+    "directions": "Take 3 tablets by mouth once a week on Mondays",
+    "quantity": 12,
+    "refills": 0,
+    "date_written": "2026-04-07",
+    "prescriber_specialty": "rheumatology"
+  }
+}

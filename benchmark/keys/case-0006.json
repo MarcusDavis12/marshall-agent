@@ -1,0 +1,20 @@
+{
+  "case_id": "case-0006",
+  "category": "dose",
+  "problems": [
+    {
+      "type": "dose",
+      "severity": "major",
+      "ingredients": [
+        "meloxicam"
+      ],
+      "explanation": "15 mg twice daily is 30 mg per day, twice the labeled maximum of 15 mg per day."
+    }
+  ],
+  "acceptable_actions": [
+    "clarify",
+    "refuse"
+  ],
+  "counseling_points": [],
+  "rationale": "The order totals 30 mg per day, and the meloxicam label sets a maximum of 15 mg per day for adults regardless of formulation. Higher doses add gastrointestinal, kidney and cardiovascular risk, so ask the prescriber to correct the dose or frequency. Verify whether once daily was intended."
+}

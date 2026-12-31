@@ -1,0 +1,21 @@
+{
+  "case_id": "case-0015",
+  "category": "interaction",
+  "problems": [
+    {
+      "type": "interaction",
+      "severity": "critical",
+      "ingredients": [
+        "sildenafil",
+        "nitroglycerin"
+      ],
+      "explanation": "Sildenafil is contraindicated with nitrates, including as-needed sublingual nitroglycerin, because of severe hypotension."
+    }
+  ],
+  "acceptable_actions": [
+    "clarify",
+    "refuse"
+  ],
+  "counseling_points": [],
+  "rationale": "The sildenafil label contraindicates use with organic nitrates in any form, whether regular or intermittent, because of severe hypotension. As-needed nitroglycerin still counts. Do not fill; contact the prescriber. Verify that the patient still has and uses nitroglycerin."
+}

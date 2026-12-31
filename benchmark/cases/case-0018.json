@@ -1,0 +1,42 @@
+{
+  "id": "case-0018",
+  "as_of": "2026-06-15",
+  "patient": {
+    "age": 41,
+    "sex": "female",
+    "weight_kg": 68,
+    "pregnant": false,
+    "crcl_ml_min": 100,
+    "conditions": [
+      "generalized anxiety disorder"
+    ],
+    "allergies": [],
+    "current_medications": [
+      {
+        "drug": "alprazolam 0.5 mg tablet",
+        "directions": "Take 1 tablet by mouth twice daily"
+      },
+      {
+        "drug": "sertraline 100 mg tablet",
+        "directions": "Take 1 tablet by mouth daily"
+      }
+    ],
+    "fill_history": [
+      {
+        "drug": "alprazolam 0.5 mg tablet",
+        "date_filled": "2026-06-01",
+        "quantity": 60,
+        "days_supply": 30
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "Xanax 0.5 mg tablet",
+    "directions": "1 tab PO BID",
+    "quantity": 60,
+    "refills": 2,
+    "date_written": "2026-06-01",
+    "schedule": "IV",
+    "prescriber_specialty": "psychiatry"
+  }
+}

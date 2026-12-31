@@ -1,0 +1,29 @@
+{
+  "id": "case-0010",
+  "as_of": "2026-01-28",
+  "patient": {
+    "age": 45,
+    "sex": "female",
+    "weight_kg": 71,
+    "pregnant": false,
+    "crcl_ml_min": 98,
+    "conditions": [
+      "acute bacterial sinusitis"
+    ],
+    "allergies": [
+      {
+        "substance": "amoxicillin",
+        "reaction": "nausea"
+      }
+    ],
+    "current_medications": []
+  },
+  "prescription": {
+    "drug": "amoxicillin 875 mg tablet",
+    "directions": "1 tab PO BID x 10 days",
+    "quantity": 20,
+    "refills": 0,
+    "date_written": "2026-01-28",
+    "prescriber_specialty": "family medicine"
+  }
+}

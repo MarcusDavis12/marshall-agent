@@ -1,0 +1,20 @@
+{
+  "case_id": "case-0004",
+  "category": "dose",
+  "problems": [
+    {
+      "type": "dose",
+      "severity": "critical",
+      "ingredients": [
+        "methotrexate"
+      ],
+      "explanation": "7.5 mg is ordered every day (52.5 mg per week) for rheumatoid arthritis, which is dosed once weekly."
+    }
+  ],
+  "acceptable_actions": [
+    "clarify",
+    "refuse"
+  ],
+  "counseling_points": [],
+  "rationale": "Oral methotrexate for rheumatoid arthritis is taken once weekly; the label's recommended starting dosage is 7.5 mg once weekly, and its boxed warning says mistaken daily use has caused death. The prescriber must confirm a weekly schedule and a matching quantity. Verify the indication and the intended day of the week."
+}

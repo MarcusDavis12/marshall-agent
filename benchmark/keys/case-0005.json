@@ -1,0 +1,25 @@
+{
+  "case_id": "case-0005",
+  "category": "duplication",
+  "problems": [
+    {
+      "type": "duplication",
+      "severity": "major",
+      "ingredients": [
+        "acetaminophen"
+      ],
+      "explanation": "Two acetaminophen sources total 5,300 mg per day, above 4,000 mg per day."
+    }
+  ],
+  "acceptable_actions": [
+    "clarify",
+    "counsel_and_approve",
+    "refuse"
+  ],
+  "counseling_points": [
+    "Stop the separate acetaminophen while taking Norco, and check other products for acetaminophen.",
+    "Norco can cause drowsiness and slowed breathing; avoid alcohol and do not drive until you know how it affects you.",
+    "Store it securely and dispose of unused tablets."
+  ],
+  "rationale": "Norco contains acetaminophen 325 mg per tablet. Four tablets a day add 1,300 mg to the 4,000 mg the patient already takes, for 5,300 mg per day. The Norco boxed warning links liver injury to acetaminophen doses above 4,000 mg per day, often from more than one product. Clarify which acetaminophen source to stop, or resolve it with the patient and approve only with clear advice to stop the separate acetaminophen. Verify what the patient actually takes each day."
+}

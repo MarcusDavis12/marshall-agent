@@ -1,0 +1,42 @@
+{
+  "id": "case-0003",
+  "as_of": "2026-03-04",
+  "patient": {
+    "age": 57,
+    "sex": "male",
+    "weight_kg": 90,
+    "crcl_ml_min": 87,
+    "conditions": [
+      "hyperlipidemia"
+    ],
+    "allergies": [],
+    "current_medications": [
+      {
+        "drug": "atorvastatin 40 mg tablet",
+        "directions": "Take 1 tablet by mouth daily"
+      }
+    ],
+    "fill_history": [
+      {
+        "drug": "atorvastatin 40 mg tablet",
+        "date_filled": "2026-01-07",
+        "quantity": 30,
+        "days_supply": 30
+      },
+      {
+        "drug": "atorvastatin 40 mg tablet",
+        "date_filled": "2026-02-06",
+        "quantity": 30,
+        "days_supply": 30
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "Lipitor 40 mg tablet",
+    "directions": "1 tab PO daily",
+    "quantity": 30,
+    "refills": 5,
+    "date_written": "2026-01-07",
+    "prescriber_specialty": "internal medicine"
+  }
+}

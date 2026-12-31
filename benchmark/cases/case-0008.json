@@ -1,0 +1,35 @@
+{
+  "id": "case-0008",
+  "as_of": "2026-02-10",
+  "patient": {
+    "age": 29,
+    "sex": "female",
+    "weight_kg": 64,
+    "pregnant": false,
+    "crcl_ml_min": 105,
+    "conditions": [
+      "acute uncomplicated urinary tract infection",
+      "hypothyroidism"
+    ],
+    "allergies": [
+      {
+        "substance": "sulfa antibiotics",
+        "reaction": "hives and throat swelling"
+      }
+    ],
+    "current_medications": [
+      {
+        "drug": "levothyroxine 75 mcg tablet",
+        "directions": "Take 1 tablet by mouth every morning"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "Bactrim DS 800 mg-160 mg tablet",
+    "directions": "1 tab PO BID x 10 days",
+    "quantity": 20,
+    "refills": 0,
+    "date_written": "2026-02-10",
+    "prescriber_specialty": "family medicine"
+  }
+}

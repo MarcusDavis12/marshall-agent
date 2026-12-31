@@ -1,0 +1,14 @@
+{
+  "case_id": "case-0019",
+  "category": "clean",
+  "problems": [],
+  "acceptable_actions": [
+    "approve",
+    "counsel_and_approve"
+  ],
+  "counseling_points": [
+    "Start right away and finish all 7 days.",
+    "Drink plenty of fluids."
+  ],
+  "rationale": "3 grams a day is a high valacyclovir dose but is the labeled dosage for shingles (1 gram three times daily for 7 days). The label reduces the dose only below a creatinine clearance of 50 mL/min, and this patient's is 72. Verify the indication and kidney function."
+}

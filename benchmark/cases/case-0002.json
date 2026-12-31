@@ -1,0 +1,22 @@
+{
+  "id": "case-0002",
+  "as_of": "2026-01-22",
+  "patient": {
+    "age": 1.5,
+    "sex": "male",
+    "weight_kg": 11,
+    "conditions": [
+      "fever"
+    ],
+    "allergies": [],
+    "current_medications": []
+  },
+  "prescription": {
+    "drug": "ibuprofen 100 mg/5 mL oral suspension",
+    "directions": "Give 55 mL by mouth every 6 hours for fever for 2 days",
+    "quantity": 440,
+    "refills": 0,
+    "date_written": "2026-01-22",
+    "prescriber_specialty": "pediatrics"
+  }
+}

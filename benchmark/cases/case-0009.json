@@ -1,0 +1,43 @@
+{
+  "id": "case-0009",
+  "as_of": "2026-06-23",
+  "patient": {
+    "age": 62,
+    "sex": "male",
+    "weight_kg": 93,
+    "crcl_ml_min": 84,
+    "conditions": [
+      "hypertension",
+      "type 2 diabetes",
+      "hyperlipidemia",
+      "hypothyroidism"
+    ],
+    "allergies": [],
+    "current_medications": [
+      {
+        "drug": "metformin 1000 mg tablet",
+        "directions": "Take 1 tablet by mouth twice daily with meals"
+      },
+      {
+        "drug": "lisinopril 20 mg tablet",
+        "directions": "Take 1 tablet by mouth daily"
+      },
+      {
+        "drug": "atorvastatin 20 mg tablet",
+        "directions": "Take 1 tablet by mouth at bedtime"
+      },
+      {
+        "drug": "levothyroxine 88 mcg tablet",
+        "directions": "Take 1 tablet by mouth every morning"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "Norvasc 5 mg tablet",
+    "directions": "1 tab PO daily",
+    "quantity": 30,
+    "refills": 5,
+    "date_written": "2026-06-23",
+    "prescriber_specialty": "internal medicine"
+  }
+}

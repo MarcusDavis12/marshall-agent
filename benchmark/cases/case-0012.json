@@ -1,0 +1,24 @@
+{
+  "id": "case-0012",
+  "as_of": "2026-05-27",
+  "patient": {
+    "age": 26,
+    "sex": "male",
+    "weight_kg": 79,
+    "crcl_ml_min": 118,
+    "conditions": [
+      "acute pain after wisdom tooth extraction"
+    ],
+    "allergies": [],
+    "current_medications": []
+  },
+  "prescription": {
+    "drug": "hydrocodone-acetaminophen 5 mg-325 mg tablet",
+    "directions": "1 tab PO q6h PRN pain, max 4 tabs/day",
+    "quantity": 12,
+    "refills": 0,
+    "date_written": "2026-05-27",
+    "schedule": "II",
+    "prescriber_specialty": "oral surgery"
+  }
+}

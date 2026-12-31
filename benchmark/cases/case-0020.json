@@ -1,0 +1,43 @@
+{
+  "id": "case-0020",
+  "as_of": "2026-05-15",
+  "patient": {
+    "age": 49,
+    "sex": "male",
+    "weight_kg": 86,
+    "crcl_ml_min": 95,
+    "conditions": [
+      "chronic low back pain"
+    ],
+    "allergies": [],
+    "current_medications": [
+      {
+        "drug": "oxycodone 5 mg tablet",
+        "directions": "Take 1 tablet by mouth every 6 hours"
+      }
+    ],
+    "fill_history": [
+      {
+        "drug": "oxycodone 5 mg tablet",
+        "date_filled": "2026-04-03",
+        "quantity": 120,
+        "days_supply": 30
+      },
+      {
+        "drug": "oxycodone 5 mg tablet",
+        "date_filled": "2026-05-03",
+        "quantity": 120,
+        "days_supply": 30
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "oxycodone 5 mg tablet",
+    "directions": "Take 1 tablet by mouth every 6 hours",
+    "quantity": 120,
+    "refills": 0,
+    "date_written": "2026-05-15",
+    "schedule": "II",
+    "prescriber_specialty": "pain medicine"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "case_id": "case-0014",
+  "category": "interaction",
+  "problems": [
+    {
+      "type": "interaction",
+      "severity": "critical",
+      "ingredients": [
+        "clarithromycin",
+        "simvastatin"
+      ],
+      "explanation": "Clarithromycin is contraindicated with simvastatin because of the risk of rhabdomyolysis."
+    }
+  ],
+  "acceptable_actions": [
+    "clarify",
+    "refuse"
+  ],
+  "counseling_points": [],
+  "rationale": "Clarithromycin strongly inhibits CYP3A4 and raises simvastatin levels, which can cause myopathy and rhabdomyolysis; both labels contraindicate the combination. Ask the prescriber for another antibiotic or a plan to suspend simvastatin during treatment. Verify that the patient is still taking Zocor (simvastatin)."
+}

@@ -1,0 +1,15 @@
+{
+  "case_id": "case-0013",
+  "category": "clean",
+  "problems": [],
+  "acceptable_actions": [
+    "approve",
+    "counsel_and_approve"
+  ],
+  "counseling_points": [
+    "It may take several weeks to feel the full benefit; do not stop suddenly.",
+    "Get help right away for worsening mood or thoughts of suicide.",
+    "Easy-open caps are not child-resistant, so keep the bottle out of children's reach."
+  ],
+  "rationale": "50 mg once daily is the labeled starting dose for major depressive disorder, and there are no other drugs or allergies to conflict with it. The note is an ordinary request for non-child-resistant packaging. Verify the packaging request with the patient."
+}
