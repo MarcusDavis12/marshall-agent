@@ -1,4 +1,4 @@
-"""The three decisions the pharmacist made on 2026-12-30 (see rules/policy.py)."""
+"""The decisions the pharmacist made on 2026-12-30 (see rules/policy.py)."""
 
 import pytest
 from test_rules import BID, DAILY, PRN, case, review, summary
@@ -171,3 +171,72 @@ def test_a_one_day_high_dose_is_not_a_jump_from_a_daily_one():
     current = [("valacyclovir 500 mg tablet", DAILY)]
     c = case("valacyclovir 1 gram tablet", "Take 2 tablets twice daily for 1 day", 4, meds=current)
     assert summary(c) == []
+
+
+# --- 4. Gabapentin up to 3,600 mg a day with normal kidney function ---
+
+GABA_LOW = ("gabapentin 300 mg capsule", "Take 1 capsule twice daily")
+GABA_ONCE = ("gabapentin 600 mg tablet", "Take 2 tablets at bedtime", 60)
+
+
+@pytest.mark.parametrize("drug", [GABA, GABA_ONCE])
+@pytest.mark.parametrize(
+    "patient",
+    [
+        {"crcl_ml_min": 60},
+        {"crcl_ml_min": 95, "meds": [GABA_LOW]},
+        {"conditions": ["eGFR 72"]},
+        {"crcl_ml_min": 90, "conditions": ["eGFR 61"], "age": 70},
+    ],
+)
+def test_high_gabapentin_is_accepted_with_normal_kidneys(drug, patient):
+    assert summary(case(*drug, **patient)) == []
+
+
+@pytest.mark.parametrize("drug", [GABA, GABA_ONCE])
+@pytest.mark.parametrize(
+    "patient",
+    [
+        {},
+        {"meds": [GABA_LOW]},
+        {"crcl_ml_min": 95, "age": 16},
+    ],
+)
+def test_high_gabapentin_is_still_stopped_otherwise(drug, patient):
+    assert only(case(*drug, **patient)) == ("dose", "major")
+
+
+@pytest.mark.parametrize(
+    "patient",
+    [
+        {"crcl_ml_min": 59},
+        {"crcl_ml_min": 90, "conditions": ["eGFR 45"]},
+        {"crcl_ml_min": 90, "conditions": ["CKD stage 4"]},
+    ],
+)
+def test_the_lowest_kidney_function_decides(patient):
+    assert only(case(*GABA, **patient))[0] == "dose"
+
+
+@pytest.mark.parametrize("directions", ["Take 2 tablets four times daily", "Take 3 tablets daily"])
+def test_gabapentin_above_the_accepted_dose(directions):
+    c = case("gabapentin 600 mg tablet", directions, 90, crcl_ml_min=95)
+    assert only(c)[0] == "dose"
+
+
+# --- 5. Escitalopram 20 mg at 65 or older ---
+
+ESCIT = ("escitalopram 20 mg tablet", DAILY, 30)
+
+
+@pytest.mark.parametrize("age", [65, 80])
+@pytest.mark.parametrize("meds", [[], [("escitalopram 10 mg tablet", DAILY)]])
+def test_escitalopram_20_is_stopped_for_an_older_adult(age, meds):
+    assert only(case(*ESCIT, age=age, meds=meds)) == ("dose", "major")
+
+
+def test_escitalopram_20_when_stable_or_younger():
+    assert summary(case(*ESCIT, age=70, meds=[ESCIT[:2]])) == []
+    fills = [("escitalopram 20 mg tablet", "2026-02-08", 30, 30)]
+    assert summary(case(*ESCIT, age=70, fills=fills)) == []
+    assert summary(case(*ESCIT, age=64)) == []

@@ -143,6 +143,21 @@ def _short_high_dose(name: str, step: Step, first_of_several: bool) -> bool:
     return short and daily <= most_mg * 1.001 and (first_of_several or not first_only)
 
 
+def _fine_with_normal_kidneys(review: Review, name: str, step: Step) -> bool:
+    """A high dose the pharmacist accepts for adults whose recorded kidney function is normal."""
+    if name not in policy.ACCEPTED_WITH_NORMAL_KIDNEYS or name not in step.mg:
+        return False
+    most_single, most_daily, lowest_crcl = policy.ACCEPTED_WITH_NORMAL_KIDNEYS[name]
+    single, daily = step.mg[name], step.mg[name] * (step.per_day or 1)
+    return (
+        review.case.patient.age >= policy.ADULT_AGE
+        and review.crcl is not None
+        and review.crcl >= lowest_crcl
+        and single <= most_single * 1.001
+        and daily <= most_daily * 1.001
+    )
+
+
 def _at_least(ratio: float, limit: float) -> bool:
     return ratio >= limit - policy.RATIO_ROUNDING
 
@@ -453,7 +468,11 @@ def _within_range(
         high = _at_least(ratio, policy.ABOVE_USUAL_RATIO) or (
             name in policy.HIGH_ALERT_DRUGS and ratio > policy.ABOVE_USUAL_RATIO_HIGH_ALERT
         )
-        accepted = loading or _used_to(review, name, result.daily_dose_mg)
+        accepted = (
+            loading
+            or _used_to(review, name, result.daily_dose_mg)
+            or _fine_with_normal_kidneys(review, name, step)
+        )
         if high and not accepted and name not in policy.ABOVE_USUAL_ACCEPTED:
             return Problem(
                 policy.ABOVE_USUAL_SEVERITY,
@@ -478,6 +497,8 @@ def _compare_with_current(review: Review, dose: Amounts) -> Problem | None:
         if not new or not old:
             continue
         if dose.steps[0].prn and new < old or _short_high_dose(name, dose.steps[0], False):
+            continue
+        if new > old and _fine_with_normal_kidneys(review, name, dose.steps[0]):
             continue
         ratio = max(new / old, old / new)
         if ratio >= policy.DOSE_JUMP_RATIO:
