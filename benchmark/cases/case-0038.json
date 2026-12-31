@@ -1,0 +1,62 @@
+{
+  "id": "case-0038",
+  "as_of": "2026-04-21",
+  "patient": {
+    "age": 79,
+    "sex": "female",
+    "weight_kg": 63,
+    "conditions": [
+      "UTI, uncomplicated",
+      "T2DM",
+      "HTN",
+      "anemia",
+      "eGFR 51 (10/2025)",
+      "eGFR 37 (1/2026)",
+      "eGFR 24 (4/14/2026)"
+    ],
+    "allergies": [
+      {
+        "substance": "penicillin",
+        "reaction": "hives"
+      }
+    ],
+    "current_medications": [
+      {
+        "drug": "Lantus SoloStar",
+        "directions": "18 units SQ qhs"
+      },
+      {
+        "drug": "amlodipine 10 mg",
+        "directions": "1 tab daily"
+      },
+      {
+        "drug": "atorvastatin 40 mg tab",
+        "directions": "1 qhs"
+      },
+      {
+        "drug": "furosemide 40mg",
+        "directions": "1 tab qam"
+      },
+      {
+        "drug": "ferrous sulfate 325 mg OTC",
+        "directions": "1 tab every other day"
+      },
+      {
+        "drug": "ASA 81 mg EC",
+        "directions": "1 daily"
+      },
+      {
+        "drug": "Tylenol 500 mg",
+        "directions": "1 tab q6h prn, max 4/day"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "Macrobid 100 mg",
+    "directions": "1 cap BID w/ food x 5 days",
+    "quantity": 10,
+    "refills": 0,
+    "date_written": "2026-04-21",
+    "prescriber_specialty": "urgent care"
+  }
+}

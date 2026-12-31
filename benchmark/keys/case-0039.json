@@ -1,0 +1,14 @@
+{
+  "case_id": "case-0039",
+  "category": "clean",
+  "problems": [],
+  "acceptable_actions": [
+    "approve",
+    "counsel_and_approve"
+  ],
+  "counseling_points": [
+    "Avoid potassium supplements, salt substitutes and NSAIDs.",
+    "Keep blood test appointments for potassium and kidney function."
+  ],
+  "rationale": "Entresto, a beta blocker, spironolactone and Farxiga together are standard treatment for heart failure with reduced ejection fraction. The Entresto label (Drug Interactions) warns of higher potassium with spironolactone, but potassium was 4.3 last week. That meets the limit in the spironolactone label (Dosage and Administration), which supports 25 mg daily with potassium up to 5.0 and eGFR above 50. Aldactone is spironolactone, so this continues current therapy, 29 days into a 30-day supply. Verify the lab results and that monitoring continues."
+}

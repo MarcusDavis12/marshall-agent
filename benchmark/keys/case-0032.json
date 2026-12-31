@@ -1,0 +1,14 @@
+{
+  "case_id": "case-0032",
+  "category": "clean",
+  "problems": [],
+  "acceptable_actions": [
+    "approve",
+    "counsel_and_approve"
+  ],
+  "counseling_points": [
+    "A dry cough can occur; get help at once for swelling of the face, lips or tongue.",
+    "Avoid potassium supplements and salt substitutes unless the prescriber agrees."
+  ],
+  "rationale": "The preeclampsia was in 2017 and has resolved, the patient is recorded as not pregnant, and she has had a tubal ligation, so the fetal toxicity Boxed Warning on the lisinopril label does not stop this order. 10 mg once daily is the usual starting dose (Dosage and Administration), and lisinopril is commonly added to amlodipine. Verify that she is not pregnant."
+}

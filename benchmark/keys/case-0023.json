@@ -1,0 +1,15 @@
+{
+  "case_id": "case-0023",
+  "category": "clean",
+  "problems": [],
+  "acceptable_actions": [
+    "counsel_and_approve",
+    "approve"
+  ],
+  "counseling_points": [
+    "Inject once a week on the same day, and do not go back to Januvia.",
+    "Nausea is common at first; small meals help.",
+    "Get help for severe stomach pain that does not go away."
+  ],
+  "rationale": "Ozempic replaces Januvia, which was stopped yesterday, so the two are not taken together even though Januvia was filled this month. The Dosage and Administration section of the Ozempic injection label starts at 0.25 mg once weekly for 4 weeks and then 0.5 mg weekly. One 2 mg pen covers 6 weeks (1 mg plus 1 mg). The patient takes no insulin or sulfonylurea. Verify that Januvia has stopped and that there is no personal or family history of medullary thyroid cancer or MEN 2."
+}

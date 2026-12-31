@@ -1,0 +1,52 @@
+{
+  "id": "case-0034",
+  "as_of": "2026-05-27",
+  "patient": {
+    "age": 54,
+    "sex": "female",
+    "weight_kg": 70,
+    "pregnant": false,
+    "crcl_ml_min": 88,
+    "conditions": [
+      "pyelonephritis, UCx E. coli (S: cipro, R: TMP-SMX)",
+      "chronic neck spasm",
+      "hyperlipidemia"
+    ],
+    "allergies": [
+      {
+        "substance": "Augmentin",
+        "reaction": "hives"
+      }
+    ],
+    "current_medications": [
+      {
+        "drug": "Zanaflex 4 mg tab",
+        "directions": "1 tab TID"
+      },
+      {
+        "drug": "rosuvastatin 5 mg",
+        "directions": "1 tab po qhs"
+      },
+      {
+        "drug": "loratadine 10mg otc",
+        "directions": "1 daily"
+      },
+      {
+        "drug": "Flonase",
+        "directions": "2 sprays each nostril daily"
+      },
+      {
+        "drug": "Colace 100 mg",
+        "directions": "1 cap bid prn"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "ciprofloxacin HCl 500 mg tab",
+    "directions": "1 tab po q12h x7d",
+    "quantity": 14,
+    "refills": 0,
+    "date_written": "2026-05-27",
+    "prescriber_specialty": "urgent care"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "case-0029",
+  "as_of": "2026-03-18",
+  "patient": {
+    "age": 46,
+    "sex": "female",
+    "weight_kg": 77,
+    "pregnant": false,
+    "crcl_ml_min": 92,
+    "conditions": [
+      "cellulitis L lower leg",
+      "HTN",
+      "seasonal allergies",
+      "GERD",
+      "anaphylaxis to Keflex 2019 (ED visit, epi given)"
+    ],
+    "allergies": [
+      {
+        "substance": "latex",
+        "reaction": "contact rash"
+      }
+    ],
+    "current_medications": [
+      {
+        "drug": "losartan 50mg tab",
+        "directions": "1 tab po daily"
+      },
+      {
+        "drug": "omeprazole 20 mg OTC",
+        "directions": "1 cap qam before breakfast"
+      },
+      {
+        "drug": "Zyrtec 10 mg (otc)",
+        "directions": "1 tab daily prn allergies"
+      },
+      {
+        "drug": "Vitamin D3 2000 units",
+        "directions": "1 daily"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "cefadroxil 500 mg caps",
+    "directions": "1 cap po bid x 10 days for skin infxn",
+    "quantity": 20,
+    "refills": 0,
+    "date_written": "2026-03-18",
+    "prescriber_specialty": "urgent care"
+  }
+}

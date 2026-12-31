@@ -1,0 +1,51 @@
+{
+  "id": "case-0024",
+  "as_of": "2026-01-20",
+  "patient": {
+    "age": 36,
+    "sex": "female",
+    "weight_kg": 68,
+    "pregnant": false,
+    "crcl_ml_min": 112,
+    "conditions": [
+      "asthma, acute exacerbation",
+      "allergic rhinitis"
+    ],
+    "allergies": [
+      {
+        "substance": "prednisone",
+        "reaction": "felt jittery, trouble sleeping"
+      }
+    ],
+    "current_medications": [
+      {
+        "drug": "Symbicort 160-4.5",
+        "directions": "2 puffs BID, rinse mouth"
+      },
+      {
+        "drug": "albuterol HFA 90 mcg",
+        "directions": "2 puffs q4-6h prn"
+      },
+      {
+        "drug": "montelukast 10 mg",
+        "directions": "1 tab qhs"
+      },
+      {
+        "drug": "Flonase OTC",
+        "directions": "1 spray each nostril daily"
+      },
+      {
+        "drug": "Allegra 180 mg",
+        "directions": "1 tab daily"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "predniSONE 20 mg tabs",
+    "directions": "2 tabs (40 mg) po qAM w/ food x 5 days then stop",
+    "quantity": 10,
+    "refills": 0,
+    "date_written": "2026-01-20",
+    "prescriber_specialty": "urgent care"
+  }
+}

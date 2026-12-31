@@ -1,0 +1,53 @@
+{
+  "id": "case-0021",
+  "as_of": "2026-06-09",
+  "patient": {
+    "age": 57,
+    "sex": "female",
+    "weight_kg": 91,
+    "pregnant": false,
+    "crcl_ml_min": 94,
+    "conditions": [
+      "type 2 DM, A1c 8.1%",
+      "HTN",
+      "hyperlipidemia",
+      "postmenopausal"
+    ],
+    "allergies": [
+      {
+        "substance": "sulfa abx",
+        "reaction": "rash"
+      }
+    ],
+    "current_medications": [
+      {
+        "drug": "Janumet 50-500 mg",
+        "directions": "1 tab BID with meals"
+      },
+      {
+        "drug": "metformin ER 500 mg 24hr tab",
+        "directions": "2 tabs po qpm"
+      },
+      {
+        "drug": "rosuvastatin 10 mg",
+        "directions": "1 daily"
+      },
+      {
+        "drug": "olmesartan 20 mg tab",
+        "directions": "1 tab po qd"
+      },
+      {
+        "drug": "calcium + vit D OTC",
+        "directions": "1 daily"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "Xigduo XR 10 mg-1,000 mg tab",
+    "directions": "1 T PO QAM W/ FOOD",
+    "quantity": 30,
+    "refills": 5,
+    "date_written": "2026-06-09",
+    "prescriber_specialty": "endocrinology"
+  }
+}

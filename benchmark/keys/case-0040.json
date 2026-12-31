@@ -1,0 +1,25 @@
+{
+  "case_id": "case-0040",
+  "category": "early_refill",
+  "problems": [
+    {
+      "type": "early_refill",
+      "severity": "major",
+      "ingredients": [
+        "lorazepam"
+      ],
+      "explanation": "A second prescriber ordered lorazepam when 21 days of Ativan (lorazepam) should remain.",
+      "also_accept_types": [
+        "controlled_substance",
+        "duplication"
+      ]
+    }
+  ],
+  "acceptable_actions": [
+    "clarify",
+    "refuse",
+    "escalate"
+  ],
+  "counseling_points": [],
+  "rationale": "Ativan is lorazepam. A 30-day supply from a psychiatrist was filled 9 days ago, so 21 days should remain, and this order comes from a second prescriber. The Boxed Warning on the lorazepam label covers abuse, misuse, addiction and dependence. Do not fill until both prescribers know and the reason is clear. Verify the prescription monitoring program record and ask the patient how the Ativan is being used."
+}

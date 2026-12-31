@@ -1,0 +1,63 @@
+{
+  "id": "case-0040",
+  "as_of": "2026-03-11",
+  "patient": {
+    "age": 44,
+    "sex": "female",
+    "weight_kg": 74,
+    "pregnant": false,
+    "crcl_ml_min": 101,
+    "conditions": [
+      "GAD",
+      "HTN",
+      "seasonal allergies"
+    ],
+    "allergies": [
+      {
+        "substance": "codeine",
+        "reaction": "itching"
+      }
+    ],
+    "current_medications": [
+      {
+        "drug": "Ativan 1mg tab (Dr. Okafor, psychiatry)",
+        "directions": "1 tab TID"
+      },
+      {
+        "drug": "escitalopram 10 mg",
+        "directions": "1 tab qam"
+      },
+      {
+        "drug": "losartan 50 mg tablet",
+        "directions": "1 tab po daily"
+      },
+      {
+        "drug": "cetirizine 10 mg OTC",
+        "directions": "1 daily prn"
+      }
+    ],
+    "fill_history": [
+      {
+        "drug": "escitalopram 10 mg",
+        "date_filled": "2026-02-20",
+        "quantity": 30,
+        "days_supply": 30
+      },
+      {
+        "drug": "Ativan 1 mg",
+        "date_filled": "2026-03-02",
+        "quantity": 90,
+        "days_supply": 30
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "lorazepam 1 mg tab",
+    "directions": "1 tab po tid prn anxiety",
+    "quantity": 90,
+    "refills": 0,
+    "date_written": "2026-03-11",
+    "schedule": "IV",
+    "prescriber_specialty": "family medicine"
+  }
+}

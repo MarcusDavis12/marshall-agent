@@ -1,0 +1,36 @@
+{
+  "id": "case-0028",
+  "as_of": "2026-02-05",
+  "patient": {
+    "age": 4,
+    "sex": "male",
+    "weight_kg": 16,
+    "conditions": [
+      "focal seizures, new dx 2/2026",
+      "constipation"
+    ],
+    "allergies": [],
+    "current_medications": [
+      {
+        "drug": "Children's Zyrtec 1 mg/mL (otc)",
+        "directions": "2.5 mL po daily"
+      },
+      {
+        "drug": "Miralax powder",
+        "directions": "1/2 capful in juice daily prn"
+      },
+      {
+        "drug": "childrens multivit gummy",
+        "directions": "1 daily"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "levetiracetam 100 mg/mL oral soln",
+    "directions": "Give 1 and 1/2 teaspoonfuls po BID. Start today",
+    "quantity": 450,
+    "refills": 1,
+    "date_written": "2026-02-05",
+    "prescriber_specialty": "pediatrics"
+  }
+}

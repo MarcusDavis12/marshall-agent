@@ -1,0 +1,82 @@
+{
+  "id": "case-0039",
+  "as_of": "2026-06-04",
+  "patient": {
+    "age": 68,
+    "sex": "male",
+    "weight_kg": 84,
+    "crcl_ml_min": 71,
+    "conditions": [
+      "HFrEF, EF 30%",
+      "CAD",
+      "K 4.3, SCr 1.1 on 5/28/26",
+      "hyperlipidemia"
+    ],
+    "allergies": [
+      {
+        "substance": "NKDA",
+        "reaction": null
+      }
+    ],
+    "current_medications": [
+      {
+        "drug": "Entresto 49-51 mg",
+        "directions": "1 tab BID"
+      },
+      {
+        "drug": "carvedilol 12.5 mg",
+        "directions": "1 tab BID with food"
+      },
+      {
+        "drug": "Farxiga 10 mg",
+        "directions": "1 tab qam"
+      },
+      {
+        "drug": "spironolactone 25mg",
+        "directions": "1 tab daily"
+      },
+      {
+        "drug": "furosemide 20 mg",
+        "directions": "1 tab qam"
+      },
+      {
+        "drug": "rosuvastatin 20 mg",
+        "directions": "1 tab qhs"
+      },
+      {
+        "drug": "aspirin EC 81 mg OTC",
+        "directions": "1 daily"
+      },
+      {
+        "drug": "Vitamin D3 1000 units",
+        "directions": "1 daily"
+      },
+      {
+        "drug": "Tylenol 500 mg",
+        "directions": "1-2 tabs prn, no NSAIDs per cardiology"
+      }
+    ],
+    "fill_history": [
+      {
+        "drug": "spironolactone 25 mg",
+        "date_filled": "2026-04-06",
+        "quantity": 30,
+        "days_supply": 30
+      },
+      {
+        "drug": "spironolactone 25 mg",
+        "date_filled": "2026-05-06",
+        "quantity": 30,
+        "days_supply": 30
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "Aldactone 25 mg tab",
+    "directions": "1 tab po daily",
+    "quantity": 30,
+    "refills": 5,
+    "date_written": "2026-06-01",
+    "prescriber_specialty": "cardiology"
+  }
+}

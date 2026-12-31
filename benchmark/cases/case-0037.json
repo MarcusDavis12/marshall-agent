@@ -1,0 +1,55 @@
+{
+  "id": "case-0037",
+  "as_of": "2026-05-11",
+  "patient": {
+    "age": 59,
+    "sex": "male",
+    "weight_kg": 96,
+    "crcl_ml_min": 83,
+    "conditions": [
+      "hypertension, uncontrolled",
+      "T2DM",
+      "hyperlipidemia"
+    ],
+    "allergies": [
+      {
+        "substance": "NKDA",
+        "reaction": null
+      }
+    ],
+    "current_medications": [
+      {
+        "drug": "metformin ER 500 mg",
+        "directions": "2 tabs po qpm w/ supper"
+      },
+      {
+        "drug": "Crestor 10mg",
+        "directions": "1 qhs"
+      },
+      {
+        "drug": "amlodipine 5 mg - stop, changing to combo cap 5/11/26",
+        "directions": "was 1 tab daily, BP not at goal"
+      },
+      {
+        "drug": "lisinopril 10 mg tab - D/C'd 8/2025",
+        "directions": "stopped after 2 wks, lips + tongue swelled up"
+      },
+      {
+        "drug": "Flonase Allergy Relief OTC",
+        "directions": "1-2 sprays each nostril qd prn"
+      },
+      {
+        "drug": "Tylenol 500 mg",
+        "directions": "1-2 tabs prn headache, rarely uses"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "amlodipine/benazepril 5-10 mg capsule",
+    "directions": "take one capsule by mouth every day for BP",
+    "quantity": 30,
+    "refills": 3,
+    "date_written": "2026-05-11",
+    "prescriber_specialty": "family medicine"
+  }
+}

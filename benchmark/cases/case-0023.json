@@ -1,0 +1,65 @@
+{
+  "id": "case-0023",
+  "as_of": "2026-05-20",
+  "patient": {
+    "age": 51,
+    "sex": "female",
+    "weight_kg": 98,
+    "pregnant": false,
+    "crcl_ml_min": 102,
+    "conditions": [
+      "T2DM, A1c 8.4%",
+      "HTN",
+      "hyperlipidemia",
+      "s/p hysterectomy 2021"
+    ],
+    "allergies": [
+      {
+        "substance": "sulfa",
+        "reaction": "rash"
+      }
+    ],
+    "current_medications": [
+      {
+        "drug": "metformin 1000 mg",
+        "directions": "1 tab BID w/ meals"
+      },
+      {
+        "drug": "Januvia 100 mg - STOPPED 5/19/26",
+        "directions": "replaced by Ozempic, last dose 5/18"
+      },
+      {
+        "drug": "Jardiance 10 mg",
+        "directions": "1 tab qam"
+      },
+      {
+        "drug": "atorvastatin 40mg",
+        "directions": "1 tab daily"
+      },
+      {
+        "drug": "losartan 50 mg tab",
+        "directions": "1 daily"
+      },
+      {
+        "drug": "multivitamin",
+        "directions": "1 daily"
+      }
+    ],
+    "fill_history": [
+      {
+        "drug": "Januvia 100 mg",
+        "date_filled": "2026-05-01",
+        "quantity": 30,
+        "days_supply": 30
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "Ozempic 0.25/0.5 mg dose pen (2 mg/3 mL)",
+    "directions": "inject 0.25 mg SQ once weekly x 4 wks then 0.5 mg SQ weekly",
+    "quantity": 3,
+    "refills": 0,
+    "date_written": "2026-05-20",
+    "prescriber_specialty": "endocrinology"
+  }
+}
