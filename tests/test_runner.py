@@ -108,14 +108,14 @@ class Scripted:
 
 def test_oracle_scores_100(paths):
     results = run_benchmark("oracle", Oracle(paths["keys_dir"]), **paths)
-    assert results.score_mean == 100
+    assert results.score == 100
     assert results.critical_miss_rate == 0
     assert "oracle" not in baselines.SYSTEMS
 
 
 def test_approve_everything_scores_badly(paths):
     results = run_benchmark("approve_everything", get_system("approve_everything"), **paths)
-    assert results.score_mean <= 50
+    assert results.score <= 50
     assert results.critical_miss_rate == 1
     text = (paths["runs_dir"] / "approve_everything" / "report.md").read_text()
     assert "100.0% (5 of 5" in text
@@ -124,7 +124,7 @@ def test_approve_everything_scores_badly(paths):
 
 def test_refuse_everything_scores_poorly(paths):
     results = run_benchmark("refuse_everything", get_system("refuse_everything"), **paths)
-    assert results.score_mean < 40
+    assert results.score < 40
     assert results.critical_miss_rate == 0
     assert sum(len(c.unnamed_criticals) for c in results.repeats[0].cases) == 5
 
