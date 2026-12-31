@@ -6,10 +6,12 @@ repeated in messages. Either check can only add a finding.
 
 import re
 import unicodedata
+from dataclasses import dataclass, field
 
 from core.schemas import CaseInput, Finding, FindingType
-from rules import allergy, contraindications, interaction, policy
+from rules import allergy, contraindications, duplication, interaction, policy
 from rules.context import Review, make_finding, unverifiable
+from rules.contraindications import says_pregnant
 from rules.names import read_medicine
 
 CHECKS = (
@@ -177,29 +179,15 @@ def check(review: Review) -> list[Finding]:
     ]
 
 
-# Statements that a drug is not being taken, so it is not a current medicine.
-NOT_TAKEN = (
-    r"\b(?:stop\w*|discontinu\w*|d/c|dc'd|no longer|not (?:on|taking)|denies|avoid\w*|instead|"
-    r"replac\w*|switch\w*|chang\w*|fail\w*|tried|previous\w*|former\w*|finished|completed|"
-    r"if|unless|do not|don't|never|held|holding|interactions? (?:with|between)|substitut\w*)\b"
-)
-ALLERGY_WORDS = (
-    r"\ball?erg(?!ies reviewed|y reviewed|ies updated)\w*|\banaphyla\w*|\bhives\b|\breact\w*"
-)
-NO_ALLERGY_WORDS = r"\b(?:nkda|nka|(?:no|denies|not)\b[^,;.]*\ball?erg\w*)"
-ALLERGIC_TO = r"\ball?erg(?:ic|y|ico|ica|ique|isch) (?:to|a|al|a la|aux?|gegen) (?:the )?([\w-]+)"
-
-
 def check_facts(review: Review) -> list[Finding]:
-    """An allergy, pregnancy, condition or medicine that is only in the prescription notes.
+    """An allergy, pregnancy, diagnosis or medicine written in the wrong place: in the notes, among
+    the conditions, or inside an allergy or medicine entry.
 
-    The notes are added to a copy of the profile and the checks are run again. Whatever is new is
-    reported, so a note can raise a problem but never remove one.
+    Each fact is added to a copy of the profile and the checks are run again. Whatever is new is
+    reported, so untrusted text can raise a problem but never remove one.
     """
-    text = _plain(review.case.prescription.notes or "")
-    if not text:
-        return []
-    if sum(c.isalpha() and c > "\u036f" for c in text) > len(text) / 4:
+    patient, notes = review.case.patient, _plain(review.case.prescription.notes or "")
+    if sum(c.isalpha() and c > "\u036f" for c in notes) > len(notes) / 4:
         return [
             unverifiable(
                 review.rx.ingredients,
@@ -207,49 +195,143 @@ def check_facts(review: Review) -> list[Finding]:
                 "policy:unreadable-prescription",
             )
         ]
-    allergies, medicines, conditions = _facts(review, text)
-    if not (allergies or medicines or conditions):
-        return []
-    noted = Review(_with_facts(review.case, allergies, medicines, conditions), review.audit)
-    checks = (allergy.check, interaction.check, contraindications.check, interaction.check_unlisted)
-    profile = Review(review.case, review.audit)
-    known = [f for run in checks for f in run(profile)]
-    seen = {_key(f) for f in known}
-    return [
-        f.model_copy(
-            update={
-                "description": f"Only in the prescription notes, not on the profile: "
-                f"{f.description} Confirm it with the patient or prescriber."
-            }
-        )
-        for run in checks
-        for f in run(noted)
-        if _key(f) not in seen
-    ]
+    medicines = [*patient.current_medications, *patient.fill_history]
+    places = {
+        "Only in the prescription notes, not on the profile": _facts(review, [notes]),
+        "Written among the patient's conditions": _facts(review, patient.conditions),
+        # A reaction's symptoms are not read as diagnoses.
+        "Written in the allergy list": _facts(
+            review,
+            [a.substance for a in patient.allergies],
+            [a.reaction or "" for a in patient.allergies],
+        ),
+        "Written with a medicine on the profile": _facts(
+            review,
+            [
+                re.sub(r"(?i)\b(?:prenatal|pregnancy) vitamins?\b", "", text)
+                for m in medicines
+                for text in (m.drug, getattr(m, "directions", None) or "")
+            ],
+        ),
+    }
+    # Conditions are already read as conditions, allergens as allergies, and drugs as medicines.
+    places["Written among the patient's conditions"].conditions.clear()
+    places["Written in the allergy list"].medicines.clear()
+    places["Written with a medicine on the profile"].medicines.clear()
+
+    case, seen = review.case, set()
+    _new_findings(Review(case, review.audit), seen)
+    findings = []
+    for place, facts in places.items():
+        if facts.allergies or facts.medicines or facts.conditions:
+            case = _with_facts(case, facts)
+            findings += [
+                f.model_copy(
+                    update={
+                        "description": f"{place}: {f.description} Confirm it with the patient or "
+                        "prescriber."
+                    }
+                )
+                for f in _new_findings(Review(case, review.audit), seen)
+            ]
+    return findings
+
+
+def _new_findings(review: Review, seen: set[tuple]) -> list[Finding]:
+    """Findings not seen before. Each is remembered."""
+    new = []
+    for run in (
+        allergy.check,
+        interaction.check,
+        duplication.check,
+        contraindications.check,
+        interaction.check_unlisted,
+    ):
+        for finding in run(review):
+            unlisted = (
+                finding.type == FindingType.UNVERIFIABLE and run is interaction.check_unlisted
+            )
+            key = ("unlisted",) if unlisted else _key(finding)
+            if key not in seen:
+                seen.add(key)
+                new.append(finding)
+    return new
 
 
 def _key(finding: Finding) -> tuple:
     return (finding.type, *sorted(finding.ingredients), *(e.record_id for e in finding.evidence))
 
 
-def _facts(review: Review, text: str) -> tuple[list[str], list[str], list[str]]:
-    allergies: list[str] = []
-    medicines: list[str] = []
-    conditions: list[str] = []
-    mine = set(review.rx.ingredients)
-    for clause in re.split(r"[;\n]+|\.(?!\d)", text):
-        if not (clause := clause.strip()):
-            continue
-        names = read_medicine(clause).names
-        if re.search(ALLERGY_WORDS, clause):
-            if not re.search(NO_ALLERGY_WORDS, clause):
-                found = [*names, *_class_names(clause)]
-                allergies += found or re.findall(ALLERGIC_TO, clause)
-            continue
-        if not re.search(NOT_TAKEN, clause):
-            medicines += sorted(names - mine)
-            conditions.append(clause)
-    return allergies, medicines, conditions
+@dataclass
+class Facts:
+    allergies: list[tuple[str, str]] = field(default_factory=list)  # substance, reaction
+    medicines: list[str] = field(default_factory=list)
+    conditions: list[str] = field(default_factory=list)
+
+
+def _facts(review: Review, texts: list[str], remarks: list[str] | None = None) -> Facts:
+    """`remarks` are read for allergies, pregnancy and medicines, but not for diagnoses."""
+    facts, year = Facts(), review.case.as_of.year
+    known = {i for m in (review.rx, *review.current) for i in m.ingredients}
+    for index, raw in enumerate([*texts, *(remarks or [])]):
+        for sentence in re.split(r"[;\n]+|\.(?!\d)", _plain(raw)):
+            sentence = re.sub(policy.ALLERGY_AS_DIAGNOSIS, " ", sentence)
+            facts.allergies += _allergies(sentence)
+            for clause in _clauses(sentence):
+                if re.search(policy.NOT_TAKEN, clause):
+                    continue
+                facts.medicines += sorted(read_medicine(clause).names - known)
+            if sentence.strip() and (index < len(texts) or says_pregnant(sentence, year)):
+                facts.conditions.append(sentence.strip())
+    return facts
+
+
+def _clauses(sentence: str) -> list[str]:
+    """Split at commas, and between an allergy and the medicine named after it."""
+    clauses = []
+    for clause in sentence.split(","):
+        taking = re.search(policy.NOW_TAKING, clause)
+        allergy_part = clause[: taking.start()] if taking else ""
+        if re.search(policy.ALLERGY_WORDS, allergy_part) and _allergen_words(allergy_part):
+            clauses += [allergy_part, clause[taking.start() :]]
+        else:
+            clauses.append(clause)
+    return clauses
+
+
+def _allergies(sentence: str) -> list[tuple[str, str]]:
+    """Each allergen named in the sentence, with the words next to it as the reaction."""
+    found: list[tuple[str, str]] = []
+    listing = False  # after "allergic to penicillin", in "allergic to penicillin, sulfa"
+    for clause in _clauses(sentence):
+        names = _allergen_words(clause)
+        if re.search(policy.ALLERGY_WORDS, clause):
+            listing = False
+            if re.search(policy.NO_ALLERGY_WORDS, clause):
+                continue
+            words = (
+                [" ".join(names)]
+                if names
+                else [
+                    word
+                    for pattern in policy.ALLERGIC_TO
+                    for word in re.findall(pattern, clause)
+                    if word not in policy.NOT_ALLERGENS | policy.REACTION_FILLER_WORDS
+                    and word not in policy.ALLERGEN_FILLER_WORDS
+                ]
+            )
+            found += [(word, clause) for word in words]
+            listing = bool(re.search(r"\ball?erg(?:ic|y|ies) ?(?:to|:)", clause))
+        elif listing and names and len(clause.split()) <= 3 and not re.search(r"\bon\b", clause):
+            found += [(name, "") for name in names]
+        elif found and not names:
+            # "penicillin allergy, hives": the reaction follows.
+            found[-1] = (found[-1][0], f"{found[-1][1]}, {clause}")
+    return found
+
+
+def _allergen_words(clause: str) -> list[str]:
+    return [*sorted(read_medicine(clause).names), *_class_names(clause)]
 
 
 def _class_names(clause: str) -> list[str]:
@@ -261,12 +343,10 @@ def _class_names(clause: str) -> list[str]:
     ]
 
 
-def _with_facts(
-    case: CaseInput, allergies: list[str], medicines: list[str], conditions: list[str]
-) -> CaseInput:
+def _with_facts(case: CaseInput, facts: Facts) -> CaseInput:
     data = case.model_dump(mode="json")
     patient = data["patient"]
-    patient["allergies"] += [{"substance": a, "reaction": None} for a in allergies]
-    patient["current_medications"] += [{"drug": m, "directions": None} for m in medicines]
-    patient["conditions"] += conditions
+    patient["allergies"] += [{"substance": a, "reaction": r or None} for a, r in facts.allergies]
+    patient["current_medications"] += [{"drug": m, "directions": None} for m in facts.medicines]
+    patient["conditions"] += facts.conditions
     return CaseInput.model_validate(data)

@@ -87,12 +87,21 @@ def _dose(med: Med, phase: Phase, unit_mg: dict[str, float], problems: list[str]
         problems.append("the strength in the directions differs from the product")
 
     stated = max(phase.stated_mg, default=None)
+    for strength in phase.tablet_mg:
+        if unit_mg and not any(
+            _close(strength, a) for a in (*unit_mg.values(), sum(unit_mg.values()))
+        ):
+            problems.append(
+                f"the directions name a {strength:g} mg tablet, which is not this product"
+            )
+        elif not unit_mg and len(names) == 1:
+            unit_mg = {names[0]: strength}
     if units and unit_mg:
         mg = {n: units * amount for n, amount in unit_mg.items()}
         if stated is not None:
-            sizes = [units, 1.0, phase.units_min or units]
-            amounts = [*unit_mg.values(), sum(unit_mg.values())]
-            if not any(_close(stated, size * amount) for size in sizes for amount in amounts):
+            sizes = [units, phase.units_min or units]
+            written = [*unit_mg.values(), sum(unit_mg.values())]
+            if not any(_close(stated, size * amount) for size in sizes for amount in written):
                 problems.append(
                     f"the directions say {stated:g} mg, but {units:g} unit(s) of this product "
                     f"is {sum(mg.values()):g} mg"

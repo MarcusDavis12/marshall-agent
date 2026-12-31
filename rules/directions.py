@@ -21,7 +21,8 @@ class Phase(Strict):
     units: float | None = None  # most units in a single dose; None if only mg is written
     units_min: float | None = None
     unit: Unit | None = None  # None: a bare number, as in "take 1 daily"
-    stated_mg: list[float] = []  # mg written next to the dose
+    stated_mg: list[float] = []  # mg written next to the dose: units times strength
+    tablet_mg: list[float] = []  # mg written as the strength of one tablet
     mg_per_ml: float | None = None
     doses_per_day: float | None = None  # most allowed; None: "as needed" with no limit
     doses_per_day_min: float = 0
@@ -131,7 +132,7 @@ ROUTES = {
 FILLERS = [
     r"with (?:or without |a little |plenty of )?(?:food|milk|water)(?: or (?:food|milk|water))?",
     r"with (?:a |1 )?(?:full |large )?(?:glass|cup)(?: \(?8 ?oz\)?)? of (?:water|milk)",
-    r"(?:on an empty stomach|without food|after eating|after food)",
+    r"(?:(?:on |with )?(?:an )?empty stomach|without food|after eating|after food)",
     rf"(?:at least )?{RANGE} {HOURS} before (?:or|and) {RANGE} {HOURS} after (?:meals|food|eating)",
     rf"(?:at least )?{RANGE} (?:{HOURS}|{MINUTES}) (?:before|after) (?:food|eating)",
     r"between meals|12 hours apart",
@@ -175,6 +176,8 @@ HARMLESS = frozenset(
 
 def _normalize(text: str) -> str:
     s = text.lower().replace("’", "'").replace("×", "x")
+    s = re.sub(r"\bw/ ?o\b", "without", s)
+    s = re.sub(r"\bw/ ?(?=[a-z])", "with ", s)
     s = re.sub(r"[–—]", "-", s)
     for mark, plain in (("½", "1/2"), ("¼", "1/4"), ("¾", "3/4")):
         s = s.replace(mark, f" {plain} ")
@@ -185,7 +188,11 @@ def _normalize(text: str) -> str:
     s = re.sub(r"\band (?:a|one|1)[- ]half\b", "and 0.5", s)
     s = re.sub(r"\b(?:one|1)[- ]half\b", "0.5", s)
     s = re.sub(r"\bhalf(?: of)?(?: an?)? (?=tab|cap|pill|tea)", "0.5 ", s)
-    s = re.sub(r"^(take |give )?(i{1,3}) (?=tab|cap)", lambda m: f"{m[1] or ''}{len(m[2])} ", s)
+    s = re.sub(
+        r"^(take |give )?(i{1,3}) (?=tab|cap|po\b|by mouth)",
+        lambda m: f"{m[1] or ''}{len(m[2])} ",
+        s,
+    )
     s = re.sub(rf"\b({'|'.join(NUMBER_WORDS)})\b", lambda m: NUMBER_WORDS[m.group()], s)
     s = re.sub(r"(?<![\d/])(\d/\d)(?![\d/])", lambda m: FRACTIONS.get(m.group(), m.group()), s)
     s = re.sub(r"\b(\d+)(?:\s+and\s+0\.5|\s*-\s*0\.5|\s+0\.5)\b", r"\1.5", s)
@@ -196,6 +203,11 @@ def _normalize(text: str) -> str:
         return match[1]
 
     s = re.sub(rf"\b({NUM})\s*\(\s*({NUM})\s*\)", same_number, s)
+    s = re.sub(rf"({NUM}) ?x (?={NUM} ?-?(?:{MG_UNIT}) {SOLID})", r"\1 ", s)
+    s = re.sub(r"\bq\.? day\b", "qday", s)
+    # "1/2 of a 5 mg tablet" -> "0.5 5 mg tablet", which names the tablet's strength.
+    s = re.sub(rf"\bhalf (?=(?:of )?(?:an? |the )?{NUM} ?-?(?:{MG_UNIT})\b)", "0.5 ", s)
+    s = re.sub(rf"({NUM}) of (?:an? |the |1 )?(?={NUM} ?-?(?:{MG_UNIT}) {SOLID})", r"\1 ", s)
     s = re.sub(rf"\ban? (?={ANY_UNIT}\b)", "1 ", s)
     s = re.sub(r"[.;:](?!\d)", " , ", s)
     s = re.sub(r"[()]", " ", s)
@@ -431,10 +443,12 @@ def _parse_phase(segment: str, caps: _Caps, prn: bool) -> Phase:
 
     stated: list[float] = []
     each = text.pull(rf"{RANGE}\s+({NUM})\s*-?({MG_UNIT})\s+{SOLID}")
-    quantities = []
-    if each:
-        quantities = [(_low(m), _high(m), "solid") for m in each]
-        stated = [float(m[3]) * MG[m[4]] for m in each]
+    quantities = [(_low(m), _high(m), "solid") for m in each]
+    strengths = [float(m[3]) * MG[m[4]] for m in each]
+    for m in text.pull(
+        rf"({NUM})\s*-?({MG_UNIT})\s+(?:each|per {SOLID}|/ ?{SOLID}|{SOLID}|strength)"
+    ):
+        strengths.append(float(m[1]) * MG[m[2]])
     for m in text.pull(rf"{RANGE}\s*({ANY_UNIT})"):
         kind, size = _unit(m[3])
         quantities.append((_low(m) * size, _high(m) * size, kind))
@@ -490,6 +504,7 @@ def _parse_phase(segment: str, caps: _Caps, prn: bool) -> Phase:
         units_min=units_min,
         unit=kind,
         stated_mg=stated,
+        tablet_mg=strengths,
         mg_per_ml=mg_per_ml,
         doses_per_day=high,
         doses_per_day_min=low,
@@ -501,7 +516,7 @@ def _parse_phase(segment: str, caps: _Caps, prn: bool) -> Phase:
 
 def _merge_split_doses(parts: list[Phase]) -> Phase:
     """ "1 tablet in the morning and 2 at bedtime": one phase with an uneven day."""
-    if any(p.daily_units is None or p.units is None or p.stated_mg for p in parts):
+    if any(p.daily_units is None or p.units is None or p.stated_mg or p.tablet_mg for p in parts):
         raise _NotParsed("the directions give more than one dose")
     if len({p.unit for p in parts if p.unit}) > 1:
         raise _NotParsed("the directions mix units")
@@ -555,10 +570,11 @@ def _parse(raw: str) -> dict:
     # Bare numbers: "take 1 daily", "1 tablet in the morning and 2 at bedtime".
     after = (
         r"(?=\s*(?:~|,|$|q\d|\d+ times"
-        r"|(?:at|in|every|daily|bid|tid|qid|qhs|with|prn|before|nightly|weekly)\b))"
+        r"|(?:at|in|every|daily|bid|tid|qid|qd|qday|qhs|qam|qpm|qod|with|prn|before|nightly|weekly"
+        r"|once|by mouth|po|orally)\b))"
     )
     text.text = re.sub(
-        rf"^((?:take|give|use|chew|swallow) ){RANGE}{after}", r"\1\2-\3 same", text.text
+        rf"^((?:take |give |use |chew |swallow )?){RANGE}{after}", r"\1\2-\3 same", text.text
     )
     text.text = re.sub(r"(\d)- same", r"\1 same", text.text)
     text.text = re.sub(rf"\band (?:take )?({NUM}){after}", r"and \1 same", text.text)

@@ -1234,8 +1234,10 @@
      "heart block",
      "congestive heart failure",
      "heart failure",
-     "recent myocardial infarction",
-     "hyperthyroidism"
+     "hyperthyroidism",
+     "myocardial infarction",
+     "bundle branch block",
+     "conduction disturbance"
     ]
    },
    "severity": "major",
@@ -1306,7 +1308,8 @@
     "condition_terms": [
      "hyperkalemia",
      "addison's disease",
-     "addison"
+     "addison",
+     "primary adrenal insufficiency"
     ]
    },
    "severity": "critical",
@@ -1422,7 +1425,9 @@
    "kind": "condition",
    "criterion": {
     "condition_terms": [
-     "adrenal insufficiency"
+     "adrenal insufficiency",
+     "addison's disease",
+     "addison"
     ]
    },
    "severity": "critical",

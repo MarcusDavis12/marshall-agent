@@ -63,6 +63,7 @@ class Review:
     notes: list[str] = field(default_factory=list)  # for the rationale: known, but not findings
     counseling: list[str] = field(default_factory=list)
     stopped_for: set[str] = field(default_factory=set)  # medicines a serious finding is about
+    dose_flagged: bool = False  # the prescribed dose itself is already a finding
 
     def call(self, tool: Callable[..., Any], *args: Any, **kwargs: Any) -> Any:
         """Run a tool and record its input and result."""
@@ -153,6 +154,11 @@ class Review:
             text = text.lower()
             for pattern, plain in policy.CONDITION_SYNONYMS.items():
                 text = re.sub(pattern, plain, text)
+            text = re.sub(r"\b(\w+(?: \w+){0,2}) \1\b", r"\1", text)  # "complete complete"
+            for pattern, test, limit, plain in policy.CONDITION_VALUES:
+                values = [float(v) for v in re.findall(pattern, text)]
+                if any(v < limit if test == "below" else v >= limit for v in values):
+                    text = f"{text} ({plain})"
             found.append(text)
         return found
 
@@ -172,7 +178,7 @@ class Review:
 
     @cached_property
     def kidney_disease(self) -> bool:
-        return self.condition_matching("|".join(policy.KIDNEY_TERMS)) is not None
+        return self.condition_matching(policy.KIDNEY_DISEASE) is not None
 
     @cached_property
     def crcl(self) -> float | None:
@@ -186,7 +192,7 @@ class Review:
         ]
         written += [
             ceiling
-            for text in self.conditions_matching("|".join(policy.KIDNEY_TERMS))
+            for text in self.conditions_matching(policy.KIDNEY_DISEASE)
             for pattern, ceiling in policy.KIDNEY_STAGE_CEILING
             if re.search(pattern, text)
         ]

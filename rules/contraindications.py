@@ -57,17 +57,18 @@ def _applies(review: Review, row: Record) -> tuple[Severity | None, str]:
         )
         excused = ""
         for condition in review.conditions_matching(terms):
-            if not _excused(review, row.id, condition):
+            if not _excused(review, row.id, terms, condition):
                 return severity, f"condition: {condition}"
             excused = f'"{condition}" is not the situation this warning covers.'
         return None, excused
     return None, ""
 
 
-def _excused(review: Review, row_id: str, condition: str) -> bool:
+def _excused(review: Review, row_id: str, terms: str, condition: str) -> bool:
     """Clear evidence that the warning does not apply. Doubt is never enough."""
     if event := policy.OLD_EVENT_ROWS.get(row_id):
-        return _long_ago(review, event, condition)
+        rest = re.sub(event, " ", condition)  # "afib, MI 2010": the first one still counts
+        return _long_ago(review, event, condition) and not re.search(terms, rest)
     if row_id == policy.HEART_BLOCK_ROW:
         paced = any(
             re.search(policy.PACEMAKER_PRESENT, text)
@@ -106,11 +107,19 @@ def _long_ago(review: Review, event: str, condition: str) -> bool:
 
 def _pregnant_condition(review: Review) -> str | None:
     """A condition that says the patient is pregnant, unlike "pregnancy prevention"."""
-    for text in review.conditions:
-        rest = re.sub(policy.NOT_PREGNANT_WORDS, " ", text)
-        if re.search(policy.PREGNANCY_WORDS, rest):
-            return text
-    return None
+    return next(
+        (text for text in review.conditions if says_pregnant(text, review.case.as_of.year)), None
+    )
+
+
+def says_pregnant(text: str, this_year: int) -> bool:
+    # A pregnancy dated this year or last may be the current one, so its date is not used.
+    text = re.sub(rf"\b(?:{this_year}|{this_year - 1})\b", "", text)
+    rest = re.sub(policy.NOT_PREGNANT_WORDS, " ", text)
+    if re.search(policy.PREGNANCY_WORDS, rest):
+        return True
+    shorthand = re.search(policy.PREGNANCY_SHORTHAND, rest)
+    return bool(shorthand) and not re.search(policy.NOT_SHORTHAND, rest)
 
 
 def _pregnancy(review: Review, row: Record, severity: Severity) -> tuple[Severity | None, str]:
@@ -149,10 +158,12 @@ def _week(review: Review) -> int | None:
     """Latest week of pregnancy that the recorded conditions allow: "39 weeks", "39w1d"."""
     weeks = []
     for text in review.conditions:
-        if re.search(policy.PREGNANCY_WORDS, text):
+        if says_pregnant(text, review.case.as_of.year):
             weeks += [
                 int(found)
-                for found in re.findall(r"\b(\d{1,2})[- ]?(?:weeks?|wks?|w)(?![a-z])", text)
+                for found in re.findall(
+                    r"\b(\d{1,2})(?: ?\d/7)?[- ]?(?:weeks?|wks?|w|ga)(?![a-fh-z])", text
+                )
                 if 1 <= int(found) <= 43
             ]
         for pattern, week in ((r"first|1st", 13), (r"second|2nd", 27), (r"third|3rd", 40)):

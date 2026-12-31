@@ -50,13 +50,15 @@ def _worst(review: Review, med: Med, hits: list[Interaction]) -> Finding | None:
     theirs = [i for i in med.ingredients if i in hit.pair] or list(med.ingredients)
     if severity == policy.MINOR:
         review.counsel(f"{' with '.join(hit.pair)}: {hit.effect}")
+    named = {*mine, *theirs}
+    exact = [h.record_id for s, h in judged if s == severity and set(h.pair) <= named]
     return make_finding(
         FindingType.INTERACTION,
         severity,
         [*mine, *theirs],
         f"{' + '.join(mine)} with {' + '.join(theirs)} ({med.source}): {hit.effect} "
         f"{hit.management}",
-        [h.record_id for s, h in judged if s == severity],
+        exact or ["policy:class-interaction"],  # a row about a relative is not cited
     )
 
 
@@ -98,6 +100,11 @@ def _by_class(a: Med, b: Med) -> list[Interaction]:
         return names
 
     left, right = stand_ins(a), stand_ins(b)
+    for one, other, names in ((a, b, left), (b, a, right)):
+        for group, partner in policy.CLASS_PAIR_INTERACTIONS.items():
+            outside = {i for i in one.ingredients if not is_known([i])}
+            if outside & drug_classes()[group] and set(other.ingredients) & drug_classes()[partner]:
+                names |= drug_classes()[group]
     fields = ("pair", "severity", "effect", "management", "review_note")
     return [
         Interaction(record_id=row.id, **{f: row.data.get(f) for f in fields})
