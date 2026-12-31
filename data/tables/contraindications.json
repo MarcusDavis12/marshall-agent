@@ -1,0 +1,1429 @@
+[
+ {
+  "id": "contraindications:warfarin:pregnancy",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "warfarin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0cbce382-9c88-4f58-ae0f-532a841e8f95",
+    "retrieved": "2026-12-31",
+    "quote": "Warfarin sodium is contraindicated in women who are pregnant except in pregnant women with mechanical heart valves"
+   }
+  ],
+  "data": {
+   "kind": "pregnancy",
+   "criterion": {
+    "pregnant": true
+   },
+   "severity": "critical",
+   "summary": "Contraindicated: birth defects and fetal bleeding."
+  }
+ },
+ {
+  "id": "contraindications:methotrexate:pregnancy",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "methotrexate"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "9b34b1d8-d125-41a2-9f6f-3fab67b573bd",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9b34b1d8-d125-41a2-9f6f-3fab67b573bd",
+    "retrieved": "2026-12-31",
+    "quote": "Pregnant women receiving methotrexate tablets for treatment of non-neoplastic diseases"
+   }
+  ],
+  "data": {
+   "kind": "pregnancy",
+   "criterion": {
+    "pregnant": true
+   },
+   "severity": "critical",
+   "summary": "Contraindicated for non-cancer use: fetal death and birth defects."
+  }
+ },
+ {
+  "id": "contraindications:lisinopril:pregnancy",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "lisinopril"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "838c2d78-d2d8-4981-9ec9-e50ef9e1a5d8",
+    "section": "boxed_warning",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=838c2d78-d2d8-4981-9ec9-e50ef9e1a5d8",
+    "retrieved": "2026-12-31",
+    "quote": "When pregnancy is detected, discontinue Zestril as soon as possible."
+   }
+  ],
+  "data": {
+   "kind": "pregnancy",
+   "criterion": {
+    "pregnant": true
+   },
+   "severity": "critical",
+   "summary": "Boxed warning: injury and death of the fetus."
+  }
+ },
+ {
+  "id": "contraindications:losartan:pregnancy",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "losartan"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "9949448f-c3b9-44ee-94ed-c1aca8c90f39",
+    "section": "boxed_warning",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9949448f-c3b9-44ee-94ed-c1aca8c90f39",
+    "retrieved": "2026-12-31",
+    "quote": "When pregnancy is detected, discontinue COZAAR as soon as possible."
+   }
+  ],
+  "data": {
+   "kind": "pregnancy",
+   "criterion": {
+    "pregnant": true
+   },
+   "severity": "critical",
+   "summary": "Boxed warning: injury and death of the fetus."
+  }
+ },
+ {
+  "id": "contraindications:atorvastatin:pregnancy",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "atorvastatin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "a60cc18b-0631-4cf0-b021-9f52224ece65",
+    "section": "pregnancy",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a60cc18b-0631-4cf0-b021-9f52224ece65",
+    "retrieved": "2026-12-31",
+    "quote": "Discontinue LIPITOR when pregnancy is recognized."
+   }
+  ],
+  "data": {
+   "kind": "pregnancy",
+   "criterion": {
+    "pregnant": true
+   },
+   "severity": "major",
+   "summary": "Label: stop when pregnancy is recognized.",
+   "review_note": "No longer a listed contraindication; the label advises stopping, with exceptions by individual need."
+  }
+ },
+ {
+  "id": "contraindications:simvastatin:pregnancy",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "simvastatin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "8f55d5de-5a4f-4a39-8c84-c53976dd6af9",
+    "section": "pregnancy",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f55d5de-5a4f-4a39-8c84-c53976dd6af9",
+    "retrieved": "2026-12-31",
+    "quote": "Discontinue ZOCOR when pregnancy is recognized."
+   }
+  ],
+  "data": {
+   "kind": "pregnancy",
+   "criterion": {
+    "pregnant": true
+   },
+   "severity": "major",
+   "summary": "Label: stop when pregnancy is recognized.",
+   "review_note": "No longer a listed contraindication; the label advises stopping, with exceptions by individual need."
+  }
+ },
+ {
+  "id": "contraindications:ibuprofen:pregnancy",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "ibuprofen"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "39f2664f-6c0a-4726-85d7-4227530d4a49",
+    "section": "warnings",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=39f2664f-6c0a-4726-85d7-4227530d4a49",
+    "retrieved": "2026-12-31",
+    "quote": "Avoid use of NSAIDs, including Ibuprofen tablets, in pregnant women at about 30 weeks gestation and later."
+   },
+   {
+    "name": "openFDA",
+    "reference": "39f2664f-6c0a-4726-85d7-4227530d4a49",
+    "section": "warnings",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=39f2664f-6c0a-4726-85d7-4227530d4a49",
+    "retrieved": "2026-12-31",
+    "quote": "at about 20 weeks gestation or later in pregnancy may cause fetal renal dysfunction"
+   }
+  ],
+  "data": {
+   "kind": "pregnancy",
+   "criterion": {
+    "pregnant": true
+   },
+   "severity": "major",
+   "summary": "Avoid from about 30 weeks; limit use from about 20 weeks. Harm to the fetal kidney and heart vessel.",
+   "review_note": "Depends on gestational age, which cases may not state. Earlier in pregnancy the label is less restrictive."
+  }
+ },
+ {
+  "id": "contraindications:naproxen:pregnancy",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "naproxen"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "c1cb9bb9-fbae-5e5c-e053-2995a90a0d21",
+    "section": "warnings_and_cautions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c1cb9bb9-fbae-5e5c-e053-2995a90a0d21",
+    "retrieved": "2026-12-31",
+    "quote": "Avoid use of NSAIDs in women at about 30 weeks gestation and later in pregnancy due to the risks of oligohydramnios/fetal renal dysfunction and premature closure of the fetal ductus arteriosus."
+   }
+  ],
+  "data": {
+   "kind": "pregnancy",
+   "criterion": {
+    "pregnant": true
+   },
+   "severity": "major",
+   "summary": "Avoid from about 30 weeks; limit use from about 20 weeks. Harm to the fetal kidney and heart vessel.",
+   "review_note": "Depends on gestational age, which cases may not state. Earlier in pregnancy the label is less restrictive."
+  }
+ },
+ {
+  "id": "contraindications:meloxicam:pregnancy",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "meloxicam"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "b603255e-1fcf-42ec-ab62-9aa321cb7ac6",
+    "section": "warnings_and_cautions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b603255e-1fcf-42ec-ab62-9aa321cb7ac6",
+    "retrieved": "2026-12-31",
+    "quote": "Avoid use of NSAIDs, including meloxicam tablets, in pregnant women at about 30 weeks gestation and later."
+   },
+   {
+    "name": "openFDA",
+    "reference": "b603255e-1fcf-42ec-ab62-9aa321cb7ac6",
+    "section": "warnings_and_cautions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b603255e-1fcf-42ec-ab62-9aa321cb7ac6",
+    "retrieved": "2026-12-31",
+    "quote": "Limit use of NSAIDs, including meloxicam tablets, between about 20 to 30 weeks in pregnancy"
+   }
+  ],
+  "data": {
+   "kind": "pregnancy",
+   "criterion": {
+    "pregnant": true
+   },
+   "severity": "major",
+   "summary": "Avoid from about 30 weeks; limit use from about 20 weeks. Harm to the fetal kidney and heart vessel.",
+   "review_note": "Depends on gestational age, which cases may not state. Earlier in pregnancy the label is less restrictive."
+  }
+ },
+ {
+  "id": "contraindications:aspirin:pregnancy",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "aspirin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "ba106b20-32ac-df90-e053-2995a90adaef",
+    "section": "pregnancy_or_breast_feeding",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ba106b20-32ac-df90-e053-2995a90adaef",
+    "retrieved": "2026-12-31",
+    "quote": "It is especially important not to use aspirin during the last 3 months of pregnancy unless definitely directed to do so by a doctor"
+   }
+  ],
+  "data": {
+   "kind": "pregnancy",
+   "criterion": {
+    "pregnant": true
+   },
+   "severity": "major",
+   "summary": "Do not use in the last 3 months unless a doctor directs it.",
+   "review_note": "OTC strength. Low-dose aspirin is often prescribed in pregnancy on purpose."
+  }
+ },
+ {
+  "id": "contraindications:doxycycline:pregnancy",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "doxycycline"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "2b402587-8ecc-4fea-83ad-8071345b6356",
+    "section": "warnings",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2b402587-8ecc-4fea-83ad-8071345b6356",
+    "retrieved": "2026-12-31",
+    "quote": "The use of drugs of the tetracycline class during tooth development (last half of pregnancy, infancy and childhood to the age of 8 years) may cause permanent discoloration of the teeth"
+   }
+  ],
+  "data": {
+   "kind": "pregnancy",
+   "criterion": {
+    "pregnant": true
+   },
+   "severity": "major",
+   "summary": "Permanent tooth discoloration when used in the last half of pregnancy."
+  }
+ },
+ {
+  "id": "contraindications:fluconazole:pregnancy",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "fluconazole"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "f694c617-3383-416c-91b6-b94fda371204",
+    "section": "precautions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f694c617-3383-416c-91b6-b94fda371204",
+    "retrieved": "2026-12-31",
+    "quote": "Use in pregnancy should be avoided except in patients with severe or potentially life-threatening fungal infections"
+   },
+   {
+    "name": "openFDA",
+    "reference": "f694c617-3383-416c-91b6-b94fda371204",
+    "section": "warnings",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f694c617-3383-416c-91b6-b94fda371204",
+    "retrieved": "2026-12-31",
+    "quote": "If DIFLUCAN is used during pregnancy or if the patient becomes pregnant while taking the drug, the patient should be informed of the potential hazard to the fetus."
+   }
+  ],
+  "data": {
+   "kind": "pregnancy",
+   "criterion": {
+    "pregnant": true
+   },
+   "severity": "major",
+   "summary": "Potential for fetal harm."
+  }
+ },
+ {
+  "id": "contraindications:sulfamethoxazole-trimethoprim:pregnancy",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "sulfamethoxazole",
+   "trimethoprim"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "f0e73842-6002-43c2-97fc-0cadc1bf6346",
+    "section": "warnings",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f0e73842-6002-43c2-97fc-0cadc1bf6346",
+    "retrieved": "2026-12-31",
+    "quote": "exposure to sulfamethoxazole and trimethoprim during pregnancy may be associated with an increased risk of congenital malformations, particularly neural tube defects"
+   }
+  ],
+  "data": {
+   "kind": "pregnancy",
+   "criterion": {
+    "pregnant": true
+   },
+   "severity": "major",
+   "summary": "Linked to birth defects, including neural tube defects."
+  }
+ },
+ {
+  "id": "contraindications:nitrofurantoin:pregnancy-term",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "nitrofurantoin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "8f270a9f-12a1-44d4-bc7e-873613555801",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f270a9f-12a1-44d4-bc7e-873613555801",
+    "retrieved": "2026-12-31",
+    "quote": "the drug is contraindicated in pregnant patients at term (38 to 42 weeks gestation), during labor and delivery, or when the onset of labor is imminent"
+   }
+  ],
+  "data": {
+   "kind": "pregnancy",
+   "criterion": {
+    "pregnant": true
+   },
+   "severity": "major",
+   "summary": "Contraindicated at term (38 to 42 weeks), in labor and at delivery.",
+   "review_note": "Only at term. Earlier in pregnancy it is commonly used, so a match on pregnancy alone needs the gestational age."
+  }
+ },
+ {
+  "id": "contraindications:metronidazole:pregnancy-first-trimester",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "metronidazole"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "7a235c58-49af-48c2-86c9-d3a876148e6b",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7a235c58-49af-48c2-86c9-d3a876148e6b",
+    "retrieved": "2026-12-31",
+    "quote": "metronidazole tablets, USP are contraindicated during the first trimester of pregnancy"
+   }
+  ],
+  "data": {
+   "kind": "pregnancy",
+   "criterion": {
+    "pregnant": true
+   },
+   "severity": "major",
+   "summary": "Contraindicated in the first trimester for trichomoniasis.",
+   "review_note": "Limited to trichomoniasis and the first trimester; current guidelines are less strict."
+  }
+ },
+ {
+  "id": "contraindications:metformin:renal",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "metformin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "4ac6d01a-af26-44e7-ae2e-3618de0080aa",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4ac6d01a-af26-44e7-ae2e-3618de0080aa",
+    "retrieved": "2026-12-31",
+    "quote": "Severe renal impairment (eGFR below 30 mL/min/1.73 m 2 )"
+   }
+  ],
+  "data": {
+   "kind": "renal",
+   "criterion": {
+    "crcl_below": 30
+   },
+   "severity": "critical",
+   "summary": "Contraindicated under eGFR 30: lactic acidosis.",
+   "review_note": "The label uses eGFR; CrCl is used in its place."
+  }
+ },
+ {
+  "id": "contraindications:metformin:renal-start",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "metformin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "4ac6d01a-af26-44e7-ae2e-3618de0080aa",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4ac6d01a-af26-44e7-ae2e-3618de0080aa",
+    "retrieved": "2026-12-31",
+    "quote": "Initiation of metformin hydrochloride tablets in patients with an eGFR between 30 to 45 mL/minute/1.73 m 2 is not recommended."
+   }
+  ],
+  "data": {
+   "kind": "renal",
+   "criterion": {
+    "crcl_min": 30,
+    "crcl_below": 45
+   },
+   "severity": "major",
+   "summary": "Starting is not recommended at eGFR 30 to 45; reassess if already taking it.",
+   "review_note": "Applies to new starts; continuing is a benefit-risk decision."
+  }
+ },
+ {
+  "id": "contraindications:nitrofurantoin:renal",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "nitrofurantoin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "8f270a9f-12a1-44d4-bc7e-873613555801",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f270a9f-12a1-44d4-bc7e-873613555801",
+    "retrieved": "2026-12-31",
+    "quote": "creatinine clearance under 60 mL per minute or clinically significant elevated serum creatinine) are contraindications"
+   }
+  ],
+  "data": {
+   "kind": "renal",
+   "criterion": {
+    "crcl_below": 60
+   },
+   "severity": "major",
+   "summary": "Contraindicated under CrCl 60: toxicity and little effect.",
+   "review_note": "PRIORITY REVIEW. Label cutoff is 60; many references accept short courses down to 30."
+  }
+ },
+ {
+  "id": "contraindications:lithium:renal",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "lithium"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "b839ff4b-f62d-41ab-a823-550a756d58ec",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b839ff4b-f62d-41ab-a823-550a756d58ec",
+    "retrieved": "2026-12-31",
+    "quote": "Severe Renal Impairment (CLer<30mL/min): Avoid use of lithium"
+   }
+  ],
+  "data": {
+   "kind": "renal",
+   "criterion": {
+    "crcl_below": 30
+   },
+   "severity": "critical",
+   "summary": "Avoid: lithium accumulates."
+  }
+ },
+ {
+  "id": "contraindications:meloxicam:renal",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "meloxicam"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "b603255e-1fcf-42ec-ab62-9aa321cb7ac6",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b603255e-1fcf-42ec-ab62-9aa321cb7ac6",
+    "retrieved": "2026-12-31",
+    "quote": "The use of meloxicam tablets in subjects with severe renal impairment is not recommended."
+   }
+  ],
+  "data": {
+   "kind": "renal",
+   "criterion": {
+    "crcl_below": 30
+   },
+   "severity": "major",
+   "summary": "Not recommended in severe kidney impairment.",
+   "review_note": "The cutoff of 30 is assumed; the label gives no number here."
+  }
+ },
+ {
+  "id": "contraindications:sulfamethoxazole-trimethoprim:renal",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "sulfamethoxazole",
+   "trimethoprim"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "f0e73842-6002-43c2-97fc-0cadc1bf6346",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f0e73842-6002-43c2-97fc-0cadc1bf6346",
+    "retrieved": "2026-12-31",
+    "quote": "Below 15 Use not recommended"
+   }
+  ],
+  "data": {
+   "kind": "renal",
+   "criterion": {
+    "crcl_below": 15
+   },
+   "severity": "major",
+   "summary": "Not recommended under CrCl 15; halve the dose from 15 to 30."
+  }
+ },
+ {
+  "id": "contraindications:tramadol:age",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "tramadol"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "e5005d9e-91cb-4ff8-bcf2-b5ee70cf4f3f",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e5005d9e-91cb-4ff8-bcf2-b5ee70cf4f3f",
+    "retrieved": "2026-12-31",
+    "quote": "all children younger than 12 years of age"
+   }
+  ],
+  "data": {
+   "kind": "age",
+   "criterion": {
+    "age_below": 12
+   },
+   "severity": "critical",
+   "summary": "Contraindicated under 12: slowed breathing and death."
+  }
+ },
+ {
+  "id": "contraindications:aspirin:age",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "aspirin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "ba106b20-32ac-df90-e053-2995a90adaef",
+    "section": "warnings",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ba106b20-32ac-df90-e053-2995a90adaef",
+    "retrieved": "2026-12-31",
+    "quote": "Children and teenagers who have or are recovering from chicken pox or flu-like symptoms should not use this product."
+   }
+  ],
+  "data": {
+   "kind": "age",
+   "criterion": {
+    "age_below": 18
+   },
+   "severity": "major",
+   "summary": "Reye's syndrome risk with chickenpox or flu-like illness.",
+   "review_note": "Applies with viral illness. The label says \"children and teenagers\"; under 18 is assumed."
+  }
+ },
+ {
+  "id": "contraindications:doxycycline:age",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "doxycycline"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "2b402587-8ecc-4fea-83ad-8071345b6356",
+    "section": "warnings",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2b402587-8ecc-4fea-83ad-8071345b6356",
+    "retrieved": "2026-12-31",
+    "quote": "Use doxycycline in pediatric patients 8 years of age or less only when the potential benefits are expected to outweigh the risks in severe or life-threatening conditions"
+   }
+  ],
+  "data": {
+   "kind": "age",
+   "criterion": {
+    "age_below": 8
+   },
+   "severity": "major",
+   "summary": "Permanent tooth discoloration; only for severe infection at age 8 or under.",
+   "review_note": "The label includes age 8 itself; this row covers under 8."
+  }
+ },
+ {
+  "id": "contraindications:sulfamethoxazole-trimethoprim:age",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "sulfamethoxazole",
+   "trimethoprim"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "f0e73842-6002-43c2-97fc-0cadc1bf6346",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f0e73842-6002-43c2-97fc-0cadc1bf6346",
+    "retrieved": "2026-12-31",
+    "quote": "pediatric patients less than 2 months of age"
+   }
+  ],
+  "data": {
+   "kind": "age",
+   "criterion": {
+    "age_below": 0.1667
+   },
+   "severity": "critical",
+   "summary": "Contraindicated under 2 months."
+  }
+ },
+ {
+  "id": "contraindications:nitrofurantoin:age",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "nitrofurantoin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "8f270a9f-12a1-44d4-bc7e-873613555801",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f270a9f-12a1-44d4-bc7e-873613555801",
+    "retrieved": "2026-12-31",
+    "quote": "the drug is contraindicated in neonates under one month of age"
+   }
+  ],
+  "data": {
+   "kind": "age",
+   "criterion": {
+    "age_below": 0.0833
+   },
+   "severity": "critical",
+   "summary": "Contraindicated under 1 month: hemolytic anemia."
+  }
+ },
+ {
+  "id": "contraindications:zolpidem:age",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "zolpidem"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "747949c5-2c91-4909-8a07-71b6826f8e97",
+    "section": "pediatric_use",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=747949c5-2c91-4909-8a07-71b6826f8e97",
+    "retrieved": "2026-12-31",
+    "quote": "AMBIEN is not recommended for use in children."
+   }
+  ],
+  "data": {
+   "kind": "age",
+   "criterion": {
+    "age_below": 18
+   },
+   "severity": "major",
+   "summary": "Not recommended for children."
+  }
+ },
+ {
+  "id": "contraindications:nsaids:cabg",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "ibuprofen",
+   "naproxen",
+   "meloxicam"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "39f2664f-6c0a-4726-85d7-4227530d4a49",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=39f2664f-6c0a-4726-85d7-4227530d4a49",
+    "retrieved": "2026-12-31",
+    "quote": "contraindicated for the treatment of peri-operative pain in the setting of coronary artery bypass graft (CABG) surgery"
+   },
+   {
+    "name": "openFDA",
+    "reference": "c1cb9bb9-fbae-5e5c-e053-2995a90a0d21",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c1cb9bb9-fbae-5e5c-e053-2995a90a0d21",
+    "retrieved": "2026-12-31",
+    "quote": "In the setting of coronary artery bypass graft (CABG) surgery"
+   },
+   {
+    "name": "openFDA",
+    "reference": "b603255e-1fcf-42ec-ab62-9aa321cb7ac6",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b603255e-1fcf-42ec-ab62-9aa321cb7ac6",
+    "retrieved": "2026-12-31",
+    "quote": "In the setting of coronary artery bypass graft (CABG) surgery"
+   }
+  ],
+  "data": {
+   "kind": "condition",
+   "criterion": {
+    "condition_terms": [
+     "coronary artery bypass",
+     "cabg"
+    ]
+   },
+   "severity": "critical",
+   "summary": "Contraindicated around bypass surgery.",
+   "review_note": "Applies around the time of surgery, not to a distant history."
+  }
+ },
+ {
+  "id": "contraindications:nsaids:gi-bleed",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "ibuprofen",
+   "naproxen",
+   "meloxicam"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "c1cb9bb9-fbae-5e5c-e053-2995a90a0d21",
+    "section": "boxed_warning",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c1cb9bb9-fbae-5e5c-e053-2995a90a0d21",
+    "retrieved": "2026-12-31",
+    "quote": "prior history of peptic ulcer disease and/or GI bleeding"
+   },
+   {
+    "name": "openFDA",
+    "reference": "b603255e-1fcf-42ec-ab62-9aa321cb7ac6",
+    "section": "boxed_warning",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b603255e-1fcf-42ec-ab62-9aa321cb7ac6",
+    "retrieved": "2026-12-31",
+    "quote": "prior history of peptic ulcer disease and/or GI bleeding"
+   }
+  ],
+  "data": {
+   "kind": "condition",
+   "criterion": {
+    "condition_terms": [
+     "peptic ulcer",
+     "gastrointestinal bleed",
+     "gi bleed",
+     "stomach ulcer",
+     "gastric ulcer",
+     "duodenal ulcer"
+    ]
+   },
+   "severity": "major",
+   "summary": "Boxed warning: serious stomach bleeding; higher risk with past ulcer or bleed."
+  }
+ },
+ {
+  "id": "contraindications:nsaids:heart-failure",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "ibuprofen",
+   "naproxen",
+   "meloxicam"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "c1cb9bb9-fbae-5e5c-e053-2995a90a0d21",
+    "section": "warnings_and_cautions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c1cb9bb9-fbae-5e5c-e053-2995a90a0d21",
+    "retrieved": "2026-12-31",
+    "quote": "severe heart failure unless the benefits are expected to outweigh the risk"
+   },
+   {
+    "name": "openFDA",
+    "reference": "b603255e-1fcf-42ec-ab62-9aa321cb7ac6",
+    "section": "warnings_and_cautions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b603255e-1fcf-42ec-ab62-9aa321cb7ac6",
+    "retrieved": "2026-12-31",
+    "quote": "severe heart failure unless the benefits are expected to outweigh the risk"
+   }
+  ],
+  "data": {
+   "kind": "condition",
+   "criterion": {
+    "condition_terms": [
+     "heart failure",
+     "chf"
+    ]
+   },
+   "severity": "major",
+   "summary": "Avoid in severe heart failure unless benefit outweighs risk."
+  }
+ },
+ {
+  "id": "contraindications:antithrombotics:active-bleeding",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "apixaban",
+   "clopidogrel"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "e9481622-7cc6-418a-acb6-c5450daae9b0",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0",
+    "retrieved": "2026-12-31",
+    "quote": "Active pathological bleeding"
+   },
+   {
+    "name": "openFDA",
+    "reference": "de8b0b67-eb25-4684-83b5-7ad785314227",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de8b0b67-eb25-4684-83b5-7ad785314227",
+    "retrieved": "2026-12-31",
+    "quote": "contraindicated in patients with active pathological bleeding such as peptic ulcer or intracranial hemorrhage"
+   }
+  ],
+  "data": {
+   "kind": "condition",
+   "criterion": {
+    "condition_terms": [
+     "active bleeding",
+     "intracranial hemorrhage"
+    ]
+   },
+   "severity": "critical",
+   "summary": "Contraindicated with active bleeding."
+  }
+ },
+ {
+  "id": "contraindications:lisinopril:angioedema",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "lisinopril"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "838c2d78-d2d8-4981-9ec9-e50ef9e1a5d8",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=838c2d78-d2d8-4981-9ec9-e50ef9e1a5d8",
+    "retrieved": "2026-12-31",
+    "quote": "a history of angioedema or hypersensitivity related to previous treatment with an angiotensin converting enzyme inhibitor hereditary or idiopathic angioedema"
+   }
+  ],
+  "data": {
+   "kind": "condition",
+   "criterion": {
+    "condition_terms": [
+     "angioedema"
+    ]
+   },
+   "severity": "critical",
+   "summary": "Contraindicated after angioedema."
+  }
+ },
+ {
+  "id": "contraindications:metformin:acidosis",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "metformin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "4ac6d01a-af26-44e7-ae2e-3618de0080aa",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4ac6d01a-af26-44e7-ae2e-3618de0080aa",
+    "retrieved": "2026-12-31",
+    "quote": "Acute or chronic metabolic acidosis, including diabetic ketoacidosis, with or without coma."
+   }
+  ],
+  "data": {
+   "kind": "condition",
+   "criterion": {
+    "condition_terms": [
+     "metabolic acidosis",
+     "lactic acidosis",
+     "diabetic ketoacidosis"
+    ]
+   },
+   "severity": "critical",
+   "summary": "Contraindicated in metabolic acidosis."
+  }
+ },
+ {
+  "id": "contraindications:opioids:respiratory-depression",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "oxycodone",
+   "hydrocodone",
+   "tramadol"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "5a8157d3-ba20-4abf-b0d4-6ad141b31d63",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a8157d3-ba20-4abf-b0d4-6ad141b31d63",
+    "retrieved": "2026-12-31",
+    "quote": "Significant respiratory depression"
+   },
+   {
+    "name": "openFDA",
+    "reference": "136bbd47-7a54-493f-9158-a84d39221d6c",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=136bbd47-7a54-493f-9158-a84d39221d6c",
+    "retrieved": "2026-12-31",
+    "quote": "Significant respiratory depression"
+   },
+   {
+    "name": "openFDA",
+    "reference": "e5005d9e-91cb-4ff8-bcf2-b5ee70cf4f3f",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e5005d9e-91cb-4ff8-bcf2-b5ee70cf4f3f",
+    "retrieved": "2026-12-31",
+    "quote": "Significant respiratory depression"
+   }
+  ],
+  "data": {
+   "kind": "condition",
+   "criterion": {
+    "condition_terms": [
+     "respiratory depression",
+     "respiratory failure"
+    ]
+   },
+   "severity": "critical",
+   "summary": "Contraindicated with significant respiratory depression."
+  }
+ },
+ {
+  "id": "contraindications:opioids:gi-obstruction",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "oxycodone",
+   "hydrocodone",
+   "tramadol"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "5a8157d3-ba20-4abf-b0d4-6ad141b31d63",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a8157d3-ba20-4abf-b0d4-6ad141b31d63",
+    "retrieved": "2026-12-31",
+    "quote": "Known or suspected gastrointestinal obstruction, including paralytic ileus"
+   },
+   {
+    "name": "openFDA",
+    "reference": "136bbd47-7a54-493f-9158-a84d39221d6c",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=136bbd47-7a54-493f-9158-a84d39221d6c",
+    "retrieved": "2026-12-31",
+    "quote": "Known or suspected gastrointestinal obstruction, including paralytic ileus"
+   },
+   {
+    "name": "openFDA",
+    "reference": "e5005d9e-91cb-4ff8-bcf2-b5ee70cf4f3f",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e5005d9e-91cb-4ff8-bcf2-b5ee70cf4f3f",
+    "retrieved": "2026-12-31",
+    "quote": "Known or suspected gastrointestinal obstruction, including paralytic ileus"
+   }
+  ],
+  "data": {
+   "kind": "condition",
+   "criterion": {
+    "condition_terms": [
+     "bowel obstruction",
+     "gastrointestinal obstruction",
+     "paralytic ileus",
+     "ileus"
+    ]
+   },
+   "severity": "critical",
+   "summary": "Contraindicated with bowel obstruction."
+  }
+ },
+ {
+  "id": "contraindications:tramadol:seizure",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "tramadol"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "e5005d9e-91cb-4ff8-bcf2-b5ee70cf4f3f",
+    "section": "warnings_and_cautions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e5005d9e-91cb-4ff8-bcf2-b5ee70cf4f3f",
+    "retrieved": "2026-12-31",
+    "quote": "Risk may increase in patients with epilepsy, a history of seizures, and in patients with a recognized risk for seizures"
+   }
+  ],
+  "data": {
+   "kind": "condition",
+   "criterion": {
+    "condition_terms": [
+     "seizure",
+     "epilepsy"
+    ]
+   },
+   "severity": "major",
+   "summary": "Lowers the seizure threshold.",
+   "review_note": "A label warning, not a contraindication."
+  }
+ },
+ {
+  "id": "contraindications:metoprolol:heart-block",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "metoprolol"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "3ecff825-34ea-4535-b935-627bf2c13d93",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3ecff825-34ea-4535-b935-627bf2c13d93",
+    "retrieved": "2026-12-31",
+    "quote": "contraindicated in severe bradycardia, second or third degree heart block, cardiogenic shock"
+   },
+   {
+    "name": "openFDA",
+    "reference": "58441cd3-6043-4bb8-adab-1b32a203bfb2",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=58441cd3-6043-4bb8-adab-1b32a203bfb2",
+    "retrieved": "2026-12-31",
+    "quote": "contraindicated in severe bradycardia, second- or third- degree heart block, cardiogenic shock, decompensated heart failure"
+   }
+  ],
+  "data": {
+   "kind": "condition",
+   "criterion": {
+    "condition_terms": [
+     "heart block",
+     "sick sinus syndrome",
+     "severe bradycardia",
+     "cardiogenic shock",
+     "decompensated heart failure"
+    ]
+   },
+   "severity": "critical",
+   "summary": "Contraindicated.",
+   "review_note": "First-degree block and a paced sick sinus are not contraindications; a plain \"heart block\" match needs a check."
+  }
+ },
+ {
+  "id": "contraindications:cyclobenzaprine:cardiac",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "cyclobenzaprine"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "17a212c9-1708-48e2-b755-3a75e92cbb59",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=17a212c9-1708-48e2-b755-3a75e92cbb59",
+    "retrieved": "2026-12-31",
+    "quote": "Acute recovery phase of myocardial infarction, and patients with arrhythmias, heart block or conduction disturbances, or congestive heart failure. Hyperthyroidism."
+   }
+  ],
+  "data": {
+   "kind": "condition",
+   "criterion": {
+    "condition_terms": [
+     "arrhythmia",
+     "atrial fibrillation",
+     "heart block",
+     "congestive heart failure",
+     "heart failure",
+     "recent myocardial infarction",
+     "hyperthyroidism"
+    ]
+   },
+   "severity": "major",
+   "summary": "Contraindicated with arrhythmia, heart failure, recent heart attack or hyperthyroidism.",
+   "review_note": "Atrial fibrillation is matched as an arrhythmia."
+  }
+ },
+ {
+  "id": "contraindications:statins:liver",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "atorvastatin",
+   "simvastatin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "a60cc18b-0631-4cf0-b021-9f52224ece65",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a60cc18b-0631-4cf0-b021-9f52224ece65",
+    "retrieved": "2026-12-31",
+    "quote": "Acute liver failure or decompensated cirrhosis"
+   },
+   {
+    "name": "openFDA",
+    "reference": "8f55d5de-5a4f-4a39-8c84-c53976dd6af9",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f55d5de-5a4f-4a39-8c84-c53976dd6af9",
+    "retrieved": "2026-12-31",
+    "quote": "Acute liver failure or decompensated cirrhosis"
+   }
+  ],
+  "data": {
+   "kind": "condition",
+   "criterion": {
+    "condition_terms": [
+     "acute liver failure",
+     "decompensated cirrhosis"
+    ]
+   },
+   "severity": "critical",
+   "summary": "Contraindicated."
+  }
+ },
+ {
+  "id": "contraindications:spironolactone:hyperkalemia",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "spironolactone"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "0fed2822-3a03-4b64-9857-c682fcd462bc",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0fed2822-3a03-4b64-9857-c682fcd462bc",
+    "retrieved": "2026-12-31",
+    "quote": "Hyperkalemia • Addison's disease"
+   }
+  ],
+  "data": {
+   "kind": "condition",
+   "criterion": {
+    "condition_terms": [
+     "hyperkalemia",
+     "addison's disease",
+     "addison"
+    ]
+   },
+   "severity": "critical",
+   "summary": "Contraindicated."
+  }
+ },
+ {
+  "id": "contraindications:ciprofloxacin:myasthenia",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "ciprofloxacin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "888dc7f9-ad9c-4c00-8d50-8ddfd9bd27c0",
+    "section": "boxed_warning",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=888dc7f9-ad9c-4c00-8d50-8ddfd9bd27c0",
+    "retrieved": "2026-12-31",
+    "quote": "Avoid CIPRO in patients with known history of myasthenia gravis"
+   }
+  ],
+  "data": {
+   "kind": "condition",
+   "criterion": {
+    "condition_terms": [
+     "myasthenia gravis"
+    ]
+   },
+   "severity": "critical",
+   "summary": "Boxed warning: can worsen muscle weakness; avoid."
+  }
+ },
+ {
+  "id": "contraindications:hydrochlorothiazide:anuria",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "hydrochlorothiazide"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "babb1b20-fe82-40ba-8e7a-0c56fe433b4a",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=babb1b20-fe82-40ba-8e7a-0c56fe433b4a",
+    "retrieved": "2026-12-31",
+    "quote": "Anuria."
+   }
+  ],
+  "data": {
+   "kind": "condition",
+   "criterion": {
+    "condition_terms": [
+     "anuria"
+    ]
+   },
+   "severity": "major",
+   "summary": "Contraindicated."
+  }
+ },
+ {
+  "id": "contraindications:furosemide:anuria",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "furosemide"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "2c9b4d8f-0770-482d-a9e6-9c616a440b1a",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2c9b4d8f-0770-482d-a9e6-9c616a440b1a",
+    "retrieved": "2026-12-31",
+    "quote": "contraindicated in patients with anuria"
+   }
+  ],
+  "data": {
+   "kind": "condition",
+   "criterion": {
+    "condition_terms": [
+     "anuria"
+    ]
+   },
+   "severity": "major",
+   "summary": "Contraindicated."
+  }
+ },
+ {
+  "id": "contraindications:levothyroxine:adrenal",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "levothyroxine"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "1e11ad30-1041-4520-10b0-8f9d30d30fcc",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1e11ad30-1041-4520-10b0-8f9d30d30fcc",
+    "retrieved": "2026-12-31",
+    "quote": "contraindicated in patients with uncorrected adrenal insufficiency"
+   }
+  ],
+  "data": {
+   "kind": "condition",
+   "criterion": {
+    "condition_terms": [
+     "adrenal insufficiency"
+    ]
+   },
+   "severity": "critical",
+   "summary": "Contraindicated until corrected."
+  }
+ },
+ {
+  "id": "contraindications:nitroglycerin:intracranial-pressure",
+  "finding_types": [
+   "contraindication"
+  ],
+  "ingredients": [
+   "nitroglycerin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "c555f8de-477f-0225-98a2-baf8945bbd63",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c555f8de-477f-0225-98a2-baf8945bbd63",
+    "retrieved": "2026-12-31",
+    "quote": "Severe anemia (4.2) • Increased intracranial pressure (4.3)"
+   }
+  ],
+  "data": {
+   "kind": "condition",
+   "criterion": {
+    "condition_terms": [
+     "increased intracranial pressure",
+     "severe anemia",
+     "circulatory failure"
+    ]
+   },
+   "severity": "critical",
+   "summary": "Contraindicated."
+  }
+ }
+]

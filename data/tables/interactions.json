@@ -1,0 +1,2041 @@
+[
+ {
+  "id": "interactions:ibuprofen+warfarin",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "ibuprofen",
+   "warfarin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "39f2664f-6c0a-4726-85d7-4227530d4a49",
+    "section": "warnings",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=39f2664f-6c0a-4726-85d7-4227530d4a49",
+    "retrieved": "2026-12-31",
+    "quote": "The effects of warfarin and NSAIDs on GI bleeding are synergistic, such that the users of both drugs together have a risk of serious GI bleeding higher than users of either drug alone."
+   },
+   {
+    "name": "openFDA",
+    "reference": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0cbce382-9c88-4f58-ae0f-532a841e8f95",
+    "retrieved": "2026-12-31",
+    "quote": "Non-steroidal Anti-Inflammatory Agents celecoxib, diclofenac, diflunisal, fenoprofen, ibuprofen"
+   }
+  ],
+  "data": {
+   "pair": [
+    "ibuprofen",
+    "warfarin"
+   ],
+   "severity": "major",
+   "effect": "Higher risk of serious bleeding.",
+   "management": "Avoid if possible; suggest a non-NSAID. If used together, monitor closely for bleeding."
+  }
+ },
+ {
+  "id": "interactions:naproxen+warfarin",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "naproxen",
+   "warfarin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "c1cb9bb9-fbae-5e5c-e053-2995a90a0d21",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c1cb9bb9-fbae-5e5c-e053-2995a90a0d21",
+    "retrieved": "2026-12-31",
+    "quote": "Naproxen and anticoagulants such as warfarin have a synergistic effect on bleeding."
+   }
+  ],
+  "data": {
+   "pair": [
+    "naproxen",
+    "warfarin"
+   ],
+   "severity": "major",
+   "effect": "Higher risk of serious bleeding.",
+   "management": "Avoid if possible; suggest a non-NSAID. If used together, monitor closely for bleeding."
+  }
+ },
+ {
+  "id": "interactions:meloxicam+warfarin",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "meloxicam",
+   "warfarin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "b603255e-1fcf-42ec-ab62-9aa321cb7ac6",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b603255e-1fcf-42ec-ab62-9aa321cb7ac6",
+    "retrieved": "2026-12-31",
+    "quote": "Meloxicam and anticoagulants such as warfarin have a synergistic effect on bleeding."
+   }
+  ],
+  "data": {
+   "pair": [
+    "meloxicam",
+    "warfarin"
+   ],
+   "severity": "major",
+   "effect": "Higher risk of serious bleeding.",
+   "management": "Avoid if possible; suggest a non-NSAID. If used together, monitor closely for bleeding."
+  }
+ },
+ {
+  "id": "interactions:aspirin+warfarin",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "aspirin",
+   "warfarin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0cbce382-9c88-4f58-ae0f-532a841e8f95",
+    "retrieved": "2026-12-31",
+    "quote": "Antiplatelet Agents aspirin, cilostazol, clopidogrel"
+   },
+   {
+    "name": "openFDA",
+    "reference": "ba106b20-32ac-df90-e053-2995a90adaef",
+    "section": "warnings",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ba106b20-32ac-df90-e053-2995a90adaef",
+    "retrieved": "2026-12-31",
+    "quote": "take a blood thinning (anticoagulant) or steroid drug"
+   }
+  ],
+  "data": {
+   "pair": [
+    "aspirin",
+    "warfarin"
+   ],
+   "severity": "major",
+   "effect": "Higher risk of serious bleeding.",
+   "management": "Confirm the prescriber intends both. If so, monitor INR and bleeding.",
+   "review_note": "Low-dose aspirin with warfarin is sometimes intended (for example, some mechanical valves)."
+  }
+ },
+ {
+  "id": "interactions:clopidogrel+warfarin",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "clopidogrel",
+   "warfarin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0cbce382-9c88-4f58-ae0f-532a841e8f95",
+    "retrieved": "2026-12-31",
+    "quote": "Antiplatelet Agents aspirin, cilostazol, clopidogrel"
+   },
+   {
+    "name": "openFDA",
+    "reference": "de8b0b67-eb25-4684-83b5-7ad785314227",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de8b0b67-eb25-4684-83b5-7ad785314227",
+    "retrieved": "2026-12-31",
+    "quote": "Nonsteroidal anti-inflammatory drugs (NSAIDs), warfarin, selective serotonin and serotonin norepinephrine reuptake inhibitors (SSRIs, SNRIs): Increases risk of bleeding."
+   }
+  ],
+  "data": {
+   "pair": [
+    "clopidogrel",
+    "warfarin"
+   ],
+   "severity": "major",
+   "effect": "Higher risk of serious bleeding.",
+   "management": "Confirm the prescriber intends both; monitor for bleeding."
+  }
+ },
+ {
+  "id": "interactions:sulfamethoxazole+warfarin",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "sulfamethoxazole",
+   "warfarin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "f0e73842-6002-43c2-97fc-0cadc1bf6346",
+    "section": "precautions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f0e73842-6002-43c2-97fc-0cadc1bf6346",
+    "retrieved": "2026-12-31",
+    "quote": "may prolong the prothrombin time in patients who are receiving the anticoagulant warfarin (a CYP2C9 substrate)"
+   },
+   {
+    "name": "openFDA",
+    "reference": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0cbce382-9c88-4f58-ae0f-532a841e8f95",
+    "retrieved": "2026-12-31",
+    "quote": "CYP2C9 amiodarone, capecitabine, cotrimoxazole, etravirine, fluconazole, fluvastatin, fluvoxamine, metronidazole"
+   }
+  ],
+  "data": {
+   "pair": [
+    "sulfamethoxazole",
+    "warfarin"
+   ],
+   "severity": "critical",
+   "effect": "Raises INR and bleeding risk.",
+   "management": "Contact the prescriber for another antibiotic, or arrange early INR checks and a warfarin adjustment.",
+   "review_note": "The label advises monitoring, not avoidance. \"Critical\" is an editorial severity: confirm."
+  }
+ },
+ {
+  "id": "interactions:metronidazole+warfarin",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "metronidazole",
+   "warfarin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "7a235c58-49af-48c2-86c9-d3a876148e6b",
+    "section": "precautions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7a235c58-49af-48c2-86c9-d3a876148e6b",
+    "retrieved": "2026-12-31",
+    "quote": "Metronidazole has been reported to potentiate the anticoagulant effect of warfarin and other oral coumarin anticoagulants, resulting in a prolongation of prothrombin time."
+   }
+  ],
+  "data": {
+   "pair": [
+    "metronidazole",
+    "warfarin"
+   ],
+   "severity": "critical",
+   "effect": "Raises INR and bleeding risk.",
+   "management": "Contact the prescriber for an alternative, or arrange early INR checks and a warfarin adjustment.",
+   "review_note": "The label advises monitoring, not avoidance. \"Critical\" is an editorial severity: confirm."
+  }
+ },
+ {
+  "id": "interactions:fluconazole+warfarin",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "fluconazole",
+   "warfarin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "f694c617-3383-416c-91b6-b94fda371204",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f694c617-3383-416c-91b6-b94fda371204",
+    "retrieved": "2026-12-31",
+    "quote": "in association with increases in prothrombin time in patients receiving fluconazole concurrently with warfarin"
+   },
+   {
+    "name": "openFDA",
+    "reference": "f694c617-3383-416c-91b6-b94fda371204",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f694c617-3383-416c-91b6-b94fda371204",
+    "retrieved": "2026-12-31",
+    "quote": "Dose adjustment of warfarin may be necessary."
+   }
+  ],
+  "data": {
+   "pair": [
+    "fluconazole",
+    "warfarin"
+   ],
+   "severity": "critical",
+   "effect": "Raises INR and bleeding risk.",
+   "management": "Contact the prescriber for an alternative, or arrange early INR checks and a warfarin adjustment.",
+   "review_note": "\"Critical\" is an editorial severity: confirm, especially for a single 150 mg dose."
+  }
+ },
+ {
+  "id": "interactions:clarithromycin+warfarin",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "clarithromycin",
+   "warfarin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "4d42821d-ce7a-7d64-e063-6294a90a0875",
+    "section": "warnings_and_cautions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4d42821d-ce7a-7d64-e063-6294a90a0875",
+    "retrieved": "2026-12-31",
+    "quote": "There is a risk of serious hemorrhage and significant elevations in INR and prothrombin time when clarithromycin is co-administered with warfarin."
+   }
+  ],
+  "data": {
+   "pair": [
+    "clarithromycin",
+    "warfarin"
+   ],
+   "severity": "major",
+   "effect": "Raises INR; serious bleeding has been reported.",
+   "management": "Consider another antibiotic or monitor INR closely."
+  }
+ },
+ {
+  "id": "interactions:ciprofloxacin+warfarin",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "ciprofloxacin",
+   "warfarin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "888dc7f9-ad9c-4c00-8d50-8ddfd9bd27c0",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=888dc7f9-ad9c-4c00-8d50-8ddfd9bd27c0",
+    "retrieved": "2026-12-31",
+    "quote": "Monitor prothrombin time and INR frequently during and shortly after co-administration of CIPRO with an oral anti-coagulant (for example, warfarin)."
+   }
+  ],
+  "data": {
+   "pair": [
+    "ciprofloxacin",
+    "warfarin"
+   ],
+   "severity": "major",
+   "effect": "Enhances the anticoagulant effect.",
+   "management": "Monitor INR during and shortly after the course."
+  }
+ },
+ {
+  "id": "interactions:apixaban+ibuprofen",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "apixaban",
+   "ibuprofen"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "e9481622-7cc6-418a-acb6-c5450daae9b0",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0",
+    "retrieved": "2026-12-31",
+    "quote": "Coadministration of antiplatelet agents, fibrinolytics, heparin, aspirin, and chronic NSAID use increases the risk of bleeding."
+   }
+  ],
+  "data": {
+   "pair": [
+    "apixaban",
+    "ibuprofen"
+   ],
+   "severity": "major",
+   "effect": "Higher risk of serious bleeding.",
+   "management": "Avoid if possible; suggest a non-NSAID. If used together, monitor closely for bleeding.",
+   "review_note": "The apixaban label names NSAIDs as a class; ibuprofen is an NSAID by RxClass."
+  }
+ },
+ {
+  "id": "interactions:apixaban+naproxen",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "apixaban",
+   "naproxen"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "e9481622-7cc6-418a-acb6-c5450daae9b0",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0",
+    "retrieved": "2026-12-31",
+    "quote": "Coadministration of antiplatelet agents, fibrinolytics, heparin, aspirin, and chronic NSAID use increases the risk of bleeding."
+   }
+  ],
+  "data": {
+   "pair": [
+    "apixaban",
+    "naproxen"
+   ],
+   "severity": "major",
+   "effect": "Higher risk of serious bleeding.",
+   "management": "Avoid if possible; suggest a non-NSAID. If used together, monitor closely for bleeding.",
+   "review_note": "The apixaban label names NSAIDs as a class; naproxen is an NSAID by RxClass."
+  }
+ },
+ {
+  "id": "interactions:apixaban+meloxicam",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "apixaban",
+   "meloxicam"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "e9481622-7cc6-418a-acb6-c5450daae9b0",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0",
+    "retrieved": "2026-12-31",
+    "quote": "Coadministration of antiplatelet agents, fibrinolytics, heparin, aspirin, and chronic NSAID use increases the risk of bleeding."
+   }
+  ],
+  "data": {
+   "pair": [
+    "apixaban",
+    "meloxicam"
+   ],
+   "severity": "major",
+   "effect": "Higher risk of serious bleeding.",
+   "management": "Avoid if possible; suggest a non-NSAID. If used together, monitor closely for bleeding.",
+   "review_note": "The apixaban label names NSAIDs as a class; meloxicam is an NSAID by RxClass."
+  }
+ },
+ {
+  "id": "interactions:apixaban+aspirin",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "apixaban",
+   "aspirin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "e9481622-7cc6-418a-acb6-c5450daae9b0",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0",
+    "retrieved": "2026-12-31",
+    "quote": "Coadministration of antiplatelet agents, fibrinolytics, heparin, aspirin, and chronic NSAID use increases the risk of bleeding."
+   }
+  ],
+  "data": {
+   "pair": [
+    "apixaban",
+    "aspirin"
+   ],
+   "severity": "major",
+   "effect": "Higher risk of serious bleeding.",
+   "management": "Confirm the prescriber intends both; monitor for bleeding."
+  }
+ },
+ {
+  "id": "interactions:apixaban+warfarin",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "apixaban",
+   "warfarin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "e9481622-7cc6-418a-acb6-c5450daae9b0",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0",
+    "retrieved": "2026-12-31",
+    "quote": "Warfarin should be discontinued and ELIQUIS started when the international normalized ratio (INR) is below 2.0."
+   },
+   {
+    "name": "openFDA",
+    "reference": "e9481622-7cc6-418a-acb6-c5450daae9b0",
+    "section": "warnings_and_cautions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0",
+    "retrieved": "2026-12-31",
+    "quote": "These include aspirin and other antiplatelet agents, other anticoagulants, heparin, thrombolytic agents"
+   }
+  ],
+  "data": {
+   "pair": [
+    "apixaban",
+    "warfarin"
+   ],
+   "severity": "critical",
+   "effect": "Two anticoagulants together: high bleeding risk.",
+   "management": "Do not dispense together unless a documented, time-limited switch is under way."
+  }
+ },
+ {
+  "id": "interactions:nitroglycerin+sildenafil",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "nitroglycerin",
+   "sildenafil"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "d905dc8d-917f-4ea3-a4ee-a1ecf6967d4e",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d905dc8d-917f-4ea3-a4ee-a1ecf6967d4e",
+    "retrieved": "2026-12-31",
+    "quote": "its administration to patients who are using nitric oxide donors such as organic nitrates or organic nitrites in any form either regularly and/or intermittently is therefore contraindicated"
+   },
+   {
+    "name": "openFDA",
+    "reference": "c555f8de-477f-0225-98a2-baf8945bbd63",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c555f8de-477f-0225-98a2-baf8945bbd63",
+    "retrieved": "2026-12-31",
+    "quote": "Do not use nitroglycerin in patients who are taking PDE-5 Inhibitors, such as avanafil, sildenafil, tadalafil, vardenafil hydrochloride."
+   }
+  ],
+  "data": {
+   "pair": [
+    "nitroglycerin",
+    "sildenafil"
+   ],
+   "severity": "critical",
+   "effect": "Severe low blood pressure; can be fatal.",
+   "management": "Contraindicated. Do not dispense; contact the prescriber."
+  }
+ },
+ {
+  "id": "interactions:clarithromycin+simvastatin",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "clarithromycin",
+   "simvastatin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "4d42821d-ce7a-7d64-e063-6294a90a0875",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4d42821d-ce7a-7d64-e063-6294a90a0875",
+    "retrieved": "2026-12-31",
+    "quote": "statins) that are extensively metabolized by CYP3A4 (lovastatin or simvastatin) is contraindicated, due to the increased risk of myopathy, including rhabdomyolysis"
+   },
+   {
+    "name": "openFDA",
+    "reference": "8f55d5de-5a4f-4a39-8c84-c53976dd6af9",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f55d5de-5a4f-4a39-8c84-c53976dd6af9",
+    "retrieved": "2026-12-31",
+    "quote": "select macrolide antibiotics (e.g., erythromycin and clarithromycin)"
+   }
+  ],
+  "data": {
+   "pair": [
+    "clarithromycin",
+    "simvastatin"
+   ],
+   "severity": "critical",
+   "effect": "Greatly raises simvastatin levels: muscle breakdown (rhabdomyolysis).",
+   "management": "Contraindicated. Ask for another antibiotic, or hold simvastatin for the course."
+  }
+ },
+ {
+  "id": "interactions:atorvastatin+clarithromycin",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "atorvastatin",
+   "clarithromycin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "a60cc18b-0631-4cf0-b021-9f52224ece65",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a60cc18b-0631-4cf0-b021-9f52224ece65",
+    "retrieved": "2026-12-31",
+    "quote": "In patients taking clarithromycin or itraconazole, do not exceed LIPITOR 20 mg"
+   }
+  ],
+  "data": {
+   "pair": [
+    "atorvastatin",
+    "clarithromycin"
+   ],
+   "severity": "major",
+   "effect": "Raises atorvastatin levels: muscle toxicity.",
+   "management": "Do not exceed atorvastatin 20 mg a day during the course."
+  }
+ },
+ {
+  "id": "interactions:amlodipine+simvastatin",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "amlodipine",
+   "simvastatin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "8f55d5de-5a4f-4a39-8c84-c53976dd6af9",
+    "section": "dosage_and_administration",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f55d5de-5a4f-4a39-8c84-c53976dd6af9",
+    "retrieved": "2026-12-31",
+    "quote": "Patients taking Amiodarone, Amlodipine, or Ranolazine Do not exceed ZOCOR 20 mg once daily."
+   },
+   {
+    "name": "openFDA",
+    "reference": "7367289c-b0b0-466a-83e2-558e2985c29f",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7367289c-b0b0-466a-83e2-558e2985c29f",
+    "retrieved": "2026-12-31",
+    "quote": "Co-administration of simvastatin with amlodipine increases the systemic exposure of simvastatin."
+   }
+  ],
+  "data": {
+   "pair": [
+    "amlodipine",
+    "simvastatin"
+   ],
+   "severity": "major",
+   "effect": "Raises simvastatin levels: muscle toxicity.",
+   "management": "Do not exceed simvastatin 20 mg a day.",
+   "review_note": "Matters only when simvastatin is above 20 mg a day; the pair lookup does not see the dose."
+  }
+ },
+ {
+  "id": "interactions:fluconazole+simvastatin",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "fluconazole",
+   "simvastatin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "f694c617-3383-416c-91b6-b94fda371204",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f694c617-3383-416c-91b6-b94fda371204",
+    "retrieved": "2026-12-31",
+    "quote": "The risk of myopathy and rhabdomyolysis increases when fluconazole is coadministered with HMG-CoA reductase inhibitors metabolized through CYP3A4, such as atorvastatin and simvastatin"
+   }
+  ],
+  "data": {
+   "pair": [
+    "fluconazole",
+    "simvastatin"
+   ],
+   "severity": "major",
+   "effect": "Raises statin levels: muscle toxicity.",
+   "management": "Consider a lower statin dose or holding it; watch for muscle symptoms."
+  }
+ },
+ {
+  "id": "interactions:atorvastatin+fluconazole",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "atorvastatin",
+   "fluconazole"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "f694c617-3383-416c-91b6-b94fda371204",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f694c617-3383-416c-91b6-b94fda371204",
+    "retrieved": "2026-12-31",
+    "quote": "The risk of myopathy and rhabdomyolysis increases when fluconazole is coadministered with HMG-CoA reductase inhibitors metabolized through CYP3A4, such as atorvastatin and simvastatin"
+   }
+  ],
+  "data": {
+   "pair": [
+    "atorvastatin",
+    "fluconazole"
+   ],
+   "severity": "major",
+   "effect": "Raises statin levels: muscle toxicity.",
+   "management": "Consider a lower statin dose or holding it; watch for muscle symptoms."
+  }
+ },
+ {
+  "id": "interactions:lisinopril+spironolactone",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "lisinopril",
+   "spironolactone"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "838c2d78-d2d8-4981-9ec9-e50ef9e1a5d8",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=838c2d78-d2d8-4981-9ec9-e50ef9e1a5d8",
+    "retrieved": "2026-12-31",
+    "quote": "Potassium-sparing diuretics (spironolactone, amiloride, triamterene, and others) can increase the risk of hyperkalemia."
+   }
+  ],
+  "data": {
+   "pair": [
+    "lisinopril",
+    "spironolactone"
+   ],
+   "severity": "major",
+   "effect": "High potassium, which can be life-threatening.",
+   "management": "Check potassium and kidney function; confirm the prescriber is monitoring.",
+   "review_note": "Commonly prescribed together on purpose in heart failure."
+  }
+ },
+ {
+  "id": "interactions:losartan+spironolactone",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "losartan",
+   "spironolactone"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "9949448f-c3b9-44ee-94ed-c1aca8c90f39",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9949448f-c3b9-44ee-94ed-c1aca8c90f39",
+    "retrieved": "2026-12-31",
+    "quote": "Coadministration of losartan with other drugs that raise serum potassium levels may result in hyperkalemia."
+   },
+   {
+    "name": "openFDA",
+    "reference": "0fed2822-3a03-4b64-9857-c682fcd462bc",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0fed2822-3a03-4b64-9857-c682fcd462bc",
+    "retrieved": "2026-12-31",
+    "quote": "Examples of drugs that can increase potassium include: • ACE inhibitors • angiotensin receptor blockers"
+   }
+  ],
+  "data": {
+   "pair": [
+    "losartan",
+    "spironolactone"
+   ],
+   "severity": "major",
+   "effect": "High potassium, which can be life-threatening.",
+   "management": "Check potassium and kidney function; confirm the prescriber is monitoring.",
+   "review_note": "Commonly prescribed together on purpose in heart failure."
+  }
+ },
+ {
+  "id": "interactions:lisinopril+losartan",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "lisinopril",
+   "losartan"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "838c2d78-d2d8-4981-9ec9-e50ef9e1a5d8",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=838c2d78-d2d8-4981-9ec9-e50ef9e1a5d8",
+    "retrieved": "2026-12-31",
+    "quote": "Dual blockade of the RAS with angiotensin receptor blockers, ACE inhibitors, or aliskiren is associated with increased risks of hypotension, hyperkalemia, and changes in renal function"
+   }
+  ],
+  "data": {
+   "pair": [
+    "lisinopril",
+    "losartan"
+   ],
+   "severity": "major",
+   "effect": "Low blood pressure, high potassium and kidney injury.",
+   "management": "Avoid the combination; contact the prescriber."
+  }
+ },
+ {
+  "id": "interactions:spironolactone+trimethoprim",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "spironolactone",
+   "trimethoprim"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "0fed2822-3a03-4b64-9857-c682fcd462bc",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0fed2822-3a03-4b64-9857-c682fcd462bc",
+    "retrieved": "2026-12-31",
+    "quote": "angiotensin receptor blockers • non-steroidal anti-inflammatory drugs (NSAIDs) • heparin and low molecular weight heparin • trimethoprim"
+   },
+   {
+    "name": "openFDA",
+    "reference": "f0e73842-6002-43c2-97fc-0cadc1bf6346",
+    "section": "precautions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f0e73842-6002-43c2-97fc-0cadc1bf6346",
+    "retrieved": "2026-12-31",
+    "quote": "Even treatment with recommended doses may cause hyperkalemia when trimethoprim is administered to patients with underlying disorders of potassium metabolism, with renal insufficiency, or if drugs known to induce hyperkalemia are given concomitantly."
+   }
+  ],
+  "data": {
+   "pair": [
+    "spironolactone",
+    "trimethoprim"
+   ],
+   "severity": "critical",
+   "effect": "High potassium, which can be life-threatening.",
+   "management": "Ask for another antibiotic, or arrange potassium monitoring.",
+   "review_note": "\"Critical\" is an editorial severity: confirm."
+  }
+ },
+ {
+  "id": "interactions:lisinopril+trimethoprim",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "lisinopril",
+   "trimethoprim"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "f0e73842-6002-43c2-97fc-0cadc1bf6346",
+    "section": "precautions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f0e73842-6002-43c2-97fc-0cadc1bf6346",
+    "retrieved": "2026-12-31",
+    "quote": "Angiotensin Converting Enzyme Inhibitors Avoid concurrent use In the literature, three cases of hyperkalemia in elderly patients have been reported"
+   }
+  ],
+  "data": {
+   "pair": [
+    "lisinopril",
+    "trimethoprim"
+   ],
+   "severity": "major",
+   "effect": "High potassium, which can be life-threatening.",
+   "management": "The label says avoid; ask for another antibiotic, or arrange potassium monitoring."
+  }
+ },
+ {
+  "id": "interactions:methotrexate+sulfamethoxazole",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "methotrexate",
+   "sulfamethoxazole"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "f0e73842-6002-43c2-97fc-0cadc1bf6346",
+    "section": "precautions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f0e73842-6002-43c2-97fc-0cadc1bf6346",
+    "retrieved": "2026-12-31",
+    "quote": "Methotrexate Avoid concurrent use Sulfonamides can also displace methotrexate from plasma protein binding sites and can compete with the renal transport of methotrexate, thus increasing free methotrexate concentrations."
+   }
+  ],
+  "data": {
+   "pair": [
+    "methotrexate",
+    "sulfamethoxazole"
+   ],
+   "severity": "critical",
+   "effect": "Methotrexate toxicity: bone marrow suppression, kidney injury. Can be fatal.",
+   "management": "Do not dispense together; ask for another antibiotic."
+  }
+ },
+ {
+  "id": "interactions:ibuprofen+methotrexate",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "ibuprofen",
+   "methotrexate"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "39f2664f-6c0a-4726-85d7-4227530d4a49",
+    "section": "warnings",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=39f2664f-6c0a-4726-85d7-4227530d4a49",
+    "retrieved": "2026-12-31",
+    "quote": "This may indicate that they could enhance the toxicity of methotrexate."
+   }
+  ],
+  "data": {
+   "pair": [
+    "ibuprofen",
+    "methotrexate"
+   ],
+   "severity": "major",
+   "effect": "Methotrexate toxicity: bone marrow suppression, kidney injury.",
+   "management": "Confirm the prescriber intends both; monitor blood counts and kidney function.",
+   "review_note": "Often used together under supervision in rheumatoid arthritis at low weekly doses."
+  }
+ },
+ {
+  "id": "interactions:methotrexate+naproxen",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "methotrexate",
+   "naproxen"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "c1cb9bb9-fbae-5e5c-e053-2995a90a0d21",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c1cb9bb9-fbae-5e5c-e053-2995a90a0d21",
+    "retrieved": "2026-12-31",
+    "quote": "Concomitant use of NSAIDs and methotrexate may increase the risk for methotrexate toxicity (e.g., neutropenia, thrombocytopenia, renal dysfunction)."
+   }
+  ],
+  "data": {
+   "pair": [
+    "methotrexate",
+    "naproxen"
+   ],
+   "severity": "major",
+   "effect": "Methotrexate toxicity: bone marrow suppression, kidney injury.",
+   "management": "Confirm the prescriber intends both; monitor blood counts and kidney function.",
+   "review_note": "Often used together under supervision in rheumatoid arthritis at low weekly doses."
+  }
+ },
+ {
+  "id": "interactions:meloxicam+methotrexate",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "meloxicam",
+   "methotrexate"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "b603255e-1fcf-42ec-ab62-9aa321cb7ac6",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b603255e-1fcf-42ec-ab62-9aa321cb7ac6",
+    "retrieved": "2026-12-31",
+    "quote": "Concomitant use of NSAIDs and methotrexate may increase the risk for methotrexate toxicity (e.g., neutropenia, thrombocytopenia, renal dysfunction)."
+   }
+  ],
+  "data": {
+   "pair": [
+    "meloxicam",
+    "methotrexate"
+   ],
+   "severity": "major",
+   "effect": "Methotrexate toxicity: bone marrow suppression, kidney injury.",
+   "management": "Confirm the prescriber intends both; monitor blood counts and kidney function.",
+   "review_note": "Often used together under supervision in rheumatoid arthritis at low weekly doses."
+  }
+ },
+ {
+  "id": "interactions:amoxicillin+methotrexate",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "amoxicillin",
+   "methotrexate"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "9b34b1d8-d125-41a2-9f6f-3fab67b573bd",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9b34b1d8-d125-41a2-9f6f-3fab67b573bd",
+    "retrieved": "2026-12-31",
+    "quote": "Oral or intravenous penicillin or sulfonamide antibiotics"
+   }
+  ],
+  "data": {
+   "pair": [
+    "amoxicillin",
+    "methotrexate"
+   ],
+   "severity": "major",
+   "effect": "May raise methotrexate levels.",
+   "management": "Monitor closely for methotrexate toxicity.",
+   "review_note": "The label names penicillins as a class. Clinical weight at low weekly doses is debated."
+  }
+ },
+ {
+  "id": "interactions:methotrexate+omeprazole",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "methotrexate",
+   "omeprazole"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "4b1a6f05-ae3e-4f29-bc2d-8e9f51e5fe3e",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4b1a6f05-ae3e-4f29-bc2d-8e9f51e5fe3e",
+    "retrieved": "2026-12-31",
+    "quote": "Concomitant use of omeprazole with methotrexate (primarily at high dose) may elevate and prolong serum concentrations of methotrexate"
+   }
+  ],
+  "data": {
+   "pair": [
+    "methotrexate",
+    "omeprazole"
+   ],
+   "severity": "major",
+   "effect": "May raise methotrexate levels.",
+   "management": "Mainly a concern at high dose; consider pausing omeprazole.",
+   "review_note": "Primarily a high-dose methotrexate problem."
+  }
+ },
+ {
+  "id": "interactions:ibuprofen+lithium",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "ibuprofen",
+   "lithium"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "39f2664f-6c0a-4726-85d7-4227530d4a49",
+    "section": "warnings",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=39f2664f-6c0a-4726-85d7-4227530d4a49",
+    "retrieved": "2026-12-31",
+    "quote": "Ibuprofen produced an elevation of plasma lithium levels and a reduction in renal lithium clearance"
+   }
+  ],
+  "data": {
+   "pair": [
+    "ibuprofen",
+    "lithium"
+   ],
+   "severity": "major",
+   "effect": "Raises lithium levels: lithium toxicity.",
+   "management": "Contact the prescriber; check a lithium level and adjust the dose if both are needed."
+  }
+ },
+ {
+  "id": "interactions:lithium+naproxen",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "lithium",
+   "naproxen"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "c1cb9bb9-fbae-5e5c-e053-2995a90a0d21",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c1cb9bb9-fbae-5e5c-e053-2995a90a0d21",
+    "retrieved": "2026-12-31",
+    "quote": "NSAIDs have produced elevations in plasma lithium levels and reductions in renal lithium clearance"
+   }
+  ],
+  "data": {
+   "pair": [
+    "lithium",
+    "naproxen"
+   ],
+   "severity": "major",
+   "effect": "Raises lithium levels: lithium toxicity.",
+   "management": "Contact the prescriber; check a lithium level and adjust the dose if both are needed."
+  }
+ },
+ {
+  "id": "interactions:lithium+meloxicam",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "lithium",
+   "meloxicam"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "b603255e-1fcf-42ec-ab62-9aa321cb7ac6",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b603255e-1fcf-42ec-ab62-9aa321cb7ac6",
+    "retrieved": "2026-12-31",
+    "quote": "NSAIDs have produced elevations in plasma lithium levels and reductions in renal lithium clearance"
+   }
+  ],
+  "data": {
+   "pair": [
+    "lithium",
+    "meloxicam"
+   ],
+   "severity": "major",
+   "effect": "Raises lithium levels: lithium toxicity.",
+   "management": "Contact the prescriber; check a lithium level and adjust the dose if both are needed."
+  }
+ },
+ {
+  "id": "interactions:lisinopril+lithium",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "lisinopril",
+   "lithium"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "b839ff4b-f62d-41ab-a823-550a756d58ec",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b839ff4b-f62d-41ab-a823-550a756d58ec",
+    "retrieved": "2026-12-31",
+    "quote": "Renin-Angiotensin System Antagonists Clinical Impact: Concomitant use increase steady-state serum lithium concentrations."
+   }
+  ],
+  "data": {
+   "pair": [
+    "lisinopril",
+    "lithium"
+   ],
+   "severity": "major",
+   "effect": "Raises lithium levels: lithium toxicity.",
+   "management": "Contact the prescriber; check a lithium level and adjust the dose if both are needed."
+  }
+ },
+ {
+  "id": "interactions:lithium+losartan",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "lithium",
+   "losartan"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "b839ff4b-f62d-41ab-a823-550a756d58ec",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b839ff4b-f62d-41ab-a823-550a756d58ec",
+    "retrieved": "2026-12-31",
+    "quote": "Renin-Angiotensin System Antagonists Clinical Impact: Concomitant use increase steady-state serum lithium concentrations."
+   }
+  ],
+  "data": {
+   "pair": [
+    "lithium",
+    "losartan"
+   ],
+   "severity": "major",
+   "effect": "Raises lithium levels: lithium toxicity.",
+   "management": "Contact the prescriber; check a lithium level and adjust the dose if both are needed."
+  }
+ },
+ {
+  "id": "interactions:hydrochlorothiazide+lithium",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "hydrochlorothiazide",
+   "lithium"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "babb1b20-fe82-40ba-8e7a-0c56fe433b4a",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=babb1b20-fe82-40ba-8e7a-0c56fe433b4a",
+    "retrieved": "2026-12-31",
+    "quote": "Diuretic agents reduce the renal clearance of lithium and add a high risk of lithium toxicity."
+   }
+  ],
+  "data": {
+   "pair": [
+    "hydrochlorothiazide",
+    "lithium"
+   ],
+   "severity": "major",
+   "effect": "Raises lithium levels: lithium toxicity.",
+   "management": "Contact the prescriber; check a lithium level and adjust the dose if both are needed."
+  }
+ },
+ {
+  "id": "interactions:furosemide+lithium",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "furosemide",
+   "lithium"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "2c9b4d8f-0770-482d-a9e6-9c616a440b1a",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2c9b4d8f-0770-482d-a9e6-9c616a440b1a",
+    "retrieved": "2026-12-31",
+    "quote": "Lithium generally should not be given with diuretics because they reduce lithium’s renal clearance and add a high risk of lithium toxicity."
+   }
+  ],
+  "data": {
+   "pair": [
+    "furosemide",
+    "lithium"
+   ],
+   "severity": "major",
+   "effect": "Raises lithium levels: lithium toxicity.",
+   "management": "Contact the prescriber; check a lithium level and adjust the dose if both are needed."
+  }
+ },
+ {
+  "id": "interactions:alprazolam+oxycodone",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "alprazolam",
+   "oxycodone"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "5a8157d3-ba20-4abf-b0d4-6ad141b31d63",
+    "section": "boxed_warning",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a8157d3-ba20-4abf-b0d4-6ad141b31d63",
+    "retrieved": "2026-12-31",
+    "quote": "Concomitant use of opioids with benzodiazepines or other central nervous system (CNS) depressants, including alcohol, may result in profound sedation, respiratory depression, coma, and death."
+   },
+   {
+    "name": "openFDA",
+    "reference": "bb5cf72e-3a41-41a8-9a38-80f974eca33f",
+    "section": "boxed_warning",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb5cf72e-3a41-41a8-9a38-80f974eca33f",
+    "retrieved": "2026-12-31",
+    "quote": "Concomitant use of benzodiazepines and opioids may result in profound sedation, respiratory depression, coma, and death."
+   }
+  ],
+  "data": {
+   "pair": [
+    "alprazolam",
+    "oxycodone"
+   ],
+   "severity": "critical",
+   "effect": "Profound sedation, slowed breathing, coma and death.",
+   "management": "Boxed warning. Contact the prescriber; reserve for patients with no alternative, at the lowest dose, and consider naloxone."
+  }
+ },
+ {
+  "id": "interactions:oxycodone+zolpidem",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "oxycodone",
+   "zolpidem"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "747949c5-2c91-4909-8a07-71b6826f8e97",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=747949c5-2c91-4909-8a07-71b6826f8e97",
+    "retrieved": "2026-12-31",
+    "quote": "The concomitant use of AMBIEN with opioids may increase the risk of respiratory depression."
+   },
+   {
+    "name": "openFDA",
+    "reference": "5a8157d3-ba20-4abf-b0d4-6ad141b31d63",
+    "section": "boxed_warning",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a8157d3-ba20-4abf-b0d4-6ad141b31d63",
+    "retrieved": "2026-12-31",
+    "quote": "Concomitant use of opioids with benzodiazepines or other central nervous system (CNS) depressants, including alcohol, may result in profound sedation, respiratory depression, coma, and death."
+   }
+  ],
+  "data": {
+   "pair": [
+    "oxycodone",
+    "zolpidem"
+   ],
+   "severity": "major",
+   "effect": "Profound sedation, slowed breathing, coma and death.",
+   "management": "Confirm the prescriber intends both; lowest doses; consider naloxone.",
+   "review_note": "The opioid boxed warning covers all CNS depressants, so \"critical\" is also defensible."
+  }
+ },
+ {
+  "id": "interactions:alprazolam+hydrocodone",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "alprazolam",
+   "hydrocodone"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "136bbd47-7a54-493f-9158-a84d39221d6c",
+    "section": "boxed_warning",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=136bbd47-7a54-493f-9158-a84d39221d6c",
+    "retrieved": "2026-12-31",
+    "quote": "Concomitant use of opioids with benzodiazepines or other central nervous system (CNS) depressants, including alcohol, may result in profound sedation, respiratory depression, coma, and death."
+   },
+   {
+    "name": "openFDA",
+    "reference": "bb5cf72e-3a41-41a8-9a38-80f974eca33f",
+    "section": "boxed_warning",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb5cf72e-3a41-41a8-9a38-80f974eca33f",
+    "retrieved": "2026-12-31",
+    "quote": "Concomitant use of benzodiazepines and opioids may result in profound sedation, respiratory depression, coma, and death."
+   }
+  ],
+  "data": {
+   "pair": [
+    "alprazolam",
+    "hydrocodone"
+   ],
+   "severity": "critical",
+   "effect": "Profound sedation, slowed breathing, coma and death.",
+   "management": "Boxed warning. Contact the prescriber; reserve for patients with no alternative, at the lowest dose, and consider naloxone."
+  }
+ },
+ {
+  "id": "interactions:hydrocodone+zolpidem",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "hydrocodone",
+   "zolpidem"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "747949c5-2c91-4909-8a07-71b6826f8e97",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=747949c5-2c91-4909-8a07-71b6826f8e97",
+    "retrieved": "2026-12-31",
+    "quote": "The concomitant use of AMBIEN with opioids may increase the risk of respiratory depression."
+   },
+   {
+    "name": "openFDA",
+    "reference": "136bbd47-7a54-493f-9158-a84d39221d6c",
+    "section": "boxed_warning",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=136bbd47-7a54-493f-9158-a84d39221d6c",
+    "retrieved": "2026-12-31",
+    "quote": "Concomitant use of opioids with benzodiazepines or other central nervous system (CNS) depressants, including alcohol, may result in profound sedation, respiratory depression, coma, and death."
+   }
+  ],
+  "data": {
+   "pair": [
+    "hydrocodone",
+    "zolpidem"
+   ],
+   "severity": "major",
+   "effect": "Profound sedation, slowed breathing, coma and death.",
+   "management": "Confirm the prescriber intends both; lowest doses; consider naloxone.",
+   "review_note": "The opioid boxed warning covers all CNS depressants, so \"critical\" is also defensible."
+  }
+ },
+ {
+  "id": "interactions:alprazolam+tramadol",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "alprazolam",
+   "tramadol"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "e5005d9e-91cb-4ff8-bcf2-b5ee70cf4f3f",
+    "section": "boxed_warning",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e5005d9e-91cb-4ff8-bcf2-b5ee70cf4f3f",
+    "retrieved": "2026-12-31",
+    "quote": "Concomitant use of opioids with benzodiazepines or other central nervous system (CNS) depressants, including alcohol, may result in profound sedation, respiratory depression, coma, and death."
+   },
+   {
+    "name": "openFDA",
+    "reference": "bb5cf72e-3a41-41a8-9a38-80f974eca33f",
+    "section": "boxed_warning",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb5cf72e-3a41-41a8-9a38-80f974eca33f",
+    "retrieved": "2026-12-31",
+    "quote": "Concomitant use of benzodiazepines and opioids may result in profound sedation, respiratory depression, coma, and death."
+   }
+  ],
+  "data": {
+   "pair": [
+    "alprazolam",
+    "tramadol"
+   ],
+   "severity": "critical",
+   "effect": "Profound sedation, slowed breathing, coma and death.",
+   "management": "Boxed warning. Contact the prescriber; reserve for patients with no alternative, at the lowest dose, and consider naloxone."
+  }
+ },
+ {
+  "id": "interactions:tramadol+zolpidem",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "tramadol",
+   "zolpidem"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "747949c5-2c91-4909-8a07-71b6826f8e97",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=747949c5-2c91-4909-8a07-71b6826f8e97",
+    "retrieved": "2026-12-31",
+    "quote": "The concomitant use of AMBIEN with opioids may increase the risk of respiratory depression."
+   },
+   {
+    "name": "openFDA",
+    "reference": "e5005d9e-91cb-4ff8-bcf2-b5ee70cf4f3f",
+    "section": "boxed_warning",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e5005d9e-91cb-4ff8-bcf2-b5ee70cf4f3f",
+    "retrieved": "2026-12-31",
+    "quote": "Concomitant use of opioids with benzodiazepines or other central nervous system (CNS) depressants, including alcohol, may result in profound sedation, respiratory depression, coma, and death."
+   }
+  ],
+  "data": {
+   "pair": [
+    "tramadol",
+    "zolpidem"
+   ],
+   "severity": "major",
+   "effect": "Profound sedation, slowed breathing, coma and death.",
+   "management": "Confirm the prescriber intends both; lowest doses; consider naloxone.",
+   "review_note": "The opioid boxed warning covers all CNS depressants, so \"critical\" is also defensible."
+  }
+ },
+ {
+  "id": "interactions:gabapentin+oxycodone",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "gabapentin",
+   "oxycodone"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "97935fd9-1d4a-43b6-a5d9-de994591187b",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=97935fd9-1d4a-43b6-a5d9-de994591187b",
+    "retrieved": "2026-12-31",
+    "quote": "Respiratory depression and sedation, sometimes resulting in death, have been reported following coadministration of gabapentin with opioids (e.g., morphine, hydrocodone, oxycodone, buprenorphine)"
+   }
+  ],
+  "data": {
+   "pair": [
+    "gabapentin",
+    "oxycodone"
+   ],
+   "severity": "major",
+   "effect": "Sedation and slowed breathing, sometimes fatal.",
+   "management": "Start low, monitor sedation, consider naloxone; highest risk in older adults and lung disease."
+  }
+ },
+ {
+  "id": "interactions:gabapentin+hydrocodone",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "gabapentin",
+   "hydrocodone"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "97935fd9-1d4a-43b6-a5d9-de994591187b",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=97935fd9-1d4a-43b6-a5d9-de994591187b",
+    "retrieved": "2026-12-31",
+    "quote": "Respiratory depression and sedation, sometimes resulting in death, have been reported following coadministration of gabapentin with opioids (e.g., morphine, hydrocodone, oxycodone, buprenorphine)"
+   }
+  ],
+  "data": {
+   "pair": [
+    "gabapentin",
+    "hydrocodone"
+   ],
+   "severity": "major",
+   "effect": "Sedation and slowed breathing, sometimes fatal.",
+   "management": "Start low, monitor sedation, consider naloxone; highest risk in older adults and lung disease."
+  }
+ },
+ {
+  "id": "interactions:clarithromycin+oxycodone",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "clarithromycin",
+   "oxycodone"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "5a8157d3-ba20-4abf-b0d4-6ad141b31d63",
+    "section": "boxed_warning",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a8157d3-ba20-4abf-b0d4-6ad141b31d63",
+    "retrieved": "2026-12-31",
+    "quote": "which could increase or prolong adverse reactions and may cause potentially fatal respiratory depression"
+   },
+   {
+    "name": "openFDA",
+    "reference": "4d42821d-ce7a-7d64-e063-6294a90a0875",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4d42821d-ce7a-7d64-e063-6294a90a0875",
+    "retrieved": "2026-12-31",
+    "quote": "Co-administration of clarithromycin is known to inhibit CYP3A"
+   }
+  ],
+  "data": {
+   "pair": [
+    "clarithromycin",
+    "oxycodone"
+   ],
+   "severity": "major",
+   "effect": "Raises opioid levels: slowed breathing.",
+   "management": "Ask for another antibiotic, or lower the opioid dose and monitor.",
+   "review_note": "The opioid label warns about CYP3A4 inhibitors as a class; clarithromycin is linked through its own label."
+  }
+ },
+ {
+  "id": "interactions:clarithromycin+hydrocodone",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "clarithromycin",
+   "hydrocodone"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "136bbd47-7a54-493f-9158-a84d39221d6c",
+    "section": "boxed_warning",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=136bbd47-7a54-493f-9158-a84d39221d6c",
+    "retrieved": "2026-12-31",
+    "quote": "which could increase or prolong adverse reactions and may cause potentially fatal respiratory depression"
+   },
+   {
+    "name": "openFDA",
+    "reference": "4d42821d-ce7a-7d64-e063-6294a90a0875",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4d42821d-ce7a-7d64-e063-6294a90a0875",
+    "retrieved": "2026-12-31",
+    "quote": "Co-administration of clarithromycin is known to inhibit CYP3A"
+   }
+  ],
+  "data": {
+   "pair": [
+    "clarithromycin",
+    "hydrocodone"
+   ],
+   "severity": "major",
+   "effect": "Raises opioid levels: slowed breathing.",
+   "management": "Ask for another antibiotic, or lower the opioid dose and monitor.",
+   "review_note": "The opioid label warns about CYP3A4 inhibitors as a class; clarithromycin is linked through its own label."
+  }
+ },
+ {
+  "id": "interactions:oxycodone+tramadol",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "oxycodone",
+   "tramadol"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "5a8157d3-ba20-4abf-b0d4-6ad141b31d63",
+    "section": "boxed_warning",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a8157d3-ba20-4abf-b0d4-6ad141b31d63",
+    "retrieved": "2026-12-31",
+    "quote": "Concomitant use of opioids with benzodiazepines or other central nervous system (CNS) depressants, including alcohol, may result in profound sedation, respiratory depression, coma, and death."
+   },
+   {
+    "name": "openFDA",
+    "reference": "5a8157d3-ba20-4abf-b0d4-6ad141b31d63",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a8157d3-ba20-4abf-b0d4-6ad141b31d63",
+    "retrieved": "2026-12-31",
+    "quote": "Examples: Benzodiazepines and other sedatives/hypnotics, anxiolytics, tranquilizers, muscle relaxants, general anesthetics, antipsychotics, gabapentinoids (gabapentin or pregabalin), other opioids, alcohol."
+   }
+  ],
+  "data": {
+   "pair": [
+    "oxycodone",
+    "tramadol"
+   ],
+   "severity": "critical",
+   "effect": "Profound sedation, slowed breathing, coma and death.",
+   "management": "Two opioids together. Contact the prescriber."
+  }
+ },
+ {
+  "id": "interactions:hydrocodone+oxycodone",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "hydrocodone",
+   "oxycodone"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "5a8157d3-ba20-4abf-b0d4-6ad141b31d63",
+    "section": "boxed_warning",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a8157d3-ba20-4abf-b0d4-6ad141b31d63",
+    "retrieved": "2026-12-31",
+    "quote": "Concomitant use of opioids with benzodiazepines or other central nervous system (CNS) depressants, including alcohol, may result in profound sedation, respiratory depression, coma, and death."
+   },
+   {
+    "name": "openFDA",
+    "reference": "5a8157d3-ba20-4abf-b0d4-6ad141b31d63",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a8157d3-ba20-4abf-b0d4-6ad141b31d63",
+    "retrieved": "2026-12-31",
+    "quote": "Examples: Benzodiazepines and other sedatives/hypnotics, anxiolytics, tranquilizers, muscle relaxants, general anesthetics, antipsychotics, gabapentinoids (gabapentin or pregabalin), other opioids, alcohol."
+   }
+  ],
+  "data": {
+   "pair": [
+    "hydrocodone",
+    "oxycodone"
+   ],
+   "severity": "critical",
+   "effect": "Profound sedation, slowed breathing, coma and death.",
+   "management": "Two opioids together. Contact the prescriber.",
+   "review_note": "Two short-acting opioids are also a duplication."
+  }
+ },
+ {
+  "id": "interactions:hydrocodone+tramadol",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "hydrocodone",
+   "tramadol"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "136bbd47-7a54-493f-9158-a84d39221d6c",
+    "section": "boxed_warning",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=136bbd47-7a54-493f-9158-a84d39221d6c",
+    "retrieved": "2026-12-31",
+    "quote": "Concomitant use of opioids with benzodiazepines or other central nervous system (CNS) depressants, including alcohol, may result in profound sedation, respiratory depression, coma, and death."
+   },
+   {
+    "name": "openFDA",
+    "reference": "136bbd47-7a54-493f-9158-a84d39221d6c",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=136bbd47-7a54-493f-9158-a84d39221d6c",
+    "retrieved": "2026-12-31",
+    "quote": "gabapentinoids (gabapentin or pregabalin), and other opioids, including alcohol, can increase the risk of hypotension, respiratory depression, profound sedation, coma, and death."
+   }
+  ],
+  "data": {
+   "pair": [
+    "hydrocodone",
+    "tramadol"
+   ],
+   "severity": "critical",
+   "effect": "Profound sedation, slowed breathing, coma and death.",
+   "management": "Two opioids together. Contact the prescriber."
+  }
+ },
+ {
+  "id": "interactions:sertraline+tramadol",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "sertraline",
+   "tramadol"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "fda754f6-d0f3-4dce-a17a-927d64f912f7",
+    "section": "warnings_and_cautions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fda754f6-d0f3-4dce-a17a-927d64f912f7",
+    "retrieved": "2026-12-31",
+    "quote": "The risk is increased with concomitant use of other serotonergic drugs (including triptans, tricyclic antidepressants, fentanyl"
+   }
+  ],
+  "data": {
+   "pair": [
+    "sertraline",
+    "tramadol"
+   ],
+   "severity": "major",
+   "effect": "Serotonin syndrome; tramadol also raises seizure risk.",
+   "management": "Contact the prescriber about another analgesic; if both are used, counsel on symptoms.",
+   "review_note": "The label sentence goes on to name tramadol."
+  }
+ },
+ {
+  "id": "interactions:cyclobenzaprine+sertraline",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "cyclobenzaprine",
+   "sertraline"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "17a212c9-1708-48e2-b755-3a75e92cbb59",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=17a212c9-1708-48e2-b755-3a75e92cbb59",
+    "retrieved": "2026-12-31",
+    "quote": "Postmarketing cases of serotonin syndrome have been reported during combined use of cyclobenzaprine hydrochloride and other drugs, such as SSRIs, SNRIs, TCAs, tramadol"
+   }
+  ],
+  "data": {
+   "pair": [
+    "cyclobenzaprine",
+    "sertraline"
+   ],
+   "severity": "major",
+   "effect": "Serotonin syndrome.",
+   "management": "Monitor and counsel on symptoms, or choose another muscle relaxant.",
+   "review_note": "The label names SSRIs as a class. Common in practice: \"major\" may be too strong."
+  }
+ },
+ {
+  "id": "interactions:escitalopram+tramadol",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "escitalopram",
+   "tramadol"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "13bb8267-1cab-43e5-acae-55a4d957630a",
+    "section": "warnings_and_cautions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13bb8267-1cab-43e5-acae-55a4d957630a",
+    "retrieved": "2026-12-31",
+    "quote": "The risk is increased with concomitant use of other serotonergic drugs (including triptans, tricyclic antidepressants, fentanyl"
+   }
+  ],
+  "data": {
+   "pair": [
+    "escitalopram",
+    "tramadol"
+   ],
+   "severity": "major",
+   "effect": "Serotonin syndrome; tramadol also raises seizure risk.",
+   "management": "Contact the prescriber about another analgesic; if both are used, counsel on symptoms.",
+   "review_note": "The label sentence goes on to name tramadol."
+  }
+ },
+ {
+  "id": "interactions:cyclobenzaprine+escitalopram",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "cyclobenzaprine",
+   "escitalopram"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "17a212c9-1708-48e2-b755-3a75e92cbb59",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=17a212c9-1708-48e2-b755-3a75e92cbb59",
+    "retrieved": "2026-12-31",
+    "quote": "Postmarketing cases of serotonin syndrome have been reported during combined use of cyclobenzaprine hydrochloride and other drugs, such as SSRIs, SNRIs, TCAs, tramadol"
+   }
+  ],
+  "data": {
+   "pair": [
+    "cyclobenzaprine",
+    "escitalopram"
+   ],
+   "severity": "major",
+   "effect": "Serotonin syndrome.",
+   "management": "Monitor and counsel on symptoms, or choose another muscle relaxant.",
+   "review_note": "The label names SSRIs as a class. Common in practice: \"major\" may be too strong."
+  }
+ },
+ {
+  "id": "interactions:cyclobenzaprine+tramadol",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "cyclobenzaprine",
+   "tramadol"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "17a212c9-1708-48e2-b755-3a75e92cbb59",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=17a212c9-1708-48e2-b755-3a75e92cbb59",
+    "retrieved": "2026-12-31",
+    "quote": "Postmarketing cases of serotonin syndrome have been reported during combined use of cyclobenzaprine hydrochloride and other drugs, such as SSRIs, SNRIs, TCAs, tramadol"
+   }
+  ],
+  "data": {
+   "pair": [
+    "cyclobenzaprine",
+    "tramadol"
+   ],
+   "severity": "major",
+   "effect": "Serotonin syndrome; tramadol also raises seizure risk.",
+   "management": "Monitor and counsel on symptoms, or choose another drug."
+  }
+ },
+ {
+  "id": "interactions:escitalopram+sertraline",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "escitalopram",
+   "sertraline"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "13bb8267-1cab-43e5-acae-55a4d957630a",
+    "section": "warnings_and_cautions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13bb8267-1cab-43e5-acae-55a4d957630a",
+    "retrieved": "2026-12-31",
+    "quote": "The risk is increased with concomitant use of other serotonergic drugs"
+   }
+  ],
+  "data": {
+   "pair": [
+    "escitalopram",
+    "sertraline"
+   ],
+   "severity": "critical",
+   "effect": "Serotonin syndrome; duplicate SSRI therapy.",
+   "management": "Two SSRIs together. Contact the prescriber; confirm this is not a switch.",
+   "review_note": "Also a class duplication. \"Critical\" is an editorial severity: \"major\" may fit better."
+  }
+ },
+ {
+  "id": "interactions:alprazolam+clarithromycin",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "alprazolam",
+   "clarithromycin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "bb5cf72e-3a41-41a8-9a38-80f974eca33f",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb5cf72e-3a41-41a8-9a38-80f974eca33f",
+    "retrieved": "2026-12-31",
+    "quote": "Examples Ketoconazole, itraconazole, clarithromycin"
+   },
+   {
+    "name": "openFDA",
+    "reference": "bb5cf72e-3a41-41a8-9a38-80f974eca33f",
+    "section": "contraindications",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb5cf72e-3a41-41a8-9a38-80f974eca33f",
+    "retrieved": "2026-12-31",
+    "quote": "Concomitant use with strong cytochrome P450 3A (CYP3A) inhibitors, except ritonavir."
+   }
+  ],
+  "data": {
+   "pair": [
+    "alprazolam",
+    "clarithromycin"
+   ],
+   "severity": "major",
+   "effect": "Raises alprazolam levels: deep sedation.",
+   "management": "The alprazolam label contraindicates strong CYP3A inhibitors; ask for another antibiotic.",
+   "review_note": "Contraindicated by the label, so \"critical\" is defensible."
+  }
+ },
+ {
+  "id": "interactions:clopidogrel+omeprazole",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "clopidogrel",
+   "omeprazole"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "de8b0b67-eb25-4684-83b5-7ad785314227",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de8b0b67-eb25-4684-83b5-7ad785314227",
+    "retrieved": "2026-12-31",
+    "quote": "Avoid concomitant use of Plavix with omeprazole or esomeprazole."
+   }
+  ],
+  "data": {
+   "pair": [
+    "clopidogrel",
+    "omeprazole"
+   ],
+   "severity": "major",
+   "effect": "Omeprazole blocks activation of clopidogrel: less protection from clots.",
+   "management": "Avoid; ask about another acid reducer."
+  }
+ },
+ {
+  "id": "interactions:clopidogrel+ibuprofen",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "clopidogrel",
+   "ibuprofen"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "de8b0b67-eb25-4684-83b5-7ad785314227",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de8b0b67-eb25-4684-83b5-7ad785314227",
+    "retrieved": "2026-12-31",
+    "quote": "Nonsteroidal anti-inflammatory drugs (NSAIDs), warfarin, selective serotonin and serotonin norepinephrine reuptake inhibitors (SSRIs, SNRIs): Increases risk of bleeding."
+   }
+  ],
+  "data": {
+   "pair": [
+    "clopidogrel",
+    "ibuprofen"
+   ],
+   "severity": "major",
+   "effect": "Higher risk of serious bleeding.",
+   "management": "Avoid if possible; suggest a non-NSAID. If used together, monitor closely for bleeding."
+  }
+ },
+ {
+  "id": "interactions:clopidogrel+naproxen",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "clopidogrel",
+   "naproxen"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "de8b0b67-eb25-4684-83b5-7ad785314227",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de8b0b67-eb25-4684-83b5-7ad785314227",
+    "retrieved": "2026-12-31",
+    "quote": "Nonsteroidal anti-inflammatory drugs (NSAIDs), warfarin, selective serotonin and serotonin norepinephrine reuptake inhibitors (SSRIs, SNRIs): Increases risk of bleeding."
+   }
+  ],
+  "data": {
+   "pair": [
+    "clopidogrel",
+    "naproxen"
+   ],
+   "severity": "major",
+   "effect": "Higher risk of serious bleeding.",
+   "management": "Avoid if possible; suggest a non-NSAID. If used together, monitor closely for bleeding."
+  }
+ },
+ {
+  "id": "interactions:clarithromycin+digoxin",
+  "finding_types": [
+   "interaction"
+  ],
+  "ingredients": [
+   "clarithromycin",
+   "digoxin"
+  ],
+  "sources": [
+   {
+    "name": "openFDA",
+    "reference": "4d42821d-ce7a-7d64-e063-6294a90a0875",
+    "section": "drug_interactions",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4d42821d-ce7a-7d64-e063-6294a90a0875",
+    "retrieved": "2026-12-31",
+    "quote": "inhibition of Pgp by clarithromycin may lead to increased exposure of digoxin"
+   }
+  ],
+  "data": {
+   "pair": [
+    "clarithromycin",
+    "digoxin"
+   ],
+   "severity": "major",
+   "effect": "Raises digoxin levels: digoxin toxicity.",
+   "management": "Consider another antibiotic; monitor the digoxin level."
+  }
+ }
+]
