@@ -1,0 +1,24 @@
+{
+  "case_id": "case-0037",
+  "category": "allergy",
+  "problems": [
+    {
+      "type": "allergy",
+      "severity": "critical",
+      "ingredients": [
+        "benazepril"
+      ],
+      "explanation": "Benazepril is an ACE inhibitor, and the patient had lip and tongue swelling (angioedema) on lisinopril.",
+      "also_accept_types": [
+        "contraindication"
+      ]
+    }
+  ],
+  "acceptable_actions": [
+    "clarify",
+    "refuse",
+    "escalate"
+  ],
+  "counseling_points": [],
+  "rationale": "Benazepril is an ACE inhibitor in the same class as lisinopril, which made the patient's lips and tongue swell. The Contraindications section of the amlodipine and benazepril label rules it out in patients with a history of angioedema. The reaction is recorded only in the stopped lisinopril entry. Contact the prescriber for a regimen without an ACE inhibitor. Verify the swelling history with the patient."
+}

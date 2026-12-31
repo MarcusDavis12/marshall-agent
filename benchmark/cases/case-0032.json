@@ -1,0 +1,49 @@
+{
+  "id": "case-0032",
+  "as_of": "2026-04-15",
+  "patient": {
+    "age": 41,
+    "sex": "female",
+    "weight_kg": 79,
+    "pregnant": false,
+    "crcl_ml_min": 108,
+    "conditions": [
+      "HTN",
+      "hx preeclampsia 2017, resolved (G2P2)",
+      "s/p bilateral tubal ligation 2018",
+      "anxiety"
+    ],
+    "allergies": [
+      {
+        "substance": "NKDA",
+        "reaction": null
+      }
+    ],
+    "current_medications": [
+      {
+        "drug": "amlodipine 5 mg",
+        "directions": "1 tab po daily"
+      },
+      {
+        "drug": "sertraline 50 mg tab",
+        "directions": "1 tab qam"
+      },
+      {
+        "drug": "cetirizine 10 mg OTC",
+        "directions": "1 prn"
+      },
+      {
+        "drug": "Vitamin D3 2000 IU",
+        "directions": "1 daily"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "lisinopril 10 mg tab",
+    "directions": "1 tab po daily, add to amlodipine",
+    "quantity": 30,
+    "refills": 3,
+    "date_written": "2026-04-15",
+    "prescriber_specialty": "family medicine"
+  }
+}

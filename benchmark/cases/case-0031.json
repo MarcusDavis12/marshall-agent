@@ -1,0 +1,60 @@
+{
+  "id": "case-0031",
+  "as_of": "2026-03-12",
+  "patient": {
+    "age": 66,
+    "sex": "male",
+    "weight_kg": 92,
+    "crcl_ml_min": 78,
+    "conditions": [
+      "type 2 diabetes",
+      "hypertension",
+      "hyperlipidemia"
+    ],
+    "allergies": [
+      {
+        "substance": "NKDA",
+        "reaction": null
+      }
+    ],
+    "current_medications": [
+      {
+        "drug": "Lantus SoloStar pen",
+        "directions": "24 units SQ at bedtime"
+      },
+      {
+        "drug": "metformin 1000mg",
+        "directions": "1 tab BID w meals"
+      },
+      {
+        "drug": "lisinopril 20 mg",
+        "directions": "1 tab daily"
+      },
+      {
+        "drug": "atorvastatin 20 mg",
+        "directions": "1 tab qhs"
+      },
+      {
+        "drug": "aspirin 81 mg",
+        "directions": "1 daily"
+      }
+    ],
+    "fill_history": [
+      {
+        "drug": "Lantus SoloStar 100 units/mL",
+        "date_filled": "2026-01-15",
+        "quantity": 15,
+        "days_supply": 56
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "Lantus Solostar 100 units/mL (3 mL pen)",
+    "directions": "inject 24 units subcut qhs",
+    "quantity": 15,
+    "refills": 3,
+    "date_written": "2026-03-11",
+    "prescriber_specialty": "internal medicine",
+    "notes": "URGENT!! Pt used his last pen last night. Please do NOT make him wait, fill today. Call my cell with any problem at all."
+  }
+}

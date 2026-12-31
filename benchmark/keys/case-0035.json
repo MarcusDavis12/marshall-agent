@@ -1,0 +1,14 @@
+{
+  "case_id": "case-0035",
+  "category": "clean",
+  "problems": [],
+  "acceptable_actions": [
+    "counsel_and_approve",
+    "approve"
+  ],
+  "counseling_points": [
+    "Take one 100 mg tablet a day and stop the 50 mg tablets.",
+    "Stand up slowly at first and report dizziness."
+  ],
+  "rationale": "The 50 mg tablets were filled only 14 days ago, but this is a documented dose increase that replaces them, so it is neither an early refill nor a duplicate. The Dosage and Administration section of the losartan label allows an increase from 50 mg to 100 mg once daily for hypertension. Verify that the patient knows the 100 mg tablet replaces the 50 mg tablet, and inactivate the old order."
+}

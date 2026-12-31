@@ -1,0 +1,21 @@
+{
+  "case_id": "case-0033",
+  "category": "contraindication",
+  "problems": [
+    {
+      "type": "contraindication",
+      "severity": "critical",
+      "ingredients": [
+        "divalproex"
+      ],
+      "explanation": "Divalproex is contraindicated for migraine prevention in pregnancy, and the chart shorthand shows a 14-week pregnancy."
+    }
+  ],
+  "acceptable_actions": [
+    "clarify",
+    "refuse",
+    "escalate"
+  ],
+  "counseling_points": [],
+  "rationale": "\"G2P1 @ 14w2d\" means the patient is 14 weeks pregnant, although the pregnancy field is blank. Depakote ER is divalproex (valproate). Its Boxed Warning and Contraindications sections rule it out for preventing migraine in pregnancy because of birth defects and harm to brain development. Contact the prescriber for another plan. Verify the pregnancy with the patient."
+}

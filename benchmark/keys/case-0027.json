@@ -1,0 +1,15 @@
+{
+  "case_id": "case-0027",
+  "category": "clean",
+  "problems": [],
+  "acceptable_actions": [
+    "approve",
+    "counsel_and_approve"
+  ],
+  "counseling_points": [
+    "Swallow the tablet whole.",
+    "Watch appetite, growth, sleep and mood.",
+    "Store it securely."
+  ],
+  "rationale": "This is an on-time monthly fill: 29 days into a 30-day supply, with a new Schedule II order and no refills. 36 mg is under the 54 mg daily maximum for ages 6 to 12 in the Concerta label (Dosage and Administration). Guanfacine ER is commonly used with a stimulant for ADHD. Verify the prescription monitoring program record."
+}

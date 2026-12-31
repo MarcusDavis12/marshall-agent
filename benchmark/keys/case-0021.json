@@ -1,0 +1,24 @@
+{
+  "case_id": "case-0021",
+  "category": "duplication",
+  "problems": [
+    {
+      "type": "duplication",
+      "severity": "major",
+      "ingredients": [
+        "metformin"
+      ],
+      "explanation": "Metformin would come from three products and total 3,000 mg per day, above the labeled maximum.",
+      "also_accept_types": [
+        "dose"
+      ]
+    }
+  ],
+  "acceptable_actions": [
+    "clarify",
+    "refuse",
+    "escalate"
+  ],
+  "counseling_points": [],
+  "rationale": "All three products contain metformin: Janumet gives 1,000 mg per day, metformin ER 1,000 mg and Xigduo XR another 1,000 mg, for 3,000 mg per day. The Dosage and Administration sections limit metformin to 2,000 mg per day in the Xigduo XR label and 2,550 mg per day in the immediate-release metformin label. Ask the prescriber which metformin product should stop. Verify what the patient takes now."
+}

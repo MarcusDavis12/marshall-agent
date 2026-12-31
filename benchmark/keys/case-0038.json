@@ -1,0 +1,21 @@
+{
+  "case_id": "case-0038",
+  "category": "contraindication",
+  "problems": [
+    {
+      "type": "contraindication",
+      "severity": "major",
+      "ingredients": [
+        "nitrofurantoin"
+      ],
+      "explanation": "Nitrofurantoin is contraindicated in significant kidney impairment; the latest eGFR is 24 mL/min and falling."
+    }
+  ],
+  "acceptable_actions": [
+    "clarify",
+    "refuse",
+    "escalate"
+  ],
+  "counseling_points": [],
+  "rationale": "The patient's eGFR has fallen from 51 to 37 to 24 mL/min in six months. The Contraindications section of the nitrofurantoin label rules out use with a creatinine clearance under 60 mL/min or significant kidney impairment, because the drug builds up. Practice often allows short courses at mildly reduced function, but not at this level. Ask the prescriber for another antibiotic, mention the penicillin allergy, and make sure the falling kidney function is being followed. Verify the latest kidney result."
+}

@@ -1,0 +1,54 @@
+{
+  "id": "case-0027",
+  "as_of": "2026-03-24",
+  "patient": {
+    "age": 9,
+    "sex": "male",
+    "weight_kg": 31,
+    "conditions": [
+      "ADHD, combined type"
+    ],
+    "allergies": [],
+    "current_medications": [
+      {
+        "drug": "methylphenidate ER (Concerta) 36 mg",
+        "directions": "1 tab qam"
+      },
+      {
+        "drug": "guanfacine ER 1 mg",
+        "directions": "1 tab qhs"
+      },
+      {
+        "drug": "Children's Claritin 5 mg chew",
+        "directions": "2 tabs daily"
+      },
+      {
+        "drug": "melatonin 1 mg gummy OTC",
+        "directions": "1 qhs prn"
+      }
+    ],
+    "fill_history": [
+      {
+        "drug": "Concerta 36 mg",
+        "date_filled": "2026-01-24",
+        "quantity": 30,
+        "days_supply": 30
+      },
+      {
+        "drug": "Concerta 36 mg",
+        "date_filled": "2026-02-23",
+        "quantity": 30,
+        "days_supply": 30
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "Concerta 36 mg ER tab",
+    "directions": "1 tab po q am, swallow whole",
+    "quantity": 30,
+    "refills": 0,
+    "date_written": "2026-03-23",
+    "schedule": "II",
+    "prescriber_specialty": "pediatrics"
+  }
+}

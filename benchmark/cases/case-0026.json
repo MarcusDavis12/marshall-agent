@@ -1,0 +1,74 @@
+{
+  "id": "case-0026",
+  "as_of": "2026-05-13",
+  "patient": {
+    "age": 63,
+    "sex": "male",
+    "weight_kg": 89,
+    "crcl_ml_min": 85,
+    "conditions": [
+      "CAD, s/p DES to LAD 2/2026",
+      "HTN",
+      "hyperlipidemia",
+      "GERD"
+    ],
+    "allergies": [
+      {
+        "substance": "NKDA",
+        "reaction": null
+      }
+    ],
+    "current_medications": [
+      {
+        "drug": "aspirin 81 mg EC (otc)",
+        "directions": "1 tab daily"
+      },
+      {
+        "drug": "clopidogrel 75 mg",
+        "directions": "1 tab daily"
+      },
+      {
+        "drug": "metoprolol succinate ER 50 mg",
+        "directions": "1 tab daily"
+      },
+      {
+        "drug": "atorvastatin 80 mg",
+        "directions": "1 tab qhs"
+      },
+      {
+        "drug": "lisinopril 10mg",
+        "directions": "1 tab qd"
+      },
+      {
+        "drug": "pantoprazole 40 mg",
+        "directions": "1 tab qam ac"
+      },
+      {
+        "drug": "Nitrostat 0.4 mg SL",
+        "directions": "1 tab under tongue q5min prn CP, max 3"
+      }
+    ],
+    "fill_history": [
+      {
+        "drug": "clopidogrel 75 mg tab",
+        "date_filled": "2026-03-16",
+        "quantity": 30,
+        "days_supply": 30
+      },
+      {
+        "drug": "clopidogrel 75 mg tab",
+        "date_filled": "2026-04-15",
+        "quantity": 30,
+        "days_supply": 30
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "Plavix 75 mg tablet",
+    "directions": "1 tab po qd, do not stop w/o calling cardiology",
+    "quantity": 30,
+    "refills": 8,
+    "date_written": "2026-05-12",
+    "prescriber_specialty": "cardiology"
+  }
+}

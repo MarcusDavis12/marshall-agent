@@ -1,0 +1,56 @@
+{
+  "id": "case-0035",
+  "as_of": "2026-06-30",
+  "patient": {
+    "age": 55,
+    "sex": "male",
+    "weight_kg": 101,
+    "crcl_ml_min": 95,
+    "conditions": [
+      "HTN",
+      "hyperlipidemia",
+      "allergic rhinitis"
+    ],
+    "allergies": [
+      {
+        "substance": "NKDA",
+        "reaction": null
+      }
+    ],
+    "current_medications": [
+      {
+        "drug": "losartan 50 mg",
+        "directions": "1 tab po daily"
+      },
+      {
+        "drug": "amlodipine 10 mg tab",
+        "directions": "1 daily"
+      },
+      {
+        "drug": "rosuvastatin 10 mg",
+        "directions": "1 qhs"
+      },
+      {
+        "drug": "Zyrtec 10 mg",
+        "directions": "1 daily"
+      }
+    ],
+    "fill_history": [
+      {
+        "drug": "losartan 50 mg",
+        "date_filled": "2026-06-16",
+        "quantity": 30,
+        "days_supply": 30
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "losartan pot 100 mg tab",
+    "directions": "1 tab po daily for BP",
+    "quantity": 30,
+    "refills": 5,
+    "date_written": "2026-06-30",
+    "prescriber_specialty": "internal medicine",
+    "notes": "DOSE CHANGE - BP 154/92 today. Increasing losartan from 50 mg to 100 mg daily. D/C the 50 mg tabs."
+  }
+}

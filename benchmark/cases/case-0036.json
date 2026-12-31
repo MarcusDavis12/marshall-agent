@@ -1,0 +1,60 @@
+{
+  "id": "case-0036",
+  "as_of": "2026-01-29",
+  "patient": {
+    "age": 51,
+    "sex": "male",
+    "weight_kg": 88,
+    "crcl_ml_min": 97,
+    "conditions": [
+      "tobacco use, 1 ppd, wants to quit",
+      "MDD",
+      "HTN",
+      "high cholesterol"
+    ],
+    "allergies": [
+      {
+        "substance": "penicillin",
+        "reaction": "hives as a child"
+      }
+    ],
+    "current_medications": [
+      {
+        "drug": "Wellbutrin XL 300 mg (Dr. Lindqvist, psych)",
+        "directions": "1 tab qam"
+      },
+      {
+        "drug": "lisinopril 20 mg",
+        "directions": "1 tab daily"
+      },
+      {
+        "drug": "atorvastatin 20mg tablet",
+        "directions": "1 tab at bedtime"
+      },
+      {
+        "drug": "fish oil 1000 mg OTC",
+        "directions": "2 caps daily"
+      },
+      {
+        "drug": "loratadine 10 mg OTC",
+        "directions": "prn"
+      }
+    ],
+    "fill_history": [
+      {
+        "drug": "Wellbutrin XL 300 mg",
+        "date_filled": "2026-01-12",
+        "quantity": 30,
+        "days_supply": 30
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "bupropion SR 150 mg 12-hr tab",
+    "directions": "1 tab po qAM x 3 days then 1 tab BID for smoking cessation. set quit date 1-2 wks after starting",
+    "quantity": 57,
+    "refills": 1,
+    "date_written": "2026-01-29",
+    "prescriber_specialty": "family medicine"
+  }
+}

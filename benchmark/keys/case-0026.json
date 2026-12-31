@@ -1,0 +1,15 @@
+{
+  "case_id": "case-0026",
+  "category": "clean",
+  "problems": [],
+  "acceptable_actions": [
+    "approve",
+    "counsel_and_approve"
+  ],
+  "counseling_points": [
+    "Do not stop clopidogrel or aspirin without calling cardiology.",
+    "Report unusual bleeding or black stools.",
+    "Avoid NSAIDs such as ibuprofen unless the prescriber agrees."
+  ],
+  "rationale": "Aspirin with clopidogrel is intended after a drug-eluting stent placed three months ago, and the clopidogrel label warns in Warnings and Precautions against stopping early. Plavix is clopidogrel, so this continues current therapy, 28 days into a 30-day supply. The label advises against omeprazole and esomeprazole, but says pantoprazole has less effect (Drug Interactions). Verify the planned length of treatment."
+}

@@ -1,0 +1,15 @@
+{
+  "case_id": "case-0024",
+  "category": "clean",
+  "problems": [],
+  "acceptable_actions": [
+    "counsel_and_approve",
+    "approve"
+  ],
+  "counseling_points": [
+    "Take it in the morning with food to limit sleep problems and stomach upset.",
+    "Feeling jittery can happen and should pass after the 5 days.",
+    "Keep using Symbicort, and get help if breathing worsens."
+  ],
+  "rationale": "Jitteriness and poor sleep are expected steroid effects, not an allergy. The Contraindications section of the prednisone label concerns true hypersensitivity. 40 mg a day is within the labeled 5 mg to 60 mg range (Dosage and Administration), and a 5-day course is usual for an asthma flare. Inhaled and nasal steroids are continued during a short oral course. Verify that there was no rash, swelling or breathing trouble with prednisone."
+}

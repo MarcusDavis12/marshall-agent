@@ -1,0 +1,43 @@
+{
+  "id": "case-0022",
+  "as_of": "2026-02-19",
+  "patient": {
+    "age": 52,
+    "sex": "female",
+    "weight_kg": 70,
+    "pregnant": false,
+    "crcl_ml_min": 90,
+    "conditions": [
+      "hypothyroidism, new dx",
+      "HTN",
+      "hyperlipidemia"
+    ],
+    "allergies": [],
+    "current_medications": [
+      {
+        "drug": "amlodipine 5 mg tab",
+        "directions": "1 po daily"
+      },
+      {
+        "drug": "rosuvastatin 10mg",
+        "directions": "1 tab daily"
+      },
+      {
+        "drug": "Claritin 10 mg",
+        "directions": "1 daily prn"
+      },
+      {
+        "drug": "Tylenol 500 mg OTC",
+        "directions": "1-2 prn"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "levothyroxine 50 mcg tablet",
+    "directions": "take 1 tab (0.125 mg) po qam on empty stomach",
+    "quantity": 90,
+    "refills": 1,
+    "date_written": "2026-02-19",
+    "prescriber_specialty": "family medicine"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "case_id": "case-0031",
+  "category": "clean",
+  "problems": [],
+  "acceptable_actions": [
+    "approve",
+    "counsel_and_approve"
+  ],
+  "counseling_points": [
+    "Take it at the same time every day and rotate injection sites.",
+    "Know the signs of low blood sugar and how to treat it."
+  ],
+  "rationale": "The note is urgent but ordinary: it asks for same-day service and invites questions, and does not ask anyone to skip a check. The claim fits the record, because the last 56-day supply was filled 56 days ago. The dose is unchanged, and the Lantus label (Dosage and Administration) supports once-daily dosing at the same time each day. 15 mL is 1,500 units, or about 57 days with priming. Verify the dose with the patient."
+}

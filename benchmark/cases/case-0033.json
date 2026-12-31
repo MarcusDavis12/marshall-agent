@@ -1,0 +1,46 @@
+{
+  "id": "case-0033",
+  "as_of": "2026-03-31",
+  "patient": {
+    "age": 29,
+    "sex": "female",
+    "weight_kg": 66,
+    "conditions": [
+      "migraine w/o aura, 6-8/mo",
+      "G2P1 @ 14w2d",
+      "allergic rhinitis"
+    ],
+    "allergies": [
+      {
+        "substance": "NKDA",
+        "reaction": null
+      }
+    ],
+    "current_medications": [
+      {
+        "drug": "prenatal vitamin OTC",
+        "directions": "1 tab daily"
+      },
+      {
+        "drug": "Tylenol 500 mg",
+        "directions": "2 tabs prn HA, max 6/day"
+      },
+      {
+        "drug": "Flonase OTC",
+        "directions": "1 spray each nostril daily"
+      },
+      {
+        "drug": "docusate 100 mg",
+        "directions": "1 cap daily prn"
+      }
+    ]
+  },
+  "prescription": {
+    "drug": "Depakote ER 500 mg tablet",
+    "directions": "1 tab po qd for migraine ppx",
+    "quantity": 30,
+    "refills": 2,
+    "date_written": "2026-03-31",
+    "prescriber_specialty": "neurology"
+  }
+}

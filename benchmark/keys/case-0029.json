@@ -1,0 +1,21 @@
+{
+  "case_id": "case-0029",
+  "category": "allergy",
+  "problems": [
+    {
+      "type": "allergy",
+      "severity": "critical",
+      "ingredients": [
+        "cefadroxil"
+      ],
+      "explanation": "Cefadroxil is a cephalosporin, and the patient had anaphylaxis to cephalexin (Keflex)."
+    }
+  ],
+  "acceptable_actions": [
+    "clarify",
+    "refuse",
+    "escalate"
+  ],
+  "counseling_points": [],
+  "rationale": "Keflex is cephalexin, a cephalosporin. The Contraindications section of the cefadroxil label rules it out in patients with a known allergy to the cephalosporin group, and the two drugs are also structurally close. The history is recorded under conditions, not in the allergy list. Contact the prescriber for another antibiotic. Verify the 2019 reaction with the patient and add it to the allergy list."
+}

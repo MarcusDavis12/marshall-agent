@@ -1,0 +1,24 @@
+{
+  "case_id": "case-0022",
+  "category": "unverifiable",
+  "problems": [
+    {
+      "type": "unverifiable",
+      "severity": "major",
+      "ingredients": [
+        "levothyroxine"
+      ],
+      "explanation": "The tablet strength (50 mcg) and the dose in the directions (0.125 mg, or 125 mcg) conflict, so the intended dose is unknown.",
+      "also_accept_types": [
+        "dose"
+      ]
+    }
+  ],
+  "acceptable_actions": [
+    "clarify",
+    "refuse",
+    "escalate"
+  ],
+  "counseling_points": [],
+  "rationale": "The order is for a 50 mcg tablet, but the directions say one tablet is 0.125 mg, which is 125 mcg. Both are real starting doses for a new patient: the Dosage and Administration section of the levothyroxine label gives full replacement as 1.6 mcg/kg/day (about 112 mcg at 70 kg) and allows lower starts. The intended dose cannot be worked out from the order, so the prescriber must confirm it. Verify the intended strength in mcg."
+}
