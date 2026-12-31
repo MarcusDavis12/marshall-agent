@@ -3,15 +3,21 @@
     uv run python -m benchmark.runner --system approve_everything --repeats 3
 
 Answer keys are loaded only after every review in every repeat has finished.
+
+Results contain case categories and text from the answer keys. Results from hidden cases must
+never be committed. For any cases outside benchmark/cases, the runner refuses to write to a path
+that git does not ignore.
 """
 
 import argparse
 import json
+import os
+import subprocess
 import sys
 from pathlib import Path
 
 from benchmark.baselines import SYSTEMS, SystemUnavailable, get_system
-from benchmark.loader import BENCHMARK_DIR, load_cases, load_keys
+from benchmark.loader import BENCHMARK_DIR, load_cases, load_code, load_keys
 from benchmark.report import Results, render_markdown, review_status, summarize
 from benchmark.scorer import Review, load_config, score_run
 from core.records import TABLES_DIR, RecordStore
@@ -23,6 +29,26 @@ RUNS_DIR = BENCHMARK_DIR.parent / "runs"
 
 class BenchmarkError(Exception):
     pass
+
+
+def can_be_committed(path: Path) -> bool:
+    """True if git tracks the path or would offer to add it. True when git cannot tell."""
+    path = path.resolve()
+    folder = next(p for p in path.parents if p.is_dir())
+    # Drop variables such as GIT_DIR, which would point git at another repository.
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")} | {"LC_ALL": "C"}
+    try:
+        result = subprocess.run(
+            ["git", "check-ignore", "--quiet", str(path)],
+            cwd=folder,
+            env=env,
+            capture_output=True,
+            text=True,
+        )
+    except OSError:
+        return True
+    outside_git = "not a git repository" in result.stderr
+    return result.returncode != 0 and not outside_git
 
 
 def review_case(system: System, case: CaseInput) -> Review:
@@ -54,7 +80,16 @@ def run_benchmark(
 ) -> Results:
     if repeats < 1:
         raise BenchmarkError("repeats must be at least 1")
+    output = runs_dir / name
+    files = {kind: output / kind for kind in ("results.json", "report.md")}
+    hidden = not cases_dir.resolve().is_relative_to(BENCHMARK_DIR / "cases")
+    if hidden and any(can_be_committed(path) for path in files.values()):
+        raise BenchmarkError(
+            f"{cases_dir} is outside benchmark/cases, so its results must not be committed, "
+            f"but git does not ignore {output}"
+        )
     config = load_config()
+    code = load_code()
     store = RecordStore.load(tables_dir)
     cases = load_cases(cases_dir)
     if not cases:
@@ -67,14 +102,13 @@ def run_benchmark(
     reviews = [[review_case(system, case) for case in cases] for _ in range(repeats)]
 
     keys = load_keys(keys_dir)
-    status = review_status(cases, keys, store.all(), config, load_decisions(decisions_path))
+    status = review_status(cases, keys, store.all(), config, code, load_decisions(decisions_path))
     results = summarize(name, config, status, [score_run(r, keys, store, config) for r in reviews])
 
-    output = runs_dir / name
     output.mkdir(parents=True, exist_ok=True)
     text = json.dumps(results.model_dump(mode="json"), indent=2, sort_keys=True)
-    (output / "results.json").write_text(text + "\n")
-    (output / "report.md").write_text(render_markdown(results))
+    files["results.json"].write_text(text + "\n")
+    files["report.md"].write_text(render_markdown(results))
     return results
 
 
@@ -92,7 +126,10 @@ def main(argv: list[str] | None = None) -> None:
     label = "PROVISIONAL " if results.review_status.provisional else ""
     failures = sum(c.review.error is not None for r in results.repeats for c in r.cases)
     print(f"{label}score: {results.score:.1f} / 100")
-    print(f"critical-miss rate: {'not applicable' if rate is None else f'{rate:.1%}'}")
+    print(
+        f"critical-miss rate: {'not applicable' if rate is None else f'{rate:.1%}'}"
+        f" (critical cases not reviewed: {results.critical_not_reviewed})"
+    )
     if failures:
         print(f"FAILED REVIEWS: {failures}")
     print(f"report: {RUNS_DIR / args.system / 'report.md'}")

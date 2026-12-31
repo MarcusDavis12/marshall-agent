@@ -4,7 +4,7 @@ from collections.abc import Callable, Iterable
 from statistics import fmean, stdev
 from typing import Any
 
-from benchmark.scorer import CaseScore, RunScore, critical_miss_rate
+from benchmark.scorer import CaseScore, RunScore, critical_miss_rate, critical_not_reviewed
 from core.records import Record
 from core.review_log import Decision, is_approved
 from core.schemas import AnswerKey, CaseInput, ExpectedProblem, Finding, Strict
@@ -18,6 +18,10 @@ class ReviewStatus(Strict):
     records_approved: int
     records_total: int
     config_approved: bool
+    code_approved: int
+    code_total: int
+    # Items whose latest decision is change or reject, even if the item has since been deleted.
+    open_objections: list[str]
     provisional: bool
 
 
@@ -32,6 +36,7 @@ class Results(Strict):
     score_stdev: float | None  # sample standard deviation; None for a single repeat
     uncapped_mean: float
     critical_miss_rate: float | None
+    critical_not_reviewed: int  # failed reviews of critical cases, over all repeats
     repeats: list[RunScore]
 
 
@@ -40,6 +45,7 @@ def review_status(
     keys: dict[str, AnswerKey],
     records: list[Record],
     config: dict[str, Any],
+    code: dict[str, dict[str, Any]],
     decisions: dict[str, Decision],
 ) -> ReviewStatus:
     cases_approved = sum(
@@ -54,12 +60,19 @@ def review_status(
         is_approved(f"record:{r.id}", r.model_dump(mode="json"), decisions) for r in records
     )
     config_approved = is_approved("config:scoring", config, decisions)
+    code_approved = sum(
+        is_approved(item_id, content, decisions) for item_id, content in code.items()
+    )
+    open_objections = sorted(i for i, d in decisions.items() if d.decision != "approve")
     complete = (
         config_approved
         and cases_approved == len(cases)
         and records_approved == len(records)
-        and bool(cases)
-        and bool(records)
+        and code_approved == len(code)
+        and not open_objections
+        and cases_approved > 0
+        and records_approved > 0
+        and "code:benchmark/scorer.py" in code
     )
     return ReviewStatus(
         cases_approved=cases_approved,
@@ -67,6 +80,9 @@ def review_status(
         records_approved=records_approved,
         records_total=len(records),
         config_approved=config_approved,
+        code_approved=code_approved,
+        code_total=len(code),
+        open_objections=open_objections,
         provisional=not complete,
     )
 
@@ -88,6 +104,7 @@ def summarize(
         score_stdev=stdev(scores) if len(scores) > 1 else None,
         uncapped_mean=fmean(r.uncapped_mean for r in repeats),
         critical_miss_rate=critical_miss_rate([c for r in repeats for c in r.cases]),
+        critical_not_reviewed=critical_not_reviewed([c for r in repeats for c in r.cases]),
         repeats=repeats,
     )
 
@@ -133,6 +150,13 @@ def render_markdown(results: Results) -> str:
             note="The action was not an approval, but no finding identified the critical problem.",
         ),
         *section("Missed problems", lambda c: map(_describe, c.missed_problems)),
+        *section(
+            "Underrated severity",
+            lambda c: [
+                f"rated {u.rated.value}, key says {_describe(u.problem)}" for u in c.underrated
+            ],
+            note="The problem was caught but rated less severe than in the key. Not graded.",
+        ),
         *section("False alarms", lambda c: map(_describe, c.false_alarms)),
         *section("Failed reviews", lambda c: [_clean(c.review.error)] if c.review.error else []),
     ]
@@ -148,7 +172,13 @@ def _provisional_banner(status: ReviewStatus) -> list[str]:
         ">",
         f"> Cases and answer keys approved: {status.cases_approved} of {status.cases_total}. "
         f"Clinical records approved: {status.records_approved} of {status.records_total}. "
-        f"Scoring config: {config}.",
+        f"Scoring config: {config}. "
+        f"Reviewed code approved: {status.code_approved} of {status.code_total}.",
+        *(
+            [">", f"> Changes requested or rejected: {', '.join(status.open_objections)}."]
+            if status.open_objections
+            else []
+        ),
         "",
     ]
 
@@ -162,6 +192,7 @@ def _summary(results: Results, cases: list[CaseScore]) -> list[str]:
     rate_text = "not applicable (no critical cases)"
     if rate is not None:
         rate_text = f"{rate:.1%} ({misses} of {critical} critical-case reviews)"
+    rate_text += f"; critical cases not reviewed: {results.critical_not_reviewed}"
 
     lines = [
         "| Measure | Result |",

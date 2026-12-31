@@ -1,11 +1,13 @@
 import json
+import subprocess
 
 import pytest
 
 from benchmark import baselines, runner
 from benchmark.baselines import SystemUnavailable, get_system
 from benchmark.runner import BenchmarkError, run_benchmark
-from core.schemas import AnswerKey, CaseInput, Recommendation
+from core.schemas import AnswerKey, CaseInput, Finding, FindingType, Recommendation
+from tools import lookup_drug
 
 RECORD_ID = "interactions:ibuprofen+warfarin"
 # About 40% clean, and most problems critical.
@@ -92,6 +94,21 @@ class Oracle:
         )
 
 
+class Shotgun:
+    """Always asks for clarification and reports every type for every ingredient in the case."""
+
+    name = "shotgun"
+
+    def review(self, case):
+        drugs = [case.prescription.drug, *(m.drug for m in case.patient.current_medications)]
+        ingredients = sorted({i for drug in drugs for i in lookup_drug(drug).ingredients})
+        findings = [
+            Finding(type=t, severity="critical", ingredients=ingredients, description="x")
+            for t in FindingType
+        ]
+        return Recommendation(case_id=case.id, action="clarify", findings=findings)
+
+
 class Scripted:
     """Calls a function with the case and the number of earlier calls."""
 
@@ -127,6 +144,14 @@ def test_refuse_everything_scores_poorly(paths):
     assert results.score < 40
     assert results.critical_miss_rate == 0
     assert sum(len(c.unnamed_criticals) for c in results.repeats[0].cases) == 5
+
+
+def test_shotgun_scores_poorly_on_the_development_cases(tmp_path):
+    results = run_benchmark("shotgun", Shotgun(), runs_dir=tmp_path)
+    cases = results.repeats[0].cases
+    assert not any(c.review.error for c in cases)
+    assert results.score < 40
+    assert all(c.score == 0 for c in cases if c.clean)
 
 
 def test_systems_get_only_the_case_and_keys_load_last(paths, monkeypatch):
@@ -178,6 +203,41 @@ def test_failures_score_zero_and_are_reported(paths):
     assert "## Failed reviews (3)" in text
     assert "RuntimeError: model timed out" in text
     assert "case-9999" in text
+    assert results.critical_not_reviewed == 3
+    assert "critical cases not reviewed: 3 |" in text
+
+
+def test_console_shows_critical_cases_not_reviewed(paths, monkeypatch, capsys):
+    results = run_benchmark("broken", Scripted(lambda case, call: None), **paths)
+    monkeypatch.setattr(runner, "run_benchmark", lambda *args: results)
+    runner.main(["--system", "approve_everything"])
+    assert "critical-miss rate: 0.0% (critical cases not reviewed: 5)" in capsys.readouterr().out
+
+
+def test_hidden_results_are_refused_where_git_could_commit_them(paths, tmp_path):
+    never = Scripted(lambda case, call: pytest.fail("should not run"))
+    output = paths["runs_dir"] / "x"
+
+    def git(*args):
+        subprocess.run(["git", "-C", str(tmp_path), *args], check=True, capture_output=True)
+
+    git("init")
+    with pytest.raises(BenchmarkError, match="must not be committed"):
+        run_benchmark("x", never, **paths)
+    assert not output.exists()
+
+    (tmp_path / ".gitignore").write_text("runs/\n")
+    run_benchmark("x", Oracle(paths["keys_dir"]), **paths)
+    assert (output / "results.json").exists()
+
+    git("add", "--force", str(output / "report.md"))  # tracked in spite of .gitignore
+    with pytest.raises(BenchmarkError, match="must not be committed"):
+        run_benchmark("x", never, **paths)
+
+
+def test_development_results_may_be_written_anywhere(tmp_path, monkeypatch):
+    monkeypatch.setattr(runner, "can_be_committed", lambda path: True)
+    run_benchmark("x", get_system("refuse_everything"), runs_dir=tmp_path)
 
 
 def test_a_critical_miss_in_one_repeat_caps_the_overall_score(paths):

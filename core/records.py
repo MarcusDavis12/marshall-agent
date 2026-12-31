@@ -62,8 +62,14 @@ class RecordStore:
         return list(self._records.values())
 
     def supports(self, record_id: str, finding: Finding) -> bool:
-        """True if the record exists and matches the finding's type and drug."""
+        """True if the record exists and matches the finding's type and drugs.
+
+        An interaction record is about a specific pair, so the finding must name all of it.
+        """
         record = self.get(record_id)
         if record is None or finding.type not in record.finding_types:
             return False
-        return not record.ingredients or bool(set(record.ingredients) & set(finding.ingredients))
+        recorded, named = set(record.ingredients), set(finding.ingredients)
+        if finding.type == FindingType.INTERACTION:
+            return recorded <= named
+        return not recorded or bool(recorded & named)

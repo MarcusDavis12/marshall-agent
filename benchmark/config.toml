@@ -1,5 +1,5 @@
 # Scoring rules. Editing any value makes earlier pharmacist approval of this config lapse.
-scorer_version = "1.0.0"
+scorer_version = "1.1.0"
 
 # The overall score cannot exceed this if any critical problem was approved.
 critical_miss_cap = 50

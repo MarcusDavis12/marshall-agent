@@ -123,7 +123,7 @@ def test_interaction_rows_are_sorted_pairs():
         ("drugs:lisinopril", "duplication", ["lisinopril"]),
         ("drugs:oxycodone", "controlled_substance", ["oxycodone"]),
         ("dose_limits:amoxicillin:adult", "dose", ["amoxicillin"]),
-        ("interactions:ibuprofen+warfarin", "interaction", ["warfarin"]),
+        ("interactions:ibuprofen+warfarin", "interaction", ["ibuprofen", "warfarin"]),
         ("allergy_classes:penicillins", "allergy", ["amoxicillin"]),
         ("contraindications:metformin:renal", "contraindication", ["metformin"]),
         ("policy:early-refill-controlled", "early_refill", ["alprazolam"]),

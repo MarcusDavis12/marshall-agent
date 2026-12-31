@@ -44,7 +44,9 @@ def test_record_store_supports_only_matching_findings(tmp_path):
     }
     (tmp_path / "interactions.json").write_text(json.dumps([row]))
     store = RecordStore.load(tmp_path)
-    assert store.supports(row["id"], finding(["Warfarin"]))
+    assert store.supports(row["id"], finding(["Warfarin", "ibuprofen"]))
+    assert not store.supports(row["id"], finding(["warfarin"]))  # half of the pair
+    assert not store.supports(row["id"], finding(["warfarin", "aspirin"]))
     assert not store.supports(row["id"], finding(["metformin"]))
     assert not store.supports(row["id"], finding(["warfarin"], "dose"))
     assert not store.supports("interactions:missing", finding(["warfarin"]))

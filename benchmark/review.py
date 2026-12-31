@@ -1,4 +1,4 @@
-"""Terminal review of answer keys, clinical records and scoring weights by a pharmacist.
+"""Terminal review of answer keys, clinical records, scoring weights and code by a pharmacist.
 
     uv run python -m benchmark.review            review everything not yet approved
     uv run python -m benchmark.review --status   print counts, change nothing
@@ -7,6 +7,7 @@ Each answer is saved to review/decisions.jsonl at once, so quitting loses nothin
 """
 
 import argparse
+import select
 import shutil
 import sys
 import textwrap
@@ -18,7 +19,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from benchmark.loader import BENCHMARK_DIR, load_cases, load_keys
+from benchmark.loader import BENCHMARK_DIR, load_cases, load_code, load_keys
 from core.records import RecordStore
 from core.review_log import (
     LOG_PATH,
@@ -36,7 +37,7 @@ STATUSES = ["approved", "changed since approval", "change requested", "rejected"
 @dataclass(frozen=True)
 class Item:
     id: str
-    group: str  # "cases", "records: <table>" or "config"
+    group: str  # "cases", "records: <table>", "config" or "code"
     content: Any  # exactly what the scorer hashes; do not reshape
 
 
@@ -69,6 +70,10 @@ def config_items(path: Path = CONFIG_PATH) -> list[Item]:
     if not path.exists():
         return []
     return [Item("config:scoring", "config", tomllib.loads(path.read_text()))]
+
+
+def code_items() -> list[Item]:
+    return [Item(item_id, "code", content) for item_id, content in load_code().items()]
 
 
 def status_of(item: Item, decisions: dict[str, Decision]) -> str:
@@ -216,9 +221,29 @@ def show_record(content: dict[str, Any]) -> list[str]:
     return rows
 
 
+def show_code(content: dict[str, Any]) -> list[str]:
+    """Numbered source lines, keeping indentation."""
+    rows = content["source"].expandtabs(4).splitlines()
+    return [
+        f"{n:4}  " + "".join(ch if ch.isprintable() else "?" for ch in row)
+        for n, row in enumerate(rows, 1)
+    ]
+
+
+def pages(item: Item) -> list[str]:
+    """Source code is split into screens. Everything else is shown at once."""
+    rows = render(item).splitlines()
+    if item.group != "code":
+        return ["\n".join(rows)]
+    size = max(shutil.get_terminal_size((100, 24)).lines - 4, 10)
+    return ["\n".join(rows[i : i + size]) for i in range(0, len(rows), size)] or ["(empty file)"]
+
+
 def render(item: Item) -> str:
     if item.group == "cases":
         rows = show_case(item.content)
+    elif item.group == "code":
+        rows = show_code(item.content)
     elif item.group == "config":
         rows = [row for k, v in item.content.items() for row in generic(k, v)]
     else:
@@ -229,10 +254,46 @@ def render(item: Item) -> str:
 # --- Recording decisions ---
 
 
+def is_real_log(path: Path) -> bool:
+    """Whether a path leads to the real decisions file, however it is spelled or linked."""
+    path, real = path.resolve(), LOG_PATH.resolve()
+    if path.exists() and real.exists():
+        return path.samefile(real)
+    # Not created yet: compare the closest folder that exists, then the rest of the name. Ignoring
+    # case is right for macOS and Windows, and only over-cautious elsewhere.
+    base, rest = _split_existing(path)
+    real_base, real_rest = _split_existing(real)
+    return base.samefile(real_base) and rest.casefold() == real_rest.casefold()
+
+
+def _split_existing(path: Path) -> tuple[Path, str]:
+    base = next(p for p in (path, *path.parents) if p.exists())
+    return base, path.relative_to(base).as_posix()
+
+
+def discard_typed_ahead() -> None:
+    """Drop input that arrived before the prompt, so pasted lines cannot answer for unread items."""
+    if not sys.stdin.isatty():
+        return
+    import termios  # not available on Windows; failing there is safer than not discarding
+
+    # A long paste arrives in pieces, so keep discarding until the terminal has been quiet.
+    for _ in range(100):
+        termios.tcflush(sys.stdin, termios.TCIFLUSH)
+        if not select.select([sys.stdin], [], [], 0.05)[0]:
+            return
+    raise EOFError("input never stopped arriving")
+
+
+def prompt(text: str) -> str:
+    discard_typed_ahead()
+    return input(text)
+
+
 def record_decision(
     item: Item, decision: str, comment: str, log_path: Path, *, now: datetime | None = None
 ) -> Decision:
-    if log_path.resolve() == LOG_PATH.resolve() and not sys.stdin.isatty():
+    if is_real_log(log_path) and not sys.stdin.isatty():
         raise PermissionError("decisions can only be recorded from an interactive terminal")
     entry = Decision(
         item_id=item.id,
@@ -262,10 +323,30 @@ def ask_decision(ask: Callable[[str], str], say: Callable[[str], None]) -> tuple
         say("Nothing saved: change and reject need a comment.")
 
 
+def show(item: Item, ask: Callable[[str], str], say: Callable[[str], None]) -> bool:
+    """Show every page. False if the reviewer stopped early, in which case it cannot be approved."""
+    screens = pages(item)
+    say("-" * 72)
+    for number, screen in enumerate(screens, 1):
+        say(screen)
+        while number < len(screens):
+            answer = ask(f"Page {number} of {len(screens)}. [Enter] next  [s]kip  [q]uit > ")
+            answer = answer.strip().lower()
+            if answer in ("q", "quit"):
+                raise EOFError
+            if answer in ("s", "skip"):
+                return False
+            if not answer:
+                break
+            say("Decisions come after the last page. Press Enter, s or q.")
+    say("-" * 72)
+    return True
+
+
 def review(
     items: Iterable[Item],
     log_path: Path,
-    ask: Callable[[str], str] = input,
+    ask: Callable[[str], str] = prompt,
     say: Callable[[str], None] = print,
 ) -> Counter[str]:
     """Go through unapproved items one at a time. Returns how many got each answer."""
@@ -283,9 +364,8 @@ def review(
             edited = previous.content_hash != content_hash(item.content)
             say(line("Your last comment", previous.comment, 0))
             say("Edited since then." if edited else "Not edited since then.")
-        say(f"{'-' * 72}\n{render(item)}\n{'-' * 72}")
         try:
-            choice, comment = ask_decision(ask, say)
+            choice, comment = ask_decision(ask, say) if show(item, ask, say) else ("skip", "")
         except (EOFError, KeyboardInterrupt):
             choice, comment = "quit", ""
         if choice == "quit":
@@ -341,7 +421,7 @@ def main(argv: list[str] | None = None, *, log_path: Path = LOG_PATH) -> int:
             parser.error(f"no records in a table named {args.table!r}")
         items += record_items(store, args.table)
     if only in (None, "config"):
-        items += config_items()
+        items += config_items() + code_items()
         if not CONFIG_PATH.exists():
             print("No benchmark/config.toml yet, so scoring weights are not included.")
 
